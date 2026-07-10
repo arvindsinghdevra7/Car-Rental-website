@@ -1,8 +1,13 @@
 const express = require("express");
 const dotenv = require("dotenv");
+const connectDB = require('./src/config/db');
+const carRoutes = require('./src/routes/carRoutes');
 
 // .env file load karo
 dotenv.config();
+
+// Database connect karo
+connectDB();
 
 // Express app banao
 const app = express();
@@ -10,12 +15,17 @@ const app = express();
 // JSON data samajhne ke liye
 app.use(express.json());
 
+// Routes
+app.use('/api/cars',carRoutes);
+
+// Test route - browser mein check karne ke liye
 app.get('/',(req,res)=>{
     res.json({
         message:'Car Rental Backend '
     });
 });
 
+// Server start karo
 const PORT = process.env.PORT 
 
 app.listen(PORT,()=>{
