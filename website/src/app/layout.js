@@ -15,8 +15,10 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={geist.className}>
         <TopBar />
-        <Navbar />
-        {children}
+        <div className="relative">
+          <Navbar />
+          {children}
+        </div>
       </body>
     </html>
   );

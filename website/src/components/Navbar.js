@@ -7,7 +7,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-gray-900 text-white px-3 py-2">
+    <nav className="absolute top-0 left-0 right-0 z-50  text-white px-6 py-3">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         
         {/* Logo */}
