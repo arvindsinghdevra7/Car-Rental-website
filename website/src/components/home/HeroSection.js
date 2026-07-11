@@ -1,7 +1,24 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 export default function HeroSection() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.3 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  };
+
   return (
     <section
-      className="min-h-screen flex flex-col justify-center px-10 pt-24 relative"
+      className="min-h-screen flex flex-col justify-center pt-24 relative overflow-hidden"
       style={{
         backgroundImage: "url('/hero.png')",
         backgroundSize: 'cover',
@@ -9,8 +26,11 @@ export default function HeroSection() {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      {/* Dark Overlay */}
-      <div
+      {/* Dark Overlay with smooth fade */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.45 }}
+        transition={{ duration: 1.5 }}
         style={{
           position: 'absolute',
           top: 0, left: 0, right: 0, bottom: 0,
@@ -19,33 +39,65 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-3xl text-white">
-        <p className="text-red-400 uppercase tracking-widest text-sm font-semibold mb-3">
-          Best Car Rental Service
-        </p>
-        <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
-          Drive Your <span className="text-red-500">Dream Car</span><br />
-          Without the Wait
-        </h1>
-        <p className="text-xl text-gray-200 mb-8 max-w-xl">
-          Premium cars at affordable prices. Book in minutes, drive in style.
-          ParthCarRental — No Stress, Just Drive!
-        </p>
-        <div className="flex gap-4 flex-wrap">
-          <a
-            href="/cars"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded transition text-lg"
+      {/* Alignment Wrapper - Align with Navbar and Topbar */}
+      <div className="max-w-7xl mx-auto w-full px-6 relative z-10">
+        {/* Hero Content Wrapper */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-3xl text-white w-full"
+        >
+          {/* Mobile par text size adjust aur margin maintain kiya hai */}
+          <motion.p 
+            variants={itemVariants} 
+            className="text-red-400 uppercase tracking-widest text-xs sm:text-sm font-semibold mb-3"
           >
-            View Cars
-          </a>
-          <a
-            href="/booking"
-            className="border-2 border-white hover:bg-white hover:text-black text-white font-bold px-8 py-3 rounded transition text-lg"
+            Best Car Rental Service
+          </motion.p>
+          
+          {/* Heading sizes: text-3xl for small screens, text-5xl for tablets, text-6xl for desktop */}
+          <motion.h1 
+            variants={itemVariants} 
+            className="text-3xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4 sm:mb-6"
           >
-            Book Now
-          </a>
-        </div>
+            Drive Your <span className="text-red-500">Dream Car</span><br className="hidden sm:inline" />
+            {" "}Without the Wait
+          </motion.h1>
+          
+          {/* Description text responsive sizing */}
+          <motion.p 
+            variants={itemVariants} 
+            className="text-base sm:text-lg md:text-xl text-gray-200 mb-6 sm:mb-8 max-w-xl"
+          >
+            Premium cars at affordable prices. Book in minutes, drive in style.<br className="hidden md:inline" />
+            ParthCarRental — No Stress, Just Drive!
+          </motion.p>
+          
+          {/* Mobile par elements stretch na ho isliye gap aur wrap responsive kiya hai */}
+          <motion.div 
+            variants={itemVariants} 
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto"
+          >
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              href="/cars"
+              className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block"
+            >
+              View Cars
+            </motion.a>
+            
+            <motion.a
+              whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: '#000000' }}
+              whileTap={{ scale: 0.95 }}
+              href="/booking"
+              className="border-2 border-white text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block"
+            >
+              Book Now
+            </motion.a>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
