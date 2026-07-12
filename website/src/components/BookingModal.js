@@ -12,7 +12,7 @@ const MOCK_CARS = [
 ];
 
 export default function BookingModal() {
-  const { isOpen, closeBooking } = useBooking();
+  const { isOpen, selectedCarId, closeBooking } = useBooking();
   // Form State
   const [formData, setFormData] = useState({
     customerName: '',
@@ -20,29 +20,35 @@ export default function BookingModal() {
     carId: '1', // Default select Mahindra Thar
     startDate: '',
     endDate: '',
+    bookingType: 'self-drive', // New visual option
   });
 
   const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [successMsg, setSuccessMsg] = useState('');
 
-  // Reset form when modal opens/closes
+  // Reset form when modal opens/closes, and handle preselection
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      if (selectedCarId) {
+        setFormData(prev => ({ ...prev, carId: selectedCarId }));
+      }
+    } else {
       setFormData({
         customerName: '',
         customerPhone: '',
         carId: '1',
         startDate: '',
         endDate: '',
+        bookingType: 'self-drive',
       });
       setSuccessMsg('');
       setEstimatedPrice(0);
     }
-  }, [isOpen]);
+  }, [isOpen, selectedCarId]);
 
-  // Live Price Calculation based on Dates
+  // Live Price Calculation based on Dates & Booking Type
   useEffect(() => {
-    const { carId, startDate, endDate } = formData;
+    const { carId, startDate, endDate, bookingType } = formData;
     if (carId && startDate && endDate) {
       const start = new Date(startDate);
       const end = new Date(endDate);
@@ -51,7 +57,14 @@ export default function BookingModal() {
       
       const selectedCar = MOCK_CARS.find(c => c._id === carId);
       if (selectedCar && diffDays > 0) {
-        setEstimatedPrice(diffDays * selectedCar.pricePerDay);
+        let basePrice = diffDays * selectedCar.pricePerDay;
+        
+        // Add driver fee (₹1000/day) if option selected
+        if (bookingType === 'with-driver') {
+          basePrice += diffDays * 500;
+        }
+        
+        setEstimatedPrice(basePrice);
       } else {
         setEstimatedPrice(0);
       }
@@ -170,6 +183,35 @@ export default function BookingModal() {
                   </option>
                 ))}
               </select>
+            </div>
+
+            {/* Booking Type: Self Drive vs With Driver Toggle */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Booking Type</label>
+              <div className="grid grid-cols-2 gap-2 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, bookingType: 'self-drive' }))}
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                    formData.bookingType === 'self-drive'
+                      ? 'bg-red-600 text-white shadow-md'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  🚘 Self Drive
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, bookingType: 'with-driver' }))}
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                    formData.bookingType === 'with-driver'
+                      ? 'bg-red-600 text-white shadow-md'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  👨‍✈️ With Driver (+₹500/d)
+                </button>
+              </div>
             </div>
 
             {/* Date Pickers Row */}
