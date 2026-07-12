@@ -3,6 +3,8 @@
 import HeroSection from '@/components/home/HeroSection';
 import FeaturedCars from '@/components/home/FeaturedCars';
 import HowItWorks from '@/components/home/HowItWorks';
+import WhyChooseUs from '@/components/home/WhyChooseUs';
+import Testimonials from '@/components/home/Testimonials';
 import { useBooking } from '@/context/BookingContext';
 
 export default function Home() {
@@ -17,6 +19,10 @@ export default function Home() {
       <FeaturedCars />
       {/* HowItWorks section rendering */}
       <HowItWorks />
+      {/* WhyChooseUs section rendering */}
+      <WhyChooseUs />
+      {/* Testimonials section rendering */}
+      <Testimonials />
     </main>
   );
 }

@@ -1,78 +1,107 @@
 'use client';
 
 import { FaCar, FaCalendarAlt, FaKey } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 // How It Works Steps Data
 const STEPS = [
   {
     id: 1,
     title: 'Choose Car',
-    description: 'Apni pasand ki car chunein hamare premium garage se.',
-    icon: <FaCar className="text-4xl text-red-500" />
+    description: 'Select your favorite vehicle from our premium fleet of selected cars.',
+    icon: <FaCar className="text-3xl sm:text-4xl text-red-500" />
   },
   {
     id: 2,
     title: 'Select Dates',
-    description: 'Check-in aur check-out ki dates easily select karein.',
-    icon: <FaCalendarAlt className="text-4xl text-red-500" />
+    description: 'Pick your check-in and check-out dates easily with our flexible calendar.',
+    icon: <FaCalendarAlt className="text-3xl sm:text-4xl text-red-500" />
   },
   {
     id: 3,
     title: 'Drive Away',
-    description: 'Aapki car ready hai! Pick up karein aur adventure start karein.',
-    icon: <FaKey className="text-4xl text-red-500" />
+    description: 'Your car is ready! Grab the keys and begin your ultimate driving journey.',
+    icon: <FaKey className="text-3xl sm:text-4xl text-red-500" />
   }
 ];
 
 export default function HowItWorks() {
-  return (
-    <section className="py-20 bg-zinc-900/40 text-white relative border-t border-zinc-900">
-      
-      {/* Background Radial Glow */}
-      <div className="absolute top-10 left-10 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[80px] pointer-events-none"></div>
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15 }
+    }
+  };
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+  const stepVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  };
+
+  return (
+    <section className="py-12 sm:py-20 bg-zinc-50 text-zinc-950 relative border-t border-zinc-200/80">
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center mb-16 space-y-3">
-          <p className="text-red-500 uppercase tracking-widest text-sm font-bold">Booking Process</p>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">How It Works</h2>
-          <div className="w-16 h-[3px] bg-red-600 mx-auto mt-4"></div>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3"
+        >
+          <p className="text-red-600 uppercase tracking-widest text-xs sm:text-sm font-bold">Booking Process</p>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900">How It Works</h2>
+          <div className="w-12 sm:w-16 h-[3px] bg-red-600 mx-auto mt-2 sm:mt-4"></div>
+        </motion.div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 relative"
+        >
           
           {/* Connector Line (Only for desktop) */}
-          <div className="hidden md:block absolute top-[25%] left-[12%] right-[12%] h-[2px] bg-zinc-800/80 -z-0"></div>
+          <div className="hidden md:block absolute top-[25%] left-[12%] right-[12%] h-[2px] bg-zinc-200 -z-0"></div>
 
           {STEPS.map((step, index) => (
-            <div 
+            <motion.div 
               key={step.id} 
+              variants={stepVariants}
               className="relative z-10 flex flex-col items-center text-center group"
             >
+              {/* Vertical Connector Line (Only for mobile, hides on last item) */}
+              {index !== STEPS.length - 1 && (
+                <div className="block md:hidden absolute top-20 bottom-[-48px] w-[2px] bg-zinc-200 left-1/2 -translate-x-1/2 z-0"></div>
+              )}
+
               {/* Icon Circle Container */}
-              <div className="w-20 h-20 bg-zinc-950 border border-zinc-800 group-hover:border-red-600/50 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group-hover:translate-y-[-4px] relative z-10">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-zinc-200 group-hover:border-red-600/50 rounded-full flex items-center justify-center shadow-md transition-all duration-300 group-hover:translate-y-[-4px] relative z-10">
                 {step.icon}
                 
                 {/* Step Number Circle */}
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-600 rounded-full flex items-center justify-center text-xs font-bold border-2 border-zinc-950">
+                <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold border-2 border-white">
                   {step.id}
                 </div>
               </div>
 
               {/* Step Text Contents */}
-              <h3 className="text-xl font-bold mt-6 text-white group-hover:text-red-500 transition-colors duration-300">
+              <h3 className="text-lg sm:text-xl font-bold mt-4 sm:mt-6 text-zinc-900 group-hover:text-red-600 transition-colors duration-300">
                 {step.title}
               </h3>
-              <p className="text-zinc-400 text-sm mt-3 max-w-[260px] leading-relaxed">
+              <p className="text-zinc-600 text-xs sm:text-sm mt-2 sm:mt-3 max-w-[260px] leading-relaxed">
                 {step.description}
               </p>
 
-            </div>
+            </motion.div>
           ))}
 
-        </div>
+        </motion.div>
 
       </div>
     </section>

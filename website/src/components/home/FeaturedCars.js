@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useBooking } from '@/context/BookingContext';
+import { motion } from 'framer-motion';
 
 // Featured Cars List (Mock Data)
 const FEATURED_CARS = [
@@ -54,81 +55,109 @@ const FEATURED_CARS = [
 export default function FeaturedCars() {
   const { openBooking } = useBooking();
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12 }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  };
+
   return (
-    <section className="py-20 bg-zinc-950 text-white relative">
+    <section className="py-12 sm:py-20 bg-[#0d0f14] text-white relative">
       
       {/* Decorative Blur Background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[150px] sm:h-[300px] bg-red-600/5 rounded-full blur-[80px] sm:blur-[120px] pointer-events-none"></div>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center mb-16 space-y-3">
-          <p className="text-red-500 uppercase tracking-widest text-sm font-bold">Our Premium Fleet</p>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">Featured Rental Cars</h2>
-          <div className="w-16 h-[3px] bg-red-600 mx-auto mt-4"></div>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3"
+        >
+          <p className="text-red-500 uppercase tracking-widest text-xs sm:text-sm font-bold">Our Premium Fleet</p>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Featured Rental Cars</h2>
+          <div className="w-12 sm:w-16 h-[3px] bg-red-600 mx-auto mt-2 sm:mt-4"></div>
+        </motion.div>
 
-        {/* Cars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Cars Grid — Mobile par grid-cols-2 se left-right do do cars aayengi */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-8"
+        >
           {FEATURED_CARS.map((car) => (
-            <div 
+            <motion.div 
               key={car.id} 
-              className="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden hover:border-red-600/40 transition-all duration-300 flex flex-col group hover:translate-y-[-4px] shadow-lg"
+              variants={cardVariants}
+              className="bg-[#131722]/80 border border-slate-800/80 rounded-xl sm:rounded-2xl overflow-hidden hover:border-red-600/40 transition-all duration-300 flex flex-col group hover:translate-y-[-4px] shadow-lg"
             >
               
               {/* Car Image Header */}
-              <div className="relative h-[180px] w-full p-4 flex items-center justify-center bg-zinc-900 border-b border-zinc-800/60 overflow-hidden">
-                <Image
-                  src={car.image}
-                  alt={`${car.brand} ${car.model}`}
-                  width={260}
-                  height={160}
-                  className="object-contain group-hover:scale-105 transition-transform duration-500"
-                />
+              <div className="relative h-[110px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-900 border-b border-zinc-800/60 overflow-hidden">
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <Image
+                    src={car.image}
+                    alt={`${car.brand} ${car.model}`}
+                    width={260}
+                    height={160}
+                    className="object-contain w-auto h-full max-h-[80px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
                 
-                {/* Category Tag */}
-                <span className="absolute top-3 left-3 bg-red-600 text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full text-white">
+                {/* Category Tag — Mobile par text chota kiya */}
+                <span className="absolute top-2 left-2 bg-red-600 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-white">
                   {car.category}
                 </span>
               </div>
 
               {/* Car Details Content */}
-              <div className="p-5 flex-grow flex flex-col justify-between">
+              <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-zinc-400 text-xs font-semibold uppercase">{car.brand}</h3>
-                  <h4 className="text-lg font-bold text-white group-hover:text-red-500 transition-colors duration-300 mt-0.5">
+                  <h3 className="text-zinc-400 text-[9px] sm:text-xs font-semibold uppercase truncate">{car.brand}</h3>
+                  <h4 className="text-sm sm:text-lg font-bold text-white group-hover:text-red-500 transition-colors duration-300 mt-0.5 truncate">
                     {car.model}
                   </h4>
 
-                  {/* Specs Badges */}
-                  <div className="grid grid-cols-3 gap-2 mt-4 text-center">
-                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-lg py-1.5 px-1">
-                      <p className="text-[10px] text-zinc-500 font-medium">Trans</p>
-                      <p className="text-[11px] text-zinc-300 font-bold mt-0.5">{car.transmission}</p>
+                  {/* Specs Badges — Mobile screen compression fix */}
+                  <div className="grid grid-cols-3 gap-1 sm:gap-2 mt-3 text-center">
+                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-md sm:rounded-lg py-1 px-0.5">
+                      <p className="text-[8px] sm:text-[10px] text-zinc-500 font-medium">Trans</p>
+                      <p className="text-[9px] sm:text-[11px] text-zinc-300 font-bold mt-0.5 truncate">{car.transmission === 'Automatic' ? 'Auto' : 'Manual'}</p>
                     </div>
-                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-lg py-1.5 px-1">
-                      <p className="text-[10px] text-zinc-500 font-medium">Fuel</p>
-                      <p className="text-[11px] text-zinc-300 font-bold mt-0.5">{car.fuel}</p>
+                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-md sm:rounded-lg py-1 px-0.5">
+                      <p className="text-[8px] sm:text-[10px] text-zinc-500 font-medium">Fuel</p>
+                      <p className="text-[9px] sm:text-[11px] text-zinc-300 font-bold mt-0.5 truncate">{car.fuel}</p>
                     </div>
-                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-lg py-1.5 px-1">
-                      <p className="text-[10px] text-zinc-500 font-medium">Seats</p>
-                      <p className="text-[11px] text-zinc-300 font-bold mt-0.5">{car.seats} Seats</p>
+                    <div className="bg-zinc-900 border border-zinc-800/55 rounded-md sm:rounded-lg py-1 px-0.5">
+                      <p className="text-[8px] sm:text-[10px] text-zinc-500 font-medium">Seats</p>
+                      <p className="text-[9px] sm:text-[11px] text-zinc-300 font-bold mt-0.5 truncate">{car.seats} Str</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer Part: Pricing and Action */}
-                <div className="mt-6 pt-4 border-t border-zinc-800/60 flex justify-between items-center">
-                  <div>
-                    <span className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
-                    <span className="text-red-500 font-extrabold text-lg">₹{car.price}</span>
+                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
+                  <div className="leading-tight">
+                    <span className="text-zinc-500 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
+                    <span className="text-red-500 font-extrabold text-base sm:text-lg">₹{car.price}</span>
                   </div>
                   
-                  {/* Trigger Booking Modal with this car preselected */}
+                  {/* Book Now Button responsive alignment */}
                   <button
                     onClick={() => openBooking(car.id)}
-                    className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-all duration-300 shadow-md hover:shadow-red-600/10 cursor-pointer"
+                    className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-md sm:rounded-lg transition-all duration-300 shadow-md hover:shadow-red-600/10 cursor-pointer text-center"
                   >
                     Book Now
                   </button>
@@ -136,9 +165,9 @@ export default function FeaturedCars() {
 
               </div>
 
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>
