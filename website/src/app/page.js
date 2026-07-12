@@ -2,6 +2,7 @@
 
 import HeroSection from '@/components/home/HeroSection';
 import FeaturedCars from '@/components/home/FeaturedCars';
+import HowItWorks from '@/components/home/HowItWorks';
 import { useBooking } from '@/context/BookingContext';
 
 export default function Home() {
@@ -14,6 +15,8 @@ export default function Home() {
       <HeroSection onBookClick={openBooking} />
       {/* FeaturedCars section rendering */}
       <FeaturedCars />
+      {/* HowItWorks section rendering */}
+      <HowItWorks />
     </main>
   );
 }
