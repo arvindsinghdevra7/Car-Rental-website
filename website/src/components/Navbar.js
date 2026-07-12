@@ -14,7 +14,7 @@ export default function Navbar() {
         
         {/* Logo */}
         <Link href="/">
-          <Image src="/Parthcarlogo.png" alt="ParthCarRental" width={150} height={55} />
+          <Image src="/Parthcarlogo.png" alt="ParthCarRental" width={150} height={55} priority style={{ height: 'auto' }} />
         </Link>
 
         {/* Desktop Links - Center */}
