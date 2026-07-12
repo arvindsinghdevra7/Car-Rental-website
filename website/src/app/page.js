@@ -2,6 +2,7 @@
 
 import HeroSection from '@/components/home/HeroSection';
 import FeaturedCars from '@/components/home/FeaturedCars';
+import CarsCta from '@/components/cars/CarsCta';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
@@ -19,6 +20,8 @@ export default function Home() {
       <HeroSection onBookClick={openBooking} />
       {/* FeaturedCars section rendering */}
       <FeaturedCars />
+      {/* Call support CTA underneath Featured Cars */}
+      <CarsCta />
       {/* HowItWorks section rendering */}
       <HowItWorks />
       {/* WhyChooseUs section rendering */}
