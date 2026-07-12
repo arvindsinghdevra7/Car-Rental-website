@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 
-export default function HeroSection() {
+export default function HeroSection({ onBookClick }) {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -88,14 +88,14 @@ export default function HeroSection() {
               View Cars
             </motion.a>
             
-            <motion.a
+            <motion.button
               whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: '#000000' }}
               whileTap={{ scale: 0.95 }}
-              href="/booking"
-              className="border-2 border-white text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block"
+              onClick={onBookClick}
+              className="border-2 border-white text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block cursor-pointer"
             >
               Book Now
-            </motion.a>
+            </motion.button>
           </motion.div>
         </motion.div>
       </div>

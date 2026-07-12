@@ -4,6 +4,8 @@ const connectDB = require('./src/config/db');
 const carRoutes = require('./src/routes/carRoutes');
 const authRoutes = require('./src/routes/authRoutes')
 const bookingRoutes= require('./src/routes/bookingRoutes')
+const cors = require('cors');
+
 // .env file load karo
 dotenv.config();
 
@@ -12,6 +14,9 @@ connectDB();
 
 // Express app banao
 const app = express();
+
+// Enable CORS
+app.use(cors());
 
 // JSON data samajhne ke liye
 app.use(express.json());

@@ -1,0 +1,224 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useBooking } from '@/context/BookingContext';
+
+// Static Mock Cars Data for UI Design
+const MOCK_CARS = [
+  { _id: '1', brand: 'Mahindra', model: 'Thar 4x4', pricePerDay: 3500 },
+  { _id: '2', brand: 'Maruti', model: 'Swift', pricePerDay: 1500 },
+  { _id: '3', brand: 'Hyundai', model: 'Creta', pricePerDay: 2500 },
+  { _id: '4', brand: 'Toyota', model: 'Fortuner', pricePerDay: 5000 }
+];
+
+export default function BookingModal() {
+  const { isOpen, closeBooking } = useBooking();
+  // Form State
+  const [formData, setFormData] = useState({
+    customerName: '',
+    customerPhone: '',
+    carId: '1', // Default select Mahindra Thar
+    startDate: '',
+    endDate: '',
+  });
+
+  const [estimatedPrice, setEstimatedPrice] = useState(0);
+  const [successMsg, setSuccessMsg] = useState('');
+
+  // Reset form when modal opens/closes
+  useEffect(() => {
+    if (!isOpen) {
+      setFormData({
+        customerName: '',
+        customerPhone: '',
+        carId: '1',
+        startDate: '',
+        endDate: '',
+      });
+      setSuccessMsg('');
+      setEstimatedPrice(0);
+    }
+  }, [isOpen]);
+
+  // Live Price Calculation based on Dates
+  useEffect(() => {
+    const { carId, startDate, endDate } = formData;
+    if (carId && startDate && endDate) {
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const diffTime = end - start;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      const selectedCar = MOCK_CARS.find(c => c._id === carId);
+      if (selectedCar && diffDays > 0) {
+        setEstimatedPrice(diffDays * selectedCar.pricePerDay);
+      } else {
+        setEstimatedPrice(0);
+      }
+    } else {
+      setEstimatedPrice(0);
+    }
+  }, [formData]);
+
+  if (!isOpen) return null;
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    // Date validation
+    const start = new Date(formData.startDate);
+    const end = new Date(formData.endDate);
+    if (end <= start) {
+      alert("End date must be after Start date!");
+      return;
+    }
+
+    const selectedCar = MOCK_CARS.find(c => c._id === formData.carId);
+    
+    // Show success message
+    setSuccessMsg(`Booking request received for ${selectedCar.brand} ${selectedCar.model}! Total Estimated Price: ₹${estimatedPrice}. Our representative will contact you soon.`);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop Overlay */}
+      <div 
+        className="absolute inset-0 bg-black/60 backdrop-blur-md" 
+        onClick={closeBooking}
+      />
+
+      {/* Main Modal Card */}
+      <div className="relative bg-zinc-950 border border-zinc-800 text-white rounded-2xl w-full max-w-md p-6 shadow-2xl z-10">
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-red-600"></div>
+
+        {/* Modal Header */}
+        <div className="flex justify-between items-center mb-6">
+          <div>
+            <h3 className="text-xl font-bold">Book Your Ride</h3>
+            <p className="text-zinc-400 text-xs">Fill in your details to book a car.</p>
+          </div>
+          <button 
+            onClick={closeBooking}
+            className="text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 rounded-full transition text-sm"
+          >
+            ✕
+          </button>
+        </div>
+
+        {successMsg ? (
+          // Success State UI
+          <div className="text-center py-6 space-y-4">
+            <div className="text-5xl">✅</div>
+            <h4 className="text-lg font-bold text-emerald-400">Request Sent!</h4>
+            <p className="text-zinc-300 text-sm leading-relaxed">{successMsg}</p>
+            <button
+              onClick={closeBooking}
+              className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-semibold px-6 py-2 rounded-lg text-sm transition mt-4"
+            >
+              Close Window
+            </button>
+          </div>
+        ) : (
+          // Booking Form UI
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Full Name */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Full Name</label>
+              <input
+                type="text"
+                name="customerName"
+                value={formData.customerName}
+                onChange={handleChange}
+                placeholder="e.g. Rahul Sharma"
+                required
+                className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition"
+              />
+            </div>
+
+            {/* Phone Number */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Phone Number</label>
+              <input
+                type="tel"
+                name="customerPhone"
+                value={formData.customerPhone}
+                onChange={handleChange}
+                placeholder="e.g. +91 98765 43210"
+                required
+                className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition"
+              />
+            </div>
+
+            {/* Select Car Dropdown */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Select Car</label>
+              <select
+                name="carId"
+                value={formData.carId}
+                onChange={handleChange}
+                required
+                className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2.5 text-sm focus:outline-none transition cursor-pointer text-white"
+              >
+                {MOCK_CARS.map((car) => (
+                  <option key={car._id} value={car._id}>
+                    {car.brand} {car.model} (₹{car.pricePerDay}/day)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Date Pickers Row */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Start Date</label>
+                <input
+                  type="date"
+                  name="startDate"
+                  value={formData.startDate}
+                  onChange={handleChange}
+                  required
+                  min={new Date().toISOString().split('T')[0]} // Cannot select past dates
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">End Date</label>
+                <input
+                  type="date"
+                  name="endDate"
+                  value={formData.endDate}
+                  onChange={handleChange}
+                  required
+                  min={formData.startDate || new Date().toISOString().split('T')[0]}
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
+                />
+              </div>
+            </div>
+
+            {/* Live Price Estimation Display */}
+            {estimatedPrice > 0 && (
+              <div className="mt-4 p-3 bg-zinc-900 border border-zinc-800 rounded-lg flex justify-between items-center animate-pulse">
+                <span className="text-zinc-400 text-xs font-medium">Estimated Price:</span>
+                <span className="text-red-500 font-bold text-lg">₹{estimatedPrice}</span>
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg text-sm transition mt-6 cursor-pointer"
+            >
+              Confirm Booking
+            </button>
+          </form>
+        )}
+
+      </div>
+    </div>
+  );
+}

@@ -2,9 +2,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { useBooking } from '@/context/BookingContext';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { openBooking } = useBooking();
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-50  text-white px-6 py-3">
@@ -27,30 +29,38 @@ export default function Navbar() {
 
         {/* Book Now - Right */}
         <div className="hidden md:flex">
-          <Link href="/booking"
-            className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded font-bold transition">
+          <button
+            onClick={openBooking}
+            className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded font-bold transition cursor-pointer"
+          >
             Book Now
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Hamburger */}
-        <button className="md:hidden text-2xl" onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="md:hidden text-2xl cursor-pointer" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? '✕' : '☰'}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-4 mt-4 px-4 pb-4">
-          <Link href="/" className="hover:text-red-500">Home</Link>
-          <Link href="/about-us" className="hover:text-red-500">About Us</Link>
-          <Link href="/cars" className="hover:text-red-500">Cars</Link>
-          <Link href="/services" className="hover:text-red-500">Services</Link>
-          <Link href="/blog" className="hover:text-red-500">Blog</Link>
-          <Link href="/contact-us" className="hover:text-red-500">Contact Us</Link>
-          <Link href="/booking" className="bg-red-600 text-white px-4 py-2 rounded text-center font-bold">
+        <div className="md:hidden flex flex-col gap-4 mt-4 px-4 pb-4 bg-zinc-950/95 backdrop-blur border border-zinc-800 rounded-xl">
+          <Link href="/" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Home</Link>
+          <Link href="/about-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>About Us</Link>
+          <Link href="/cars" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Cars</Link>
+          <Link href="/services" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Services</Link>
+          <Link href="/blog" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Blog</Link>
+          <Link href="/contact-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Contact Us</Link>
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              openBooking();
+            }}
+            className="bg-red-600 text-white px-4 py-2 rounded text-center font-bold cursor-pointer"
+          >
             Book Now
-          </Link>
+          </button>
         </div>
       )}
     </nav>

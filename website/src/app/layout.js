@@ -2,6 +2,8 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import TopBar from "@/components/TopBar";
+import { BookingProvider } from "@/context/BookingContext";
+import BookingModal from "@/components/BookingModal";
 
 const geist = Geist({ subsets: ["latin"] });
 
@@ -14,11 +16,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={geist.className}>
-        <TopBar />
-        <div className="relative">
-          <Navbar />
-          {children}
-        </div>
+        <BookingProvider>
+          <TopBar />
+          <div className="relative">
+            <Navbar />
+            {children}
+          </div>
+          <BookingModal />
+        </BookingProvider>
       </body>
     </html>
   );
