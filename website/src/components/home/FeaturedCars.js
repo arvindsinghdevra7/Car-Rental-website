@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import { motion } from 'framer-motion';
 
@@ -167,6 +168,21 @@ export default function FeaturedCars() {
 
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Explore All Link Button */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center mt-10 sm:mt-12"
+        >
+          <Link 
+            href="/cars" 
+            className="inline-block border-2 border-red-600 hover:bg-red-600 text-red-600 hover:text-white font-extrabold px-8 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-red-600/10 text-sm sm:text-base cursor-pointer"
+          >
+            Explore All Cars
+          </Link>
         </motion.div>
 
       </div>

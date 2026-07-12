@@ -32,7 +32,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
-              Premium car rental services providing top-tier luxury SUVs, hatchbacks, and sedans. Drive in style and extreme comfort.
+              Premium car and bike rental services providing top-tier luxury SUVs, hatchbacks, sedans, and two-wheelers. Travel in style and extreme comfort.
             </p>
             {/* Social Icons */}
             <div className="flex gap-4 justify-center md:justify-start pt-2">

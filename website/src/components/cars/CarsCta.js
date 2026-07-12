@@ -3,7 +3,10 @@
 import { FaPhoneAlt } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
-export default function CarsCta() {
+export default function CarsCta({ 
+  title = "Not sure which car to choose?", 
+  subtitle = "Call our Rajasthan local tour expert for instant booking guidance and custom packages." 
+}) {
   return (
     <section className="py-12 bg-[#f5f3ef] border-t border-zinc-200/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -19,10 +22,10 @@ export default function CarsCta() {
           {/* Text Content */}
           <div className="text-center md:text-left space-y-2">
             <h3 className="text-lg sm:text-xl font-bold text-zinc-900">
-              Not sure which car to choose?
+              {title}
             </h3>
             <p className="text-zinc-500 text-xs sm:text-sm">
-              Call our Rajasthan local tour expert for instant booking guidance and custom packages.
+              {subtitle}
             </p>
           </div>
 

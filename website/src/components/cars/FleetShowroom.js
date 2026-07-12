@@ -50,6 +50,50 @@ const FLEET_CARS = [
     seats: 7,
     price: 5000,
     image: '/fortuner.png'
+  },
+  {
+    id: '5',
+    brand: 'Royal Enfield',
+    model: 'Bullet 350',
+    category: 'Bike',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 2,
+    price: 1000,
+    image: '/bullet.png'
+  },
+  {
+    id: '6',
+    brand: 'Royal Enfield',
+    model: 'Hunter 350',
+    category: 'Bike',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 2,
+    price: 900,
+    image: '/hunter.png'
+  },
+  {
+    id: '7',
+    brand: 'Honda',
+    model: 'Activa 6G',
+    category: 'Bike',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    seats: 2,
+    price: 400,
+    image: '/activa.png'
+  },
+  {
+    id: '8',
+    brand: 'Hero',
+    model: 'Splendor Plus',
+    category: 'Bike',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 2,
+    price: 350,
+    image: '/splendor.png'
   }
 ];
 
@@ -83,18 +127,23 @@ export default function FleetShowroom() {
         <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 mb-12 shadow-[0_4px_20px_rgba(0,0,0,0.01)] flex flex-col md:flex-row justify-between items-center gap-6">
           
           {/* Category Tabs */}
-          <div className="flex bg-zinc-100 p-1 rounded-xl w-full md:w-auto">
-            {['All', 'SUV', 'Hatchback'].map((cat) => (
+          <div className="flex bg-zinc-100 p-1 rounded-xl w-full md:w-auto overflow-x-auto scrollbar-none">
+            {[
+              { label: 'All', value: 'All' },
+              { label: 'SUV', value: 'SUV' },
+              { label: 'Hatchback', value: 'Hatchback' },
+              { label: 'Bikes / Scooters', value: 'Bike' }
+            ].map((cat) => (
               <button
-                key={cat}
-                onClick={() => setCategory(cat)}
-                className={`flex-grow md:flex-initial px-6 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 cursor-pointer ${
-                  category === cat
+                key={cat.value}
+                onClick={() => setCategory(cat.value)}
+                className={`flex-grow md:flex-initial px-6 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  category === cat.value
                     ? 'bg-red-600 text-white shadow-sm'
                     : 'text-zinc-500 hover:text-zinc-800'
                 }`}
               >
-                {cat}
+                {cat.label}
               </button>
             ))}
           </div>

@@ -53,7 +53,7 @@ export default function HeroSection({ onBookClick }) {
             variants={itemVariants} 
             className="text-red-400 uppercase tracking-widest text-xs sm:text-sm font-semibold mb-3"
           >
-            Best Car Rental Service
+            Best Car & Bike Rental Service
           </motion.p>
           
           {/* Heading sizes: text-3xl for small screens, text-5xl for tablets, text-6xl for desktop */}
@@ -61,7 +61,7 @@ export default function HeroSection({ onBookClick }) {
             variants={itemVariants} 
             className="text-3xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4 sm:mb-6"
           >
-            Drive Your <span className="text-red-500">Dream Car</span><br className="hidden sm:inline" />
+            Drive Your <span className="text-red-500">Dream Vehicle</span><br className="hidden sm:inline" />
             {" "}Without the Wait
           </motion.h1>
           
@@ -70,8 +70,8 @@ export default function HeroSection({ onBookClick }) {
             variants={itemVariants} 
             className="text-base sm:text-lg md:text-xl text-gray-200 mb-6 sm:mb-8 max-w-xl"
           >
-            Premium cars at affordable prices. Book in minutes, drive in style.<br className="hidden md:inline" />
-            ParthCarRental — No Stress, Just Drive!
+            Premium cars and bikes at affordable prices. Book in minutes, ride in style.<br className="hidden md:inline" />
+            Parth Rental — No Stress, Just Ride & Drive!
           </motion.p>
           
           {/* Mobile par elements stretch na ho isliye gap aur wrap responsive kiya hai */}
@@ -85,7 +85,7 @@ export default function HeroSection({ onBookClick }) {
               href="/cars"
               className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block"
             >
-              View Cars
+              View Fleet
             </motion.a>
             
             <motion.button

@@ -3,12 +3,16 @@
 import { useState, useEffect } from 'react';
 import { useBooking } from '@/context/BookingContext';
 
-// Static Mock Cars Data for UI Design
+// Static Mock Cars & Bikes Data for UI Design
 const MOCK_CARS = [
   { _id: '1', brand: 'Mahindra', model: 'Thar 4x4', pricePerDay: 3500 },
   { _id: '2', brand: 'Maruti', model: 'Swift', pricePerDay: 1500 },
   { _id: '3', brand: 'Hyundai', model: 'Creta', pricePerDay: 2500 },
-  { _id: '4', brand: 'Toyota', model: 'Fortuner', pricePerDay: 5000 }
+  { _id: '4', brand: 'Toyota', model: 'Fortuner', pricePerDay: 5000 },
+  { _id: '5', brand: 'Royal Enfield', model: 'Bullet 350', pricePerDay: 1000 },
+  { _id: '6', brand: 'Royal Enfield', model: 'Hunter 350', pricePerDay: 900 },
+  { _id: '7', brand: 'Honda', model: 'Activa 6G', pricePerDay: 400 },
+  { _id: '8', brand: 'Hero', model: 'Splendor Plus', pricePerDay: 350 }
 ];
 
 export default function BookingModal() {
@@ -25,12 +29,20 @@ export default function BookingModal() {
 
   const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [successMsg, setSuccessMsg] = useState('');
+  const [vehicleType, setVehicleType] = useState('car'); // car or bike
+
+  const isBike = ['5', '6', '7', '8'].includes(formData.carId);
 
   // Reset form when modal opens/closes, and handle preselection
   useEffect(() => {
     if (isOpen) {
       if (selectedCarId) {
         setFormData(prev => ({ ...prev, carId: selectedCarId }));
+        const isBikeId = ['5', '6', '7', '8'].includes(selectedCarId);
+        setVehicleType(isBikeId ? 'bike' : 'car');
+      } else {
+        setVehicleType('car');
+        setFormData(prev => ({ ...prev, carId: '1' }));
       }
     } else {
       setFormData({
@@ -43,8 +55,16 @@ export default function BookingModal() {
       });
       setSuccessMsg('');
       setEstimatedPrice(0);
+      setVehicleType('car');
     }
   }, [isOpen, selectedCarId]);
+
+  // Auto reset to self-drive if a bike/scooter is selected
+  useEffect(() => {
+    if (isBike && formData.bookingType !== 'self-drive') {
+      setFormData(prev => ({ ...prev, bookingType: 'self-drive' }));
+    }
+  }, [formData.carId, isBike]);
 
   // Live Price Calculation based on Dates & Booking Type
   useEffect(() => {
@@ -167,9 +187,44 @@ export default function BookingModal() {
               />
             </div>
 
-            {/* Select Car Dropdown */}
+            {/* Select Vehicle Category (Left-Right Toggle Buttons) */}
             <div>
-              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Select Car</label>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Vehicle Type</label>
+              <div className="grid grid-cols-2 gap-2 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800 mb-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVehicleType('car');
+                    setFormData(prev => ({ ...prev, carId: '1' }));
+                  }}
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                    vehicleType === 'car'
+                      ? 'bg-red-600 text-white shadow-md'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  🚘 Cars
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVehicleType('bike');
+                    setFormData(prev => ({ ...prev, carId: '5' }));
+                  }}
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                    vehicleType === 'bike'
+                      ? 'bg-red-600 text-white shadow-md'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  🏍️ Bikes & Scooters
+                </button>
+              </div>
+            </div>
+
+            {/* Select Vehicle Dropdown */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Select Model</label>
               <select
                 name="carId"
                 value={formData.carId}
@@ -177,8 +232,8 @@ export default function BookingModal() {
                 required
                 className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2.5 text-sm focus:outline-none transition cursor-pointer text-white"
               >
-                {MOCK_CARS.map((car) => (
-                  <option key={car._id} value={car._id}>
+                {MOCK_CARS.filter(v => vehicleType === 'car' ? ['1', '2', '3', '4'].includes(v._id) : ['5', '6', '7', '8'].includes(v._id)).map((car) => (
+                  <option key={car._id} value={car._id} className="text-white bg-zinc-900">
                     {car.brand} {car.model} (₹{car.pricePerDay}/day)
                   </option>
                 ))}
@@ -186,33 +241,35 @@ export default function BookingModal() {
             </div>
 
             {/* Booking Type: Self Drive vs With Driver Toggle */}
-            <div>
-              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Booking Type</label>
-              <div className="grid grid-cols-2 gap-2 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800">
-                <button
-                  type="button"
-                  onClick={() => setFormData(prev => ({ ...prev, bookingType: 'self-drive' }))}
-                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                    formData.bookingType === 'self-drive'
-                      ? 'bg-red-600 text-white shadow-md'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  🚘 Self Drive
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormData(prev => ({ ...prev, bookingType: 'with-driver' }))}
-                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                    formData.bookingType === 'with-driver'
-                      ? 'bg-red-600 text-white shadow-md'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  👨‍✈️ With Driver (+₹500/d)
-                </button>
+            {!isBike && (
+              <div>
+                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Booking Type</label>
+                <div className="grid grid-cols-2 gap-2 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800">
+                  <button
+                    type="button"
+                    onClick={() => setFormData(prev => ({ ...prev, bookingType: 'self-drive' }))}
+                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                      formData.bookingType === 'self-drive'
+                        ? 'bg-red-600 text-white shadow-md'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    🚘 Self Drive
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFormData(prev => ({ ...prev, bookingType: 'with-driver' }))}
+                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
+                      formData.bookingType === 'with-driver'
+                        ? 'bg-red-600 text-white shadow-md'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    👨‍✈️ With Driver (+₹500/d)
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Date Pickers Row */}
             <div className="grid grid-cols-2 gap-4">
