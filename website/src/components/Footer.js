@@ -26,7 +26,7 @@ export default function Footer() {
                   alt="ParthCarRental Logo" 
                   width={140} 
                   height={50} 
-                  style={{ height: 'auto' }}
+                  style={{ width: 'auto', height: 'auto' }}
                   className="object-contain"
                 />
               </div>
@@ -86,7 +86,7 @@ export default function Footer() {
             <ul className="space-y-3.5 text-zinc-400 text-sm pt-2">
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdLocationOn size={20} className="text-red-500 shrink-0" />
-                <span>123 Car Mall, Near Airport, Udaipur, Rajasthan, India</span>
+                <span>6, Chittor Rd, Before Transport Nagar, Adarsh Nagar, Nakoda Nagar, Udaipur, Rajasthan 313001</span>
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdPhone size={18} className="text-red-500 shrink-0" />
