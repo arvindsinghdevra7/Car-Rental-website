@@ -26,6 +26,7 @@ export default function Footer() {
                   alt="ParthCarRental Logo" 
                   width={140} 
                   height={50} 
+                  style={{ height: 'auto' }}
                   className="object-contain"
                 />
               </div>

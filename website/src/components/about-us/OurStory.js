@@ -22,6 +22,7 @@ export default function OurStory() {
               src="/about-story.png"
               alt="Luxury Car Keys Handover"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           </motion.div>
