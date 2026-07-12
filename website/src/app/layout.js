@@ -2,6 +2,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import TopBar from "@/components/TopBar";
+import Footer from "@/components/Footer";
 import { BookingProvider } from "@/context/BookingContext";
 import BookingModal from "@/components/BookingModal";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
             <Navbar />
             {children}
           </div>
+          <Footer />
           <BookingModal />
         </BookingProvider>
       </body>

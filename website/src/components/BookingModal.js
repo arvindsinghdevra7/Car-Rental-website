@@ -106,7 +106,7 @@ export default function BookingModal() {
       />
 
       {/* Main Modal Card */}
-      <div className="relative bg-zinc-950 border border-zinc-800 text-white rounded-2xl w-full max-w-md p-6 shadow-2xl z-10">
+      <div className="relative bg-zinc-950 border border-zinc-800 text-white rounded-2xl w-full max-w-md p-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto scrollbar-thin">
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-red-600"></div>
 
         {/* Modal Header */}

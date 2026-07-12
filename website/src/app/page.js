@@ -5,6 +5,8 @@ import FeaturedCars from '@/components/home/FeaturedCars';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
+import Faq from '@/components/home/Faq';
+import CallToAction from '@/components/home/CallToAction';
 import { useBooking } from '@/context/BookingContext';
 
 export default function Home() {
@@ -23,6 +25,10 @@ export default function Home() {
       <WhyChooseUs />
       {/* Testimonials section rendering */}
       <Testimonials />
+      {/* Faq section rendering */}
+      <Faq />
+      {/* CallToAction section rendering */}
+      <CallToAction />
     </main>
   );
 }

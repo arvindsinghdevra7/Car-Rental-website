@@ -73,30 +73,35 @@ export default function HowItWorks() {
             <motion.div 
               key={step.id} 
               variants={stepVariants}
-              className="relative z-10 flex flex-col items-center text-center group"
+              className="relative z-10 flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-5 md:gap-0 group"
             >
-              {/* Vertical Connector Line (Only for mobile, hides on last item) */}
-              {index !== STEPS.length - 1 && (
-                <div className="block md:hidden absolute top-20 bottom-[-48px] w-[2px] bg-zinc-200 left-1/2 -translate-x-1/2 z-0"></div>
-              )}
-
-              {/* Icon Circle Container */}
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-zinc-200 group-hover:border-red-600/50 rounded-full flex items-center justify-center shadow-md transition-all duration-300 group-hover:translate-y-[-4px] relative z-10">
-                {step.icon}
-                
-                {/* Step Number Circle */}
-                <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold border-2 border-white">
-                  {step.id}
+              {/* Circle Wrapper to hold icon and line */}
+              <div className="relative shrink-0 flex flex-col items-center">
+                {/* Icon Circle Container */}
+                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-zinc-200 group-hover:border-red-600/50 rounded-full flex items-center justify-center shadow-md transition-all duration-300 group-hover:translate-y-[-4px] relative z-10">
+                  {step.icon}
+                  
+                  {/* Step Number Circle */}
+                  <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold border-2 border-white">
+                    {step.id}
+                  </div>
                 </div>
+
+                {/* Vertical Connector Line (Only for mobile, hides on last item) */}
+                {index !== STEPS.length - 1 && (
+                  <div className="block md:hidden absolute top-16 bottom-[-32px] w-[2px] bg-zinc-200 z-0"></div>
+                )}
               </div>
 
               {/* Step Text Contents */}
-              <h3 className="text-lg sm:text-xl font-bold mt-4 sm:mt-6 text-zinc-900 group-hover:text-red-600 transition-colors duration-300">
-                {step.title}
-              </h3>
-              <p className="text-zinc-600 text-xs sm:text-sm mt-2 sm:mt-3 max-w-[260px] leading-relaxed">
-                {step.description}
-              </p>
+              <div className="pt-2 md:pt-0">
+                <h3 className="text-base sm:text-lg md:text-xl font-bold mt-0 md:mt-6 text-zinc-900 group-hover:text-red-600 transition-colors duration-300">
+                  {step.title}
+                </h3>
+                <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 md:mt-3 max-w-[260px] leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
 
             </motion.div>
           ))}

@@ -1,0 +1,130 @@
+'use client';
+
+import Link from 'next/link';
+import Image from 'next/image';
+import { MdLocationOn, MdPhone, MdEmail } from 'react-icons/md';
+import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#0f1115] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
+      
+      {/* Decorative Glow */}
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        
+        {/* Footer Top Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
+          
+          {/* Column 1: Brand Info */}
+          <div className="space-y-4 text-center md:text-left">
+            <Link href="/" className="inline-block">
+              <div className="h-8 flex items-center justify-center md:justify-start">
+                <Image 
+                  src="/Parthcarlogo.png" 
+                  alt="ParthCarRental Logo" 
+                  width={140} 
+                  height={50} 
+                  className="object-contain"
+                />
+              </div>
+            </Link>
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+              Premium car rental services providing top-tier luxury SUVs, hatchbacks, and sedans. Drive in style and extreme comfort.
+            </p>
+            {/* Social Icons */}
+            <div className="flex gap-4 justify-center md:justify-start pt-2">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
+                <FaFacebook size={18} />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
+                <FaInstagram size={18} />
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
+                <FaTwitter size={18} />
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div className="space-y-4 text-center md:text-left">
+            <div className="h-8 flex items-center justify-center md:justify-start">
+              <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
+                Quick Links
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
+              </h4>
+            </div>
+            <ul className="space-y-2.5 text-zinc-400 text-sm pt-2">
+              <li>
+                <Link href="/" className="hover:text-red-500 transition-colors duration-200">Home</Link>
+              </li>
+              <li>
+                <Link href="/about-us" className="hover:text-red-500 transition-colors duration-200">About Us</Link>
+              </li>
+              <li>
+                <Link href="/cars" className="hover:text-red-500 transition-colors duration-200">Our Fleet</Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-red-500 transition-colors duration-200">Services</Link>
+              </li>
+              <li>
+                <Link href="/contact-us" className="hover:text-red-500 transition-colors duration-200">Contact Us</Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Contact Details */}
+          <div className="space-y-4 text-center md:text-left">
+            <div className="h-8 flex items-center justify-center md:justify-start">
+              <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
+                Contact Info
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
+              </h4>
+            </div>
+            <ul className="space-y-3.5 text-zinc-400 text-sm pt-2">
+              <li className="flex items-center justify-center md:justify-start gap-3">
+                <MdLocationOn size={20} className="text-red-500 shrink-0" />
+                <span>123 Car Mall, Near Airport, Udaipur, Rajasthan, India</span>
+              </li>
+              <li className="flex items-center justify-center md:justify-start gap-3">
+                <MdPhone size={18} className="text-red-500 shrink-0" />
+                <a href="tel:+919876543210" className="hover:text-red-500 transition-colors duration-200">+91 98765 43210</a>
+              </li>
+              <li className="flex items-center justify-center md:justify-start gap-3">
+                <MdEmail size={18} className="text-red-500 shrink-0" />
+                <a href="mailto:info@parthcarrental.com" className="hover:text-red-500 transition-colors duration-200">info@parthcarrental.com</a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Opening Hours */}
+          <div className="space-y-4 text-center md:text-left">
+            <div className="h-8 flex items-center justify-center md:justify-start">
+              <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
+                Business Hours
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
+              </h4>
+            </div>
+            <div className="text-zinc-400 text-sm space-y-2 pt-2 leading-relaxed">
+              <p><span className="font-semibold text-white">Monday - Saturday:</span> 09:00 AM - 08:00 PM</p>
+              <p><span className="font-semibold text-white">Sunday:</span> 10:00 AM - 05:00 PM</p>
+              <p className="text-red-400 text-xs font-semibold uppercase tracking-wider pt-2">⚠️ 24/7 Roadside breakdown support</p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footer Bottom Block */}
+        <div className="border-t border-zinc-900 pt-8 mt-12 flex flex-col sm:flex-row justify-between items-center gap-4 text-zinc-500 text-xs px-1">
+          <p>© {new Date().getFullYear()} ParthCarRental. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="/privacy-policy" className="hover:text-zinc-300 transition-colors duration-200">Privacy Policy</a>
+            <a href="/terms-and-conditions" className="hover:text-zinc-300 transition-colors duration-200">Terms & Conditions</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+}
