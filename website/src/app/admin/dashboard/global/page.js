@@ -174,19 +174,28 @@ export default function GlobalSettingsPage() {
       )}
 
       {/* Main Settings Form */}
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
-          {/* Card Group 1: General Business Contact */}
-          <div className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <h3 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
-              <FaPhoneAlt className="text-red-500 text-sm" /> Header & Contact Settings
-            </h3>
+          {/* Card Group 1: Header & Contact Settings */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="border-b border-zinc-850 pb-3">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <FaPhoneAlt className="text-red-500 text-xs sm:text-sm" /> 
+                Header & Top Bar Settings
+              </h3>
+              <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
+                Updates top navigation bar contact details
+              </p>
+            </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Display Contact Number</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Display Contact Phone</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Top Bar & Footer</span>
+                </div>
                 <input
                   type="text"
                   name="phone"
@@ -194,12 +203,15 @@ export default function GlobalSettingsPage() {
                   onChange={handleChange}
                   placeholder="+91 86192 21676"
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Support Email Address</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Support Email Address</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Top Bar & Footer</span>
+                </div>
                 <input
                   type="email"
                   name="email"
@@ -207,12 +219,15 @@ export default function GlobalSettingsPage() {
                   onChange={handleChange}
                   placeholder="info@parthcarrental.com"
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Business Working Hours</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Working Hours Label</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Footer Only</span>
+                </div>
                 <input
                   type="text"
                   name="timings"
@@ -220,116 +235,154 @@ export default function GlobalSettingsPage() {
                   onChange={handleChange}
                   placeholder="Mon - Sat: 9:00 AM - 8:00 PM"
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                 />
               </div>
             </div>
           </div>
 
-          {/* Card Group 2: Footer & Address */}
-          <div className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <h3 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
-              <FaMapMarkerAlt className="text-red-500 text-sm" /> Office Location Settings
-            </h3>
+          {/* Card Group 2: Office & Social Redirects */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="border-b border-zinc-850 pb-3">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <FaMapMarkerAlt className="text-red-500 text-xs sm:text-sm" /> 
+                Office Location & Social Settings
+              </h3>
+              <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
+                Updates physical address blocks and social redirects
+              </p>
+            </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Physical Address Text</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Physical Office Address</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Footer Address Block</span>
+                </div>
                 <textarea
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  rows="3"
+                  rows="2"
                   placeholder="Office address details..."
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none transition-colors"
                 />
               </div>
 
-              <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Facebook Page Link</label>
-                <input
-                  type="url"
-                  name="facebookUrl"
-                  value={formData.facebookUrl}
-                  onChange={handleChange}
-                  placeholder="https://facebook.com/page"
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Facebook Link</label>
+                  </div>
+                  <input
+                    type="url"
+                    name="facebookUrl"
+                    value={formData.facebookUrl}
+                    onChange={handleChange}
+                    placeholder="https://facebook.com"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
+                  />
+                </div>
 
-              <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Instagram Page Link</label>
-                <input
-                  type="url"
-                  name="instagramUrl"
-                  value={formData.instagramUrl}
-                  onChange={handleChange}
-                  placeholder="https://instagram.com/profile"
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Instagram Link</label>
+                  </div>
+                  <input
+                    type="url"
+                    name="instagramUrl"
+                    value={formData.instagramUrl}
+                    onChange={handleChange}
+                    placeholder="https://instagram.com"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Card Group 3: WhatsApp Action Button Settings */}
-          <div className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <h3 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
-              <FaWhatsapp className="text-red-500 text-sm" /> WhatsApp Chat Widget
-            </h3>
+          {/* Card Group 3: Floating WhatsApp Widget */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="border-b border-zinc-850 pb-3">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <FaWhatsapp className="text-red-500 text-xs sm:text-sm" /> 
+                WhatsApp Chat Button Widget
+              </h3>
+              <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
+                Configures the floating click-to-chat action widget
+              </p>
+            </div>
             
             <div className="space-y-4">
-              <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">WhatsApp Business Number (with Country Code, no +)</label>
-                <input
-                  type="text"
-                  name="whatsappNumber"
-                  value={formData.whatsappNumber}
-                  onChange={handleChange}
-                  placeholder="e.g. 918619221676"
-                  required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">WhatsApp Number</label>
+                  </div>
+                  <input
+                    type="text"
+                    name="whatsappNumber"
+                    value={formData.whatsappNumber}
+                    onChange={handleChange}
+                    placeholder="e.g. 918619221676"
+                    required
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Glow Tooltip Text</label>
+                  </div>
+                  <input
+                    type="text"
+                    name="whatsappTooltip"
+                    value={formData.whatsappTooltip}
+                    onChange={handleChange}
+                    placeholder="Chat on WhatsApp"
+                    required
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
+                  />
+                </div>
               </div>
 
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Glow Hover Tooltip Text</label>
-                <input
-                  type="text"
-                  name="whatsappTooltip"
-                  value={formData.whatsappTooltip}
-                  onChange={handleChange}
-                  placeholder="Chat with our Tour Expert!"
-                  required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Auto-fill Chat Message Template</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Prefilled Chat Template Message</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">WhatsApp API URL</span>
+                </div>
                 <textarea
                   name="whatsappMessage"
                   value={formData.whatsappMessage}
                   onChange={handleChange}
-                  rows="3"
-                  placeholder="Hello! I would like to inquire about booking..."
+                  rows="2"
+                  placeholder="Hello! I would like to inquire..."
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none transition-colors"
                 />
               </div>
             </div>
           </div>
 
-          {/* Card Group 4: Booking Policy Constraints */}
-          <div className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <h3 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-zinc-800 pb-3">
-              <FaUserCheck className="text-red-500 text-sm" /> Booking Policies & Requirements
-            </h3>
+          {/* Card Group 4: Booking Modal Policy Constraints */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="border-b border-zinc-850 pb-3">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <FaUserCheck className="text-red-500 text-xs sm:text-sm" /> 
+                Booking Modal & Policy Rules
+              </h3>
+              <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
+                Configures accordion terms and age limits in reservation popup
+              </p>
+            </div>
             
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Min Age for Cars</label>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Min Age (Cars)</label>
+                  </div>
                   <input
                     type="number"
                     name="minAgeCar"
@@ -337,11 +390,13 @@ export default function GlobalSettingsPage() {
                     onChange={handleChange}
                     min="18"
                     required
-                    className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Min Age for Bikes</label>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Min Age (Bikes)</label>
+                  </div>
                   <input
                     type="number"
                     name="minAgeBike"
@@ -349,34 +404,40 @@ export default function GlobalSettingsPage() {
                     onChange={handleChange}
                     min="16"
                     required
-                    className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Security Deposit Terms Description</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Security Deposit Policy</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Modal Accordion</span>
+                </div>
                 <textarea
                   name="securityDepositTerms"
                   value={formData.securityDepositTerms}
                   onChange={handleChange}
                   rows="2"
-                  placeholder="Rules about DL and security deposits..."
+                  placeholder="Security deposit instructions..."
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Fuel Policy Terms Description</label>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-zinc-400 text-xs font-extrabold uppercase tracking-wider">Fuel Return Policy Description</label>
+                  <span className="bg-zinc-950 text-zinc-500 text-[9px] font-black uppercase px-2 py-0.5 rounded border border-zinc-850">Modal Accordion</span>
+                </div>
                 <textarea
                   name="fuelPolicyTerms"
                   value={formData.fuelPolicyTerms}
                   onChange={handleChange}
                   rows="2"
-                  placeholder="Same-to-same fuel constraints text..."
+                  placeholder="Same-to-same return instructions..."
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none transition-colors"
                 />
               </div>
             </div>
@@ -385,11 +446,11 @@ export default function GlobalSettingsPage() {
         </div>
 
         {/* Submit Actions Block */}
-        <div className="flex justify-end pt-4 border-t border-zinc-800/80">
+        <div className="flex justify-end pt-4 border-t border-zinc-850">
           <button
             type="submit"
             disabled={saving}
-            className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2 disabled:opacity-50"
+            className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-6 py-3.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2 disabled:opacity-50"
           >
             <FaSave size={14} />
             {saving ? 'Saving Configurations...' : 'Save Configurations'}
