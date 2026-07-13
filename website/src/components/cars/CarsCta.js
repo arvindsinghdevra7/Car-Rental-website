@@ -3,14 +3,14 @@
 import { FaPhoneAlt } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
-export default function CarsCta({ 
-  title = "Not sure which car to choose?", 
-  subtitle = "Call our Rajasthan local tour expert for instant booking guidance and custom packages." 
+export default function CarsCta({
+  title = "Not sure which car to choose?",
+  subtitle = "Call our Rajasthan local tour expert for instant booking guidance and custom packages."
 }) {
   return (
     <section className="py-12 bg-[#f5f3ef] border-t border-zinc-200/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        
+
         {/* Banner container */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -31,7 +31,7 @@ export default function CarsCta({
 
           {/* Call Trigger Button */}
           <a
-            href="tel:+919876543210"
+            href="tel:+918619221676"
             className="flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-red-600/10 hover:scale-105 transition-all duration-300 cursor-pointer text-sm"
           >
             <FaPhoneAlt size={14} />

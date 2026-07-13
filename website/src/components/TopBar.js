@@ -12,11 +12,11 @@ export default function TopBar() {
             <MdEmail size={16} className="shrink-0" />
             <span className="truncate max-w-[140px] xs:max-w-none">info@parthcarrental.com</span>
           </a>
-          
+
           {/* Ek chota divider line mobile par dono ke beech */}
           <span className="text-white/40">|</span>
 
-          <a href="tel:+919876543210" className="flex items-center gap-1.5 hover:text-gray-200 transition">
+          <a href="tel:+918619221676" className="flex items-center gap-1.5 hover:text-gray-200 transition">
             <MdPhone size={16} className="shrink-0" />
             <span className="whitespace-nowrap">+91 98765 43210</span>
           </a>

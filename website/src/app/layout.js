@@ -5,6 +5,7 @@ import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import { BookingProvider } from "@/context/BookingContext";
 import BookingModal from "@/components/BookingModal";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const geist = Geist({ subsets: ["latin"] });
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
           </div>
           <Footer />
           <BookingModal />
+          <WhatsAppButton />
         </BookingProvider>
       </body>
     </html>

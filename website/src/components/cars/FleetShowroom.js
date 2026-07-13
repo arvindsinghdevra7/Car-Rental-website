@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useBooking } from '@/context/BookingContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FaSearch } from 'react-icons/fa';
 
 // Expanded Cars List for Fleet Page
 const FLEET_CARS = [
@@ -104,19 +105,23 @@ export default function FleetShowroom() {
   const [category, setCategory] = useState('All');
   const [transmission, setTransmission] = useState('All');
   const [fuel, setFuel] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Filter Logic
   const filteredCars = FLEET_CARS.filter((car) => {
     const matchesCategory = category === 'All' || car.category === category;
     const matchesTransmission = transmission === 'All' || car.transmission === transmission;
     const matchesFuel = fuel === 'All' || car.fuel === fuel;
-    return matchesCategory && matchesTransmission && matchesFuel;
+    const matchesSearch = car.brand.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          car.model.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesTransmission && matchesFuel && matchesSearch;
   });
 
   const resetFilters = () => {
     setCategory('All');
     setTransmission('All');
     setFuel('All');
+    setSearchQuery('');
   };
 
   return (
@@ -151,6 +156,20 @@ export default function FleetShowroom() {
           {/* Selector Dropdowns */}
           <div className="flex flex-wrap gap-4 w-full md:w-auto items-center justify-end">
             
+            {/* Live Search Input Bar */}
+            <div className="relative flex-grow md:flex-initial w-full md:w-60">
+              <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+                <FaSearch size={13} />
+              </span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search vehicle model..."
+                className="w-full bg-zinc-50 border border-zinc-200 focus:border-red-600 rounded-xl pl-9 pr-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 focus:outline-none placeholder-zinc-400"
+              />
+            </div>
+
             {/* Transmission Selector */}
             <div className="flex-grow md:flex-initial">
               <select
@@ -178,7 +197,7 @@ export default function FleetShowroom() {
             </div>
 
             {/* Reset Button (Only visible when filters are custom active) */}
-            {(category !== 'All' || transmission !== 'All' || fuel !== 'All') && (
+            {(category !== 'All' || transmission !== 'All' || fuel !== 'All' || searchQuery !== '') && (
               <button
                 onClick={resetFilters}
                 className="w-full md:w-auto text-xs text-red-600 hover:text-red-700 font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-200"

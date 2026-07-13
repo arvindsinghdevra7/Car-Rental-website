@@ -30,6 +30,7 @@ export default function BookingModal() {
   const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [successMsg, setSuccessMsg] = useState('');
   const [vehicleType, setVehicleType] = useState('car'); // car or bike
+  const [showPolicy, setShowPolicy] = useState(false);
 
   const isBike = ['5', '6', '7', '8'].includes(formData.carId);
 
@@ -56,6 +57,7 @@ export default function BookingModal() {
       setSuccessMsg('');
       setEstimatedPrice(0);
       setVehicleType('car');
+      setShowPolicy(false);
     }
   }, [isOpen, selectedCarId]);
 
@@ -297,6 +299,34 @@ export default function BookingModal() {
                   className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
                 />
               </div>
+            </div>
+
+            {/* Policy Accordion Button */}
+            <div className="border border-zinc-800 rounded-lg overflow-hidden mt-4">
+              <button
+                type="button"
+                onClick={() => setShowPolicy(!showPolicy)}
+                className="w-full bg-zinc-900/60 hover:bg-zinc-900 px-4 py-2.5 text-left text-xs font-bold text-zinc-400 flex justify-between items-center transition cursor-pointer"
+              >
+                <span>📋 RENTAL POLICY & DOCUMENTS</span>
+                <span>{showPolicy ? '▲' : '▼'}</span>
+              </button>
+              {showPolicy && (
+                <div className="bg-zinc-950/80 p-4 border-t border-zinc-800 text-[11px] sm:text-xs text-zinc-400 space-y-2.5 leading-relaxed">
+                  <p>
+                    <strong className="text-zinc-300">🪪 Required Documents:</strong> Original Aadhaar Card and valid Driving License are mandatory to be verified at the time of vehicle delivery/pickup.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-300">🔑 Security Deposit:</strong> A fully refundable security deposit is applicable depending on the selected vehicle type.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-300">⛽ Fuel Policy:</strong> Vehicles are delivered with some fuel and must be returned with the same fuel level (Same-to-Same policy).
+                  </p>
+                  <p>
+                    <strong className="text-zinc-300">🔞 Age Restriction:</strong> The driver must be 21+ years of age and hold a valid non-learner LMV license.
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Live Price Estimation Display */}

@@ -12,7 +12,7 @@ export default function ContactDetails() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formState.name || !formState.phone) return;
-    
+
     // Simulate submission
     setIsSubmitted(true);
     setTimeout(() => {
@@ -25,7 +25,7 @@ export default function ContactDetails() {
     <section className="py-12 sm:py-20 bg-[#fbfbfa] text-zinc-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
+
           {/* LEFT COLUMN: Message Contact Form (Grid col-span 7) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -40,7 +40,7 @@ export default function ContactDetails() {
             </div>
 
             {isSubmitted ? (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="bg-emerald-50 border border-emerald-100 p-6 rounded-2xl text-center space-y-3"
@@ -55,7 +55,7 @@ export default function ContactDetails() {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                
+
                 {/* Name and Phone Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
@@ -128,7 +128,7 @@ export default function ContactDetails() {
           >
             {/* Quick Contacts Card */}
             <div className="bg-white border border-zinc-200/80 p-6 sm:p-8 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.01)] space-y-5">
-              
+
               <div className="flex gap-4 items-start">
                 <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0">
                   <FaMapMarkerAlt className="text-red-600 text-lg" />
@@ -148,7 +148,7 @@ export default function ContactDetails() {
                 <div>
                   <h4 className="text-sm font-bold text-zinc-900">Phone Contacts</h4>
                   <p className="text-xs text-zinc-500 mt-0.5">
-                    <a href="tel:+919876543210" className="hover:text-red-600 transition-colors font-semibold block">+91 98765 43210</a>
+                    <a href="tel:+918619221676" className="hover:text-red-600 transition-colors font-semibold block">+91 98765 43210</a>
                     <a href="tel:+919876543211" className="hover:text-red-600 transition-colors block">+91 98765 43211</a>
                   </p>
                 </div>

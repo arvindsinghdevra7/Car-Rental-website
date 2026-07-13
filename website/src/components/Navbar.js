@@ -13,8 +13,15 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         
         {/* Logo */}
-        <Link href="/">
-          <Image src="/Parthcarlogo.png" alt="ParthCarRental" width={150} height={55} priority style={{ width: 'auto', height: 'auto' }} />
+        <Link href="/" className="inline-block">
+          <Image 
+            src="/Parthcarlogo.png" 
+            alt="ParthCarRental" 
+            width={150} 
+            height={55} 
+            priority 
+            className="w-32 sm:w-40 h-auto object-contain" 
+          />
         </Link>
 
         {/* Desktop Links - Center */}

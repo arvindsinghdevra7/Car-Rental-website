@@ -8,26 +8,25 @@ import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
 export default function Footer() {
   return (
     <footer className="bg-[#0f1115] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
-      
+
       {/* Decorative Glow */}
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[100px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        
+
         {/* Footer Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
-          
+
           {/* Column 1: Brand Info */}
           <div className="space-y-4 text-center md:text-left">
             <Link href="/" className="inline-block">
               <div className="h-8 flex items-center justify-center md:justify-start">
-                <Image 
-                  src="/Parthcarlogo.png" 
-                  alt="ParthCarRental Logo" 
-                  width={140} 
-                  height={50} 
-                  style={{ width: 'auto', height: 'auto' }}
-                  className="object-contain"
+                <Image
+                  src="/Parthcarlogo.png"
+                  alt="ParthCarRental Logo"
+                  width={140}
+                  height={50}
+                  className="w-28 h-auto object-contain"
                 />
               </div>
             </Link>
@@ -64,10 +63,13 @@ export default function Footer() {
                 <Link href="/about-us" className="hover:text-red-500 transition-colors duration-200">About Us</Link>
               </li>
               <li>
-                <Link href="/cars" className="hover:text-red-500 transition-colors duration-200">Our Fleet</Link>
+                <Link href="/cars" className="hover:text-red-500 transition-colors duration-200">Cars</Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-red-500 transition-colors duration-200">Services</Link>
+              </li>
+              <li>
+                <Link href="/blog" className="hover:text-red-500 transition-colors duration-200">Blog</Link>
               </li>
               <li>
                 <Link href="/contact-us" className="hover:text-red-500 transition-colors duration-200">Contact Us</Link>
@@ -90,7 +92,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdPhone size={18} className="text-red-500 shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-red-500 transition-colors duration-200">+91 98765 43210</a>
+                <a href="tel:+918619221676" className="hover:text-red-500 transition-colors duration-200">+91 98765 43210</a>
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdEmail size={18} className="text-red-500 shrink-0" />

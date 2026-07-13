@@ -10,7 +10,7 @@ export default function ServicesCta() {
   return (
     <section className="py-12 sm:py-16 bg-[#f5f3ef] border-t border-zinc-200/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        
+
         {/* Banner Card Wrapper */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -32,7 +32,7 @@ export default function ServicesCta() {
           {/* Action buttons */}
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto shrink-0">
             <a
-              href="tel:+919876543210"
+              href="tel:+918619221676"
               className="flex items-center justify-center gap-2 bg-transparent border-2 border-zinc-200 hover:border-red-600 hover:text-red-600 text-zinc-700 font-bold px-6 py-3 rounded-xl transition-all duration-300 text-sm"
             >
               <FaPhoneAlt size={12} />
