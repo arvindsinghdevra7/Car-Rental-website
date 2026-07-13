@@ -1,12 +1,25 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
 import { BLOG_POSTS } from '@/data/blogData';
 
-export default function BlogList() {
+export default function BlogList({ initialBlogs = [] }) {
+  const [blogs, setBlogs] = useState(initialBlogs);
+
+  // Sync state if props update
+  useEffect(() => {
+    if (initialBlogs && initialBlogs.length > 0) {
+      setBlogs(initialBlogs);
+    }
+  }, [initialBlogs]);
+
+  // Fallback to static mockup data if database is completely empty
+  const activeList = blogs.length > 0 ? blogs : BLOG_POSTS;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -45,67 +58,86 @@ export default function BlogList() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
         >
-          {BLOG_POSTS.map((post) => (
-            <motion.div
-              key={post.id}
-              variants={itemVariants}
-              className="bg-white border border-zinc-200/80 rounded-2xl overflow-hidden hover:border-red-600/30 hover:translate-y-[-4px] transition-all duration-300 flex flex-col group shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
-            >
-              {/* Blog Image Header */}
-              <div className="relative h-[160px] w-full bg-zinc-50 overflow-hidden">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                
-                {/* Category Pill Tag */}
-                <span className="absolute top-3 left-3 bg-red-600 text-[9px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full text-white">
-                  {post.category}
-                </span>
-              </div>
+          {activeList.map((post) => {
+            const idOrSlug = post.slug || post.id;
+            const title = post.blogTitle || post.title;
+            const subtitle = post.subtitle || post.description;
+            const image = post.featureImage || post.image || '/blog_road_trip.png';
+            const category = post.category || 'Travel';
+            const readTime = post.readTime || '5 min read';
+            
+            // Format dynamic date
+            const dateStr = post.publishedDate 
+              ? new Date(post.publishedDate).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric'
+                })
+              : post.date;
 
-              {/* Blog Content Details */}
-              <div className="p-5 flex-grow flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  {/* Meta Dates & Read Time */}
-                  <div className="flex items-center gap-4 text-[10px] sm:text-xs text-zinc-400 font-medium">
-                    <span className="flex items-center gap-1.5">
-                      <FaCalendarAlt />
-                      {post.date}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <FaClock />
-                      {post.readTime}
-                    </span>
+            return (
+              <motion.div
+                key={idOrSlug}
+                variants={itemVariants}
+                className="bg-white border border-zinc-200/80 rounded-2xl overflow-hidden hover:border-red-600/30 hover:translate-y-[-4px] transition-all duration-300 flex flex-col group shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
+              >
+                {/* Blog Image Header */}
+                <div className="relative h-[160px] w-full bg-zinc-50 overflow-hidden">
+                  <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    unoptimized={true}
+                  />
+                  
+                  {/* Category Pill Tag */}
+                  <span className="absolute top-3 left-3 bg-red-600 text-[9px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full text-white">
+                    {category}
+                  </span>
+                </div>
+
+                {/* Blog Content Details */}
+                <div className="p-5 flex-grow flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    {/* Meta Dates & Read Time */}
+                    <div className="flex items-center gap-4 text-[10px] sm:text-xs text-zinc-400 font-medium">
+                      <span className="flex items-center gap-1.5">
+                        <FaCalendarAlt />
+                        {dateStr}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <FaClock />
+                        {readTime}
+                      </span>
+                    </div>
+                    
+                    {/* Title */}
+                    <h3 className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-red-600 transition-colors duration-300 line-clamp-2 leading-snug">
+                      {title}
+                    </h3>
+                    
+                    {/* Description */}
+                    <p className="text-zinc-500 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                      {subtitle}
+                    </p>
                   </div>
-                  
-                  {/* Title */}
-                  <h3 className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-red-600 transition-colors duration-300 line-clamp-2 leading-snug">
-                    {post.title}
-                  </h3>
-                  
-                  {/* Description */}
-                  <p className="text-zinc-500 text-xs sm:text-sm leading-relaxed line-clamp-3">
-                    {post.description}
-                  </p>
+
+                  {/* Read More Link Trigger */}
+                  <div className="pt-2 border-t border-zinc-100">
+                    <Link 
+                      href={`/blog/${idOrSlug}`} 
+                      className="text-xs font-extrabold text-red-600 hover:text-red-700 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    >
+                      Read Full Article →
+                    </Link>
+                  </div>
                 </div>
 
-                {/* Read More Link Trigger */}
-                <div className="pt-2 border-t border-zinc-100">
-                  <Link 
-                    href={`/blog/${post.id}`} 
-                    className="text-xs font-extrabold text-red-600 hover:text-red-700 transition-colors uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
-                  >
-                    Read Full Article →
-                  </Link>
-                </div>
-              </div>
-
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </motion.div>
 
       </div>

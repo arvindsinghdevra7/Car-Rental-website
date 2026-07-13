@@ -77,7 +77,7 @@ export default function BlogPostClient({ post }) {
         >
           <Link 
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-600 hover:text-red-700 transition-colors uppercase tracking-wider"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-650 hover:text-red-750 transition-colors uppercase tracking-wider"
           >
             <FaArrowLeft size={12} />
             Back to Travel Blog
@@ -86,48 +86,63 @@ export default function BlogPostClient({ post }) {
 
         {/* Content Body Block */}
         <article className="prose prose-zinc max-w-none">
-          {/* Introduction blockquote */}
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8"
-          >
-            {post.introduction}
-          </motion.p>
-
-          {/* Section details list */}
-          <div className="space-y-8 mt-6">
-            {post.content.map((section, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="space-y-3"
+          {post.blogContent ? (
+            // Render the rich HTML content directly from Lexical Editor
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              dangerouslySetInnerHTML={{ __html: post.blogContent }} 
+              className="styled-blog-content mt-6 leading-relaxed"
+            />
+          ) : (
+            <>
+              {/* Introduction blockquote */}
+              <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8"
               >
-                <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight leading-snug">
-                  {section.subheading}
-                </h3>
-                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
-                  {section.text}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+                {post.introduction}
+              </motion.p>
 
-          {/* Conclusion Highlight Section */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="bg-zinc-50 border border-zinc-200/60 p-5 sm:p-7 rounded-2xl text-zinc-700 text-sm sm:text-base leading-relaxed mt-10 font-semibold"
-          >
-            <h4 className="text-zinc-900 font-extrabold mb-1.5 uppercase tracking-wider text-xs sm:text-sm">Summary Guidance</h4>
-            {post.conclusion}
-          </motion.div>
+              {/* Section details list */}
+              <div className="space-y-8 mt-6">
+                {post.content && post.content.map((section, idx) => (
+                  <motion.div 
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="space-y-3"
+                  >
+                    <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight leading-snug">
+                      {section.subheading}
+                    </h3>
+                    <p className="text-zinc-650 text-sm sm:text-base leading-relaxed">
+                      {section.text}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Conclusion Highlight Section */}
+              {post.conclusion && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-zinc-50 border border-zinc-200/60 p-5 sm:p-7 rounded-2xl text-zinc-700 text-sm sm:text-base leading-relaxed mt-10 font-semibold"
+                >
+                  <h4 className="text-zinc-900 font-extrabold mb-1.5 uppercase tracking-wider text-xs sm:text-sm">Summary Guidance</h4>
+                  {post.conclusion}
+                </motion.div>
+              )}
+            </>
+          )}
         </article>
 
       </div>

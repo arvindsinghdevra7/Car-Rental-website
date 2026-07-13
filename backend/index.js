@@ -7,6 +7,7 @@ const bookingRoutes= require('./src/routes/bookingRoutes')
 const globalRoutes = require('./src/routes/globalRoutes');
 const contactRoutes = require('./src/routes/contactRoutes');
 const seoRoutes = require('./src/routes/seoRoutes');
+const blogRoutes = require('./src/routes/blogRoutes');
 const cors = require('cors');
 
 // .env file load karo
@@ -31,6 +32,7 @@ app.use('/api/bookings',bookingRoutes)
 app.use('/api/global', globalRoutes);
 app.use('/api/contacts', contactRoutes);
 app.use('/api/seo', seoRoutes);
+app.use('/api/blogs', blogRoutes);
 
 // Test route - browser mein check karne ke liye
 app.get('/',(req,res)=>{
