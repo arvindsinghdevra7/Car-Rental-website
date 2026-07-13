@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useBooking } from '@/context/BookingContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -100,6 +100,25 @@ const FLEET_CARS = [
 
 export default function FleetShowroom() {
   const { openBooking } = useBooking();
+  const [dbCars, setDbCars] = useState([]);
+
+  // Load database fleet dynamically on mount
+  useEffect(() => {
+    const fetchShowroom = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/api/cars');
+        if (res.ok) {
+          const data = await res.json();
+          setDbCars(data);
+        }
+      } catch (err) {
+        console.warn('Backend API offline, using fallback mock fleet.');
+      }
+    };
+    fetchShowroom();
+  }, []);
+
+  const activeFleet = dbCars.length > 0 ? dbCars : FLEET_CARS;
 
   // Filters State
   const [category, setCategory] = useState('All');
@@ -108,13 +127,17 @@ export default function FleetShowroom() {
   const [searchQuery, setSearchQuery] = useState('');
 
   // Filter Logic
-  const filteredCars = FLEET_CARS.filter((car) => {
-    const matchesCategory = category === 'All' || car.category === category;
-    const matchesTransmission = transmission === 'All' || car.transmission === transmission;
-    const matchesFuel = fuel === 'All' || car.fuel === fuel;
+  const filteredCars = activeFleet.filter((car) => {
+    const isBike = car.category === 'Bike';
+    const matchesCategory = 
+      category === 'All' ||
+      (category === 'Bike' && isBike) ||
+      (category === 'Cars' && !isBike);
+    const matchesTransmission = transmission === 'All' || (car.transmission || 'Manual') === transmission;
+    const matchesFuel = fuel === 'All' || (car.fuel || 'Petrol') === fuel;
     const matchesSearch = car.brand.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           car.model.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesTransmission && matchesFuel && matchesSearch;
+    return matchesCategory && matchesTransmission && matchesFuel && matchesSearch && car.isAvailable;
   });
 
   const resetFilters = () => {
@@ -135,18 +158,17 @@ export default function FleetShowroom() {
           <div className="flex bg-zinc-100 p-1 rounded-xl w-full md:w-auto overflow-x-auto scrollbar-none">
             {[
               { label: 'All', value: 'All' },
-              { label: 'SUV', value: 'SUV' },
-              { label: 'Hatchback', value: 'Hatchback' },
+              { label: 'Cars', value: 'Cars' },
               { label: 'Bikes / Scooters', value: 'Bike' }
             ].map((cat) => (
               <button
                 key={cat.value}
                 onClick={() => setCategory(cat.value)}
-                className={`flex-grow md:flex-initial px-6 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                  category === cat.value
-                    ? 'bg-red-600 text-white shadow-sm'
-                    : 'text-zinc-500 hover:text-zinc-800'
-                }`}
+                className="flex-grow md:flex-initial px-6 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap text-zinc-500 hover:text-zinc-800"
+                style={{
+                  backgroundColor: category === cat.value ? '#dc2626' : 'transparent',
+                  color: category === cat.value ? 'white' : ''
+                }}
               >
                 {cat.label}
               </button>
@@ -217,81 +239,89 @@ export default function FleetShowroom() {
         >
           <AnimatePresence mode="popLayout">
             {filteredCars.length > 0 ? (
-              filteredCars.map((car) => (
-                <motion.div 
-                  key={car.id} 
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white border border-zinc-200/80 rounded-xl sm:rounded-2xl overflow-hidden hover:border-red-600/40 transition-all duration-300 flex flex-col group hover:translate-y-[-4px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
-                >
-                  
-                  {/* Car Image Header */}
-                  <div className="relative h-[110px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
-                    <div className="relative w-full h-full flex items-center justify-center">
-                      <Image
-                        src={car.image}
-                        alt={`${car.brand} ${car.model}`}
-                        width={260}
-                        height={160}
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-contain w-auto h-full max-h-[80px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
+              filteredCars.map((car) => {
+                const carId = car._id || car.id;
+                const price = car.pricePerDay || car.price;
+                const seats = car.seats || (car.category === 'Bike' ? 2 : 5);
+                const fuel = car.fuel || 'Petrol';
+                const transmission = car.transmission || 'Manual';
+
+                return (
+                  <motion.div 
+                    key={carId} 
+                    layout
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-white border border-zinc-200/80 rounded-xl sm:rounded-2xl overflow-hidden hover:border-red-600/40 transition-all duration-300 flex flex-col group hover:translate-y-[-4px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
+                  >
                     
-                    {/* Category Tag */}
-                    <span className="absolute top-2 left-2 bg-red-600 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-white">
-                      {car.category}
-                    </span>
-                  </div>
-
-                  {/* Car Details Content */}
-                  <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-zinc-400 text-[9px] sm:text-xs font-semibold uppercase truncate">{car.brand}</h3>
-                      <h4 className="text-sm sm:text-lg font-bold text-zinc-900 group-hover:text-red-600 transition-colors duration-300 mt-0.5 truncate">
-                        {car.model}
-                      </h4>
-
-                      {/* Specs Badges */}
-                      <div className="grid grid-cols-3 gap-1 sm:gap-2 mt-3 text-center">
-                        <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
-                          <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Trans</p>
-                          <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{car.transmission === 'Automatic' ? 'Auto' : 'Manual'}</p>
-                        </div>
-                        <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
-                          <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Fuel</p>
-                          <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{car.fuel}</p>
-                        </div>
-                        <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
-                          <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Seats</p>
-                          <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{car.seats} Str</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Footer Part: Pricing and Action */}
-                    <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
-                      <div className="leading-tight">
-                        <span className="text-zinc-400 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
-                        <span className="text-red-600 font-extrabold text-base sm:text-lg">₹{car.price}</span>
+                    {/* Car Image Header */}
+                    <div className="relative h-[110px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
+                      <div className="relative w-full h-full flex items-center justify-center">
+                        <Image
+                          src={car.image}
+                          alt={`${car.brand} ${car.model}`}
+                          width={260}
+                          height={160}
+                          sizes="(max-width: 768px) 50vw, 25vw"
+                          className="object-contain w-auto h-full max-h-[80px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
+                        />
                       </div>
                       
-                      {/* Book Now Button */}
-                      <button
-                        onClick={() => openBooking(car.id)}
-                        className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-md sm:rounded-lg transition-all duration-300 shadow-md hover:shadow-red-600/10 cursor-pointer text-center"
-                      >
-                        Book Now
-                      </button>
+                      {/* Category Tag */}
+                      <span className="absolute top-2 left-2 bg-red-600 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-white">
+                        {car.category}
+                      </span>
                     </div>
 
-                  </div>
+                    {/* Car Details Content */}
+                    <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-zinc-400 text-[9px] sm:text-xs font-semibold uppercase truncate">{car.brand}</h3>
+                        <h4 className="text-sm sm:text-lg font-bold text-zinc-900 group-hover:text-red-600 transition-colors duration-300 mt-0.5 truncate">
+                          {car.model}
+                        </h4>
 
-                </motion.div>
-              ))
+                        {/* Specs Badges */}
+                        <div className="grid grid-cols-3 gap-1 sm:gap-2 mt-3 text-center">
+                          <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
+                            <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Trans</p>
+                            <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{transmission === 'Automatic' ? 'Auto' : 'Manual'}</p>
+                          </div>
+                          <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
+                            <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Fuel</p>
+                            <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{fuel}</p>
+                          </div>
+                          <div className="bg-zinc-50 border border-zinc-100 rounded-md sm:rounded-lg py-1 px-0.5">
+                            <p className="text-[8px] sm:text-[10px] text-zinc-400 font-medium">Seats</p>
+                            <p className="text-[9px] sm:text-[11px] text-zinc-700 font-bold mt-0.5 truncate">{seats} Str</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Footer Part: Pricing and Action */}
+                      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
+                        <div className="leading-tight">
+                          <span className="text-zinc-400 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
+                          <span className="text-red-600 font-extrabold text-base sm:text-lg">₹{price}</span>
+                        </div>
+                        
+                        {/* Book Now Button */}
+                        <button
+                          onClick={() => openBooking(carId)}
+                          className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-md sm:rounded-lg transition-all duration-300 shadow-md hover:shadow-red-600/10 cursor-pointer text-center"
+                        >
+                          Book Now
+                        </button>
+                      </div>
+
+                    </div>
+
+                  </motion.div>
+                );
+              })
             ) : (
               /* No Cars Found Empty State */
               <motion.div

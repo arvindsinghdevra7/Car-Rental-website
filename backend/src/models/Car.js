@@ -11,7 +11,7 @@ const carSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['Sedan', 'SUV', 'Hatchback', 'Luxury'],
+    enum: ['Sedan', 'SUV', 'Hatchback', 'Luxury', 'Bike'],
     required: true
   },
   pricePerDay: {

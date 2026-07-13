@@ -1,0 +1,497 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  FaCar, 
+  FaMotorcycle, 
+  FaPlus, 
+  FaEdit, 
+  FaTrashAlt, 
+  FaCheck, 
+  FaTimes, 
+  FaSave,
+  FaRupeeSign,
+  FaTag
+} from 'react-icons/fa';
+
+export default function VehiclesManagerPage() {
+  const [vehicles, setVehicles] = useState([]);
+  const [activeTab, setActiveTab] = useState('car'); // 'car' (Sedan, SUV, Hatchback, Luxury) or 'bike' (Bike)
+  const [loading, setLoading] = useState(true);
+  const [isLive, setIsLive] = useState(false);
+  const [error, setError] = useState('');
+
+  // Modal Controls
+  const [showModal, setShowModal] = useState(false);
+  const [editingVehicle, setEditingVehicle] = useState(null); // null means adding a new vehicle
+
+  // Form State
+  const [formData, setFormData] = useState({
+    brand: '',
+    model: '',
+    category: 'SUV', // Default
+    pricePerDay: '',
+    image: '/creta.png', // Default fallback image path
+    isAvailable: true
+  });
+
+  const fetchVehicles = async () => {
+    try {
+      const res = await fetch('http://localhost:5000/api/cars');
+      if (!res.ok) throw new Error('API communication error');
+      const data = await res.json();
+      setVehicles(data);
+      setIsLive(true);
+    } catch (err) {
+      console.warn('Backend offline, using local offline fallback fleet data...');
+      setVehicles([
+        { _id: 'mock1', brand: 'Mahindra', model: 'Thar 4x4', category: 'SUV', pricePerDay: 3500, image: '/thar.png', isAvailable: true },
+        { _id: 'mock2', brand: 'Maruti Suzuki', model: 'Swift VXI', category: 'Hatchback', pricePerDay: 1500, image: '/swift.png', isAvailable: true },
+        { _id: 'mock3', brand: 'Hyundai', model: 'Creta SX', category: 'SUV', pricePerDay: 2500, image: '/creta.png', isAvailable: true },
+        { _id: 'mock4', brand: 'Toyota', model: 'Fortuner Legender', category: 'SUV', pricePerDay: 5000, image: '/fortuner.png', isAvailable: true },
+        { _id: 'mock5', brand: 'Royal Enfield', model: 'Bullet 350', category: 'Bike', pricePerDay: 1000, image: '/bullet.png', isAvailable: true },
+        { _id: 'mock6', brand: 'Royal Enfield', model: 'Hunter 350', category: 'Bike', pricePerDay: 900, image: '/hunter.png', isAvailable: true },
+        { _id: 'mock7', brand: 'Honda', model: 'Activa 6G', category: 'Bike', pricePerDay: 400, image: '/activa.png', isAvailable: true },
+        { _id: 'mock8', brand: 'Hero', model: 'Splendor Plus', category: 'Bike', pricePerDay: 350, image: '/splendor.png', isAvailable: true }
+      ]);
+      setIsLive(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchVehicles();
+  }, []);
+
+  // Filter list by selected tab
+  const filteredVehicles = vehicles.filter((v) => {
+    if (activeTab === 'car') {
+      return v.category !== 'Bike';
+    } else {
+      return v.category === 'Bike';
+    }
+  });
+
+  const handleOpenAddModal = () => {
+    setEditingVehicle(null);
+    setFormData({
+      brand: '',
+      model: '',
+      category: activeTab === 'car' ? 'SUV' : 'Bike',
+      pricePerDay: '',
+      image: activeTab === 'car' ? '/creta.png' : '/activa.png',
+      isAvailable: true
+    });
+    setShowModal(true);
+  };
+
+  const handleOpenEditModal = (vehicle) => {
+    setEditingVehicle(vehicle);
+    setFormData({
+      brand: vehicle.brand,
+      model: vehicle.model,
+      category: vehicle.category,
+      pricePerDay: vehicle.pricePerDay,
+      image: vehicle.image || '/creta.png',
+      isAvailable: vehicle.isAvailable
+    });
+    setShowModal(true);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : (name === 'pricePerDay' ? parseInt(value) || '' : value)
+    }));
+  };
+
+  // Submit Add / Edit Form
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Authentication session expired. Please log in.');
+      return;
+    }
+
+    try {
+      if (!isLive) {
+        // Handle mock offline database changes in client memory
+        if (editingVehicle) {
+          setVehicles((prev) =>
+            prev.map((v) => (v._id === editingVehicle._id ? { ...v, ...formData } : v))
+          );
+        } else {
+          setVehicles((prev) => [
+            ...prev,
+            { _id: 'mock_' + Date.now(), ...formData }
+          ]);
+        }
+        setShowModal(false);
+        return;
+      }
+
+      let res;
+      if (editingVehicle) {
+        // Update request (PUT)
+        res = await fetch(`http://localhost:5000/api/cars/${editingVehicle._id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(formData)
+        });
+      } else {
+        // Create request (POST)
+        res = await fetch('http://localhost:5000/api/cars', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(formData)
+        });
+      }
+
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.message || 'Failed to submit vehicle data');
+      }
+
+      await fetchVehicles();
+      setShowModal(false);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // Delete vehicle
+  const handleDelete = async (id) => {
+    if (!confirm('Are you sure you want to remove this vehicle from the fleet database?')) return;
+
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+      if (!isLive) {
+        setVehicles((prev) => prev.filter((v) => v._id !== id));
+        return;
+      }
+
+      const res = await fetch(`http://localhost:5000/api/cars/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to delete vehicle');
+      }
+
+      await fetchVehicles();
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="h-[60vh] flex flex-col items-center justify-center gap-3">
+        <div className="w-8 h-8 border-3 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-zinc-500 text-xs font-semibold uppercase tracking-wider">Loading vehicle lists...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-8">
+      
+      {/* Title Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
+            <FaCar className="text-red-500" />
+            Vehicles Inventory
+          </h1>
+          <p className="text-zinc-500 text-xs sm:text-sm font-medium mt-1">
+            Register new models, adjust prices, edit vehicle details, or toggle availability.
+          </p>
+        </div>
+
+        <button
+          onClick={handleOpenAddModal}
+          className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-5 py-3 rounded-xl text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2"
+        >
+          <FaPlus size={10} /> Add New Vehicle
+        </button>
+      </div>
+
+      {/* Main Tabs (Cars vs Bikes) */}
+      <div className="flex justify-between items-center border-b border-zinc-800/80 pb-4 gap-4 flex-wrap">
+        <div className="flex gap-2">
+          <button
+            onClick={() => setActiveTab('car')}
+            className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+              activeTab === 'car'
+                ? 'bg-red-600 text-white border-red-600 shadow-lg shadow-red-600/10'
+                : 'bg-zinc-900 text-zinc-400 border-zinc-800/60 hover:text-white'
+            }`}
+          >
+            <FaCar size={14} /> Cars Room
+          </button>
+          
+          <button
+            onClick={() => setActiveTab('bike')}
+            className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+              activeTab === 'bike'
+                ? 'bg-red-600 text-white border-red-600 shadow-lg shadow-red-600/10'
+                : 'bg-zinc-900 text-zinc-400 border-zinc-800/60 hover:text-white'
+            }`}
+          >
+            <FaMotorcycle size={14} /> Bikes & Scooters
+          </button>
+        </div>
+
+        <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border shrink-0 ${
+          isLive 
+            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+            : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+        }`}>
+          <span className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-amber-500'} animate-pulse`}></span>
+          {isLive ? 'Live DB Synced' : 'Offline / Demo Mode'}
+        </div>
+      </div>
+
+      {/* Grid of Vehicles Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <AnimatePresence mode="popLayout">
+          {filteredVehicles.length === 0 ? (
+            <div className="col-span-full bg-zinc-900/40 border border-zinc-850 p-12 rounded-2xl text-center text-zinc-500">
+              No vehicles registered under this category yet.
+            </div>
+          ) : (
+            filteredVehicles.map((vehicle) => (
+              <motion.div
+                key={vehicle._id}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25 }}
+                className="bg-zinc-900 border border-zinc-850 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between hover:border-zinc-800 transition-colors"
+              >
+                
+                {/* Image & Status Area */}
+                <div className="bg-zinc-950 p-4 relative h-36 flex items-center justify-center border-b border-zinc-850">
+                  <img
+                    src={vehicle.image || (activeTab === 'car' ? '/creta.png' : '/activa.png')}
+                    alt={`${vehicle.brand} ${vehicle.model}`}
+                    className="max-h-24 object-contain"
+                  />
+                  
+                  {/* Availability Badge */}
+                  <span className={`absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border ${
+                    vehicle.isAvailable 
+                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                      : 'bg-red-500/10 text-red-400 border-red-500/20'
+                  }`}>
+                    {vehicle.isAvailable ? 'Available' : 'Booked'}
+                  </span>
+                </div>
+
+                {/* Details Body */}
+                <div className="p-4 sm:p-5 space-y-3.5 flex-grow">
+                  <div className="space-y-0.5">
+                    <span className="text-[9px] text-zinc-500 uppercase tracking-widest font-black flex items-center gap-1">
+                      <FaTag size={8} /> {vehicle.category}
+                    </span>
+                    <h3 className="text-white text-base font-bold truncate leading-tight">
+                      {vehicle.brand} <span className="font-extrabold text-red-500">{vehicle.model}</span>
+                    </h3>
+                  </div>
+
+                  <div className="flex justify-between items-center bg-zinc-950/60 px-3.5 py-2.5 rounded-xl border border-zinc-850/80">
+                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-extrabold">Price Rate</span>
+                    <span className="text-white text-sm font-black flex items-center gap-0.5">
+                      <FaRupeeSign size={10} /> {vehicle.pricePerDay} <span className="text-[10px] text-zinc-400 font-medium">/day</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Actions Bottom Bar */}
+                <div className="px-4 pb-4 flex gap-2">
+                  <button
+                    onClick={() => handleOpenEditModal(vehicle)}
+                    className="flex-grow bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-extrabold py-2 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <FaEdit size={10} /> Edit Price
+                  </button>
+                  <button
+                    onClick={() => handleDelete(vehicle._id)}
+                    className="bg-zinc-950 border border-zinc-800 hover:border-red-600/30 text-zinc-500 hover:text-red-500 p-2.5 rounded-xl text-xs transition-colors cursor-pointer"
+                    title="Remove from fleet"
+                  >
+                    <FaTrashAlt size={10} />
+                  </button>
+                </div>
+
+              </motion.div>
+            ))
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Add/Edit Popup Form Modal Overlay */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl"
+          >
+            {/* Modal Header */}
+            <div className="px-5 py-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950/40">
+              <h3 className="text-sm sm:text-base font-extrabold text-white">
+                {editingVehicle ? 'Edit Vehicle Details' : 'Add New Vehicle to Fleet'}
+              </h3>
+              <button
+                onClick={() => setShowModal(false)}
+                className="text-zinc-500 hover:text-white text-sm cursor-pointer"
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            {/* Error Message */}
+            {error && (
+              <div className="mx-5 mt-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold rounded-xl">
+                ⚠️ {error}
+              </div>
+            )}
+
+            {/* Form Fields */}
+            <form onSubmit={handleSubmit} className="p-5 space-y-4">
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Brand / Make</label>
+                  <input
+                    type="text"
+                    name="brand"
+                    value={formData.brand}
+                    onChange={handleInputChange}
+                    placeholder="e.g. Hyundai"
+                    required
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Model Name</label>
+                  <input
+                    type="text"
+                    name="model"
+                    value={formData.model}
+                    onChange={handleInputChange}
+                    placeholder="e.g. Creta"
+                    required
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Category Class</label>
+                  <select
+                    name="category"
+                    value={formData.category}
+                    onChange={handleInputChange}
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
+                  >
+                    {activeTab === 'car' ? (
+                      <>
+                        <option value="SUV">SUV</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Hatchback">Hatchback</option>
+                        <option value="Luxury">Luxury</option>
+                      </>
+                    ) : (
+                      <option value="Bike">Bike / Scooter</option>
+                    )}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Rent Price per Day (₹)</label>
+                  <input
+                    type="number"
+                    name="pricePerDay"
+                    value={formData.pricePerDay}
+                    onChange={handleInputChange}
+                    placeholder="e.g. 2500"
+                    required
+                    min="100"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Image Asset Path / URL</label>
+                <input
+                  type="text"
+                  name="image"
+                  value={formData.image}
+                  onChange={handleInputChange}
+                  placeholder="e.g. /creta.png"
+                  required
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 pt-2">
+                <input
+                  type="checkbox"
+                  name="isAvailable"
+                  id="isAvailable"
+                  checked={formData.isAvailable}
+                  onChange={handleInputChange}
+                  className="w-4 h-4 rounded text-red-600 bg-zinc-950 border-zinc-800 focus:ring-red-600 focus:ring-offset-zinc-900 cursor-pointer"
+                />
+                <label htmlFor="isAvailable" className="text-zinc-400 text-xs font-bold uppercase tracking-wide cursor-pointer select-none">
+                  Available for Rental Showroom
+                </label>
+              </div>
+
+              {/* Form Actions */}
+              <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800/80 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                  className="bg-zinc-950 border border-zinc-850 hover:bg-zinc-900 text-zinc-400 hover:text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-1.5"
+                >
+                  <FaSave size={10} />
+                  {editingVehicle ? 'Update Vehicle' : 'Register Vehicle'}
+                </button>
+              </div>
+
+            </form>
+          </motion.div>
+        </div>
+      )}
+
+    </div>
+  );
+}
