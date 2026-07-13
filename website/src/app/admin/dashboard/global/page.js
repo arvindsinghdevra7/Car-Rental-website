@@ -48,23 +48,10 @@ export default function GlobalSettingsPage() {
         setFormData(data);
         setIsLive(true);
       } catch (err) {
-        console.warn('Backend offline, using fallback configuration variables for design...');
-        // Fallback UI defaults for demo mode
-        setFormData({
-          phone: '+91 86192 21676',
-          timings: 'Monday - Saturday: 09:00 AM - 08:00 PM',
-          email: 'info@parthcarrental.com',
-          address: '6, Chittor Rd, Before Transport Nagar, Adarsh Nagar, Nakoda Nagar, Udaipur, Rajasthan 313001',
-          facebookUrl: 'https://facebook.com',
-          instagramUrl: 'https://instagram.com',
-          youtubeUrl: 'https://youtube.com',
-          whatsappNumber: '918619221676',
-          whatsappTooltip: 'Chat with our Rajasthan Tour Expert!',
-          whatsappMessage: 'Hello! I am planning a trip and would like to inquire about booking a vehicle.',
-          minAgeCar: 21,
-          minAgeBike: 18,
-          securityDepositTerms: 'Security deposit varies based on vehicle class. Refundable immediately upon drop-off subject to inspection.',
-          fuelPolicyTerms: 'Fuel is provided on a Same-to-Same basis. Refund calculations apply on lower fuel return states.'
+        console.error('Backend offline, failed to fetch settings:', err);
+        setStatusMsg({
+          type: 'error',
+          text: 'Backend server is offline. Please make sure your database backend is running.'
         });
         setIsLive(false);
       } finally {

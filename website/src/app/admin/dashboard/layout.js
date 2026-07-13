@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }) {
       </div>
 
       {/* 🖥️ Desktop Sidebar Navigation Container */}
-      <aside className="hidden md:flex flex-col w-64 bg-zinc-900 border-r border-zinc-800/80 min-h-screen p-6 justify-between shrink-0">
+      <aside className="hidden md:flex flex-col w-56 bg-zinc-900 border-r border-zinc-800/80 min-h-screen p-5 justify-between shrink-0">
         <div className="space-y-8">
           
           {/* Logo Header */}
@@ -161,7 +161,7 @@ export default function DashboardLayout({ children }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed inset-y-0 left-0 z-45 w-64 bg-zinc-900 p-6 flex flex-col justify-between md:hidden shadow-2xl border-r border-zinc-800"
+              className="fixed inset-y-0 left-0 z-45 w-56 bg-zinc-900 p-5 flex flex-col justify-between md:hidden shadow-2xl border-r border-zinc-800"
             >
               <div className="space-y-8">
                 <div className="flex items-center justify-between">
