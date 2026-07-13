@@ -80,6 +80,9 @@ export default function VehiclesManagerPage() {
       brand: '',
       model: '',
       category: activeTab === 'car' ? 'SUV' : 'Bike',
+      transmission: 'Manual',
+      fuel: 'Petrol',
+      seats: activeTab === 'car' ? 5 : 2,
       pricePerDay: '',
       image: activeTab === 'car' ? '/creta.png' : '/activa.png',
       isAvailable: true
@@ -93,6 +96,9 @@ export default function VehiclesManagerPage() {
       brand: vehicle.brand,
       model: vehicle.model,
       category: vehicle.category,
+      transmission: vehicle.transmission || 'Manual',
+      fuel: vehicle.fuel || 'Petrol',
+      seats: vehicle.seats || (vehicle.category === 'Bike' ? 2 : 5),
       pricePerDay: vehicle.pricePerDay,
       image: vehicle.image || '/creta.png',
       isAvailable: vehicle.isAvailable
@@ -436,6 +442,50 @@ export default function VehiclesManagerPage() {
                     placeholder="e.g. 2500"
                     required
                     min="100"
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* NEW FIELDS: Transmission, Fuel, Seats */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Transmission</label>
+                  <select
+                    name="transmission"
+                    value={formData.transmission}
+                    onChange={handleInputChange}
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
+                  >
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Fuel Type</label>
+                  <select
+                    name="fuel"
+                    value={formData.fuel}
+                    onChange={handleInputChange}
+                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
+                  >
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="CNG">CNG</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Seats</label>
+                  <input
+                    type="number"
+                    name="seats"
+                    value={formData.seats}
+                    onChange={handleInputChange}
+                    placeholder="e.g. 5"
+                    min="1"
+                    max="15"
+                    required
                     className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
                   />
                 </div>

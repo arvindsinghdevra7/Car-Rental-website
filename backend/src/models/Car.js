@@ -18,6 +18,20 @@ const carSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  transmission: {
+    type: String,
+    enum: ['Manual', 'Automatic'],
+    default: 'Manual'
+  },
+  fuel: {
+    type: String,
+    enum: ['Petrol', 'Diesel', 'Electric', 'CNG'],
+    default: 'Petrol'
+  },
+  seats: {
+    type: Number,
+    default: 5
+  },
   isAvailable: {
     type: Boolean,
     default: true

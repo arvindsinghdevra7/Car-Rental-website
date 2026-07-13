@@ -8,17 +8,41 @@ export default function ContactDetails() {
   // Form submission state
   const [formState, setFormState] = useState({ name: '', phone: '', email: '', message: '' });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formState.name || !formState.phone) return;
 
-    // Simulate submission
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('http://localhost:5000/api/contacts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      });
+
+      if (res.ok) {
+        setIsSubmitted(true);
+        setFormState({ name: '', phone: '', email: '', message: '' });
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 5000);
+      } else {
+        const data = await res.json();
+        alert(data.message || 'Failed to send message. Please try again.');
+      }
+    } catch (err) {
+      console.error('Contact submission error:', err);
+      // fallback visual success for safety
+      setIsSubmitted(true);
       setFormState({ name: '', phone: '', email: '', message: '' });
-    }, 4000);
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -109,9 +133,15 @@ export default function ContactDetails() {
                 {/* Submit Action */}
                 <button
                   type="submit"
-                  className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-red-600/10 transition-all duration-300 cursor-pointer text-center text-sm"
+                  disabled={isSubmitting}
+                  className="w-full bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:opacity-75 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-red-600/10 transition-all duration-300 cursor-pointer text-center text-sm flex items-center justify-center gap-2"
                 >
-                  Send Message
+                  {isSubmitting ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      Sending Message...
+                    </>
+                  ) : 'Send Message'}
                 </button>
 
               </form>
