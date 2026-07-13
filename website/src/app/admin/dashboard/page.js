@@ -139,13 +139,13 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       
       {/* Welcome header block */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Overview Dashboard</h1>
-          <p className="text-zinc-500 text-xs sm:text-sm font-medium mt-1">Real-time status monitor of your booking system.</p>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Overview Dashboard</h1>
+          <p className="text-zinc-500 text-xs font-medium mt-0.5">Real-time status monitor of your booking system.</p>
         </div>
         
         {/* API connection status pill */}
@@ -160,20 +160,20 @@ export default function DashboardPage() {
       </div>
 
       {/* Metrics Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {statCards.map((card, idx) => (
           <motion.div
             key={card.title}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: idx * 0.05 }}
-            className={`bg-zinc-900 border rounded-2xl p-5 flex items-center justify-between shadow-lg ${card.color.split(' ')[2] || 'border-zinc-800'}`}
+            className={`bg-zinc-900 border rounded-xl p-4 flex items-center justify-between shadow-lg ${card.color.split(' ')[2] || 'border-zinc-800'}`}
           >
-            <div className="space-y-1">
-              <span className="text-zinc-500 text-xs font-bold uppercase tracking-wider">{card.title}</span>
-              <h3 className="text-2xl sm:text-3xl font-black text-white">{card.value}</h3>
+            <div className="space-y-0.5">
+              <span className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider">{card.title}</span>
+              <h3 className="text-xl sm:text-2xl font-black text-white">{card.value}</h3>
             </div>
-            <div className={`p-4 rounded-xl text-xl ${card.color.split(' ')[0]} ${card.color.split(' ')[1]}`}>
+            <div className={`p-3 rounded-lg text-base ${card.color.split(' ')[0]} ${card.color.split(' ')[1]}`}>
               {card.icon}
             </div>
           </motion.div>
@@ -181,12 +181,12 @@ export default function DashboardPage() {
       </div>
 
       {/* Recent Bookings and Quick Actions Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         
         {/* Table Column */}
-        <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800/80 rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-base sm:text-lg font-extrabold text-white">Recent Reservation Queries</h3>
+            <h3 className="text-sm font-extrabold text-white">Recent Reservation Queries</h3>
             <Link 
               href="/admin/dashboard/bookings" 
               className="text-xs font-bold text-red-500 hover:text-red-400 flex items-center gap-1.5 transition-colors"
@@ -250,8 +250,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Quick Actions Column */}
-        <div className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-          <h3 className="text-base sm:text-lg font-extrabold text-white">System Actions</h3>
+        <div className="bg-zinc-900 border border-zinc-800/80 rounded-xl p-4 sm:p-5 shadow-xl space-y-3">
+          <h3 className="text-sm font-extrabold text-white">System Actions</h3>
           <p className="text-zinc-500 text-xs leading-relaxed">Instantly jump to configurations panels or database lists controllers.</p>
           
           <div className="flex flex-col gap-2.5 pt-2">

@@ -211,24 +211,23 @@ export default function VehiclesManagerPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       
       {/* Title Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <FaCar className="text-red-500" />
             Vehicles Inventory
           </h1>
-          <p className="text-zinc-500 text-xs sm:text-sm font-medium mt-1">
+          <p className="text-zinc-500 text-xs font-medium mt-0.5">
             Register new models, adjust prices, edit vehicle details, or toggle availability.
           </p>
         </div>
 
         <button
           onClick={handleOpenAddModal}
-          className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-5 py-3 rounded-xl text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2"
-        >
+          className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-2 rounded-lg text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2">
           <FaPlus size={10} /> Add New Vehicle
         </button>
       </div>

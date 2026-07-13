@@ -134,16 +134,16 @@ export default function GlobalSettingsPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       
       {/* Title Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <FaGlobe className="text-red-500" />
             Global Settings
           </h1>
-          <p className="text-zinc-500 text-xs sm:text-sm font-medium mt-1">
+          <p className="text-zinc-500 text-xs font-medium mt-0.5">
             Configure contact numbers, rental policy age limits, office addresses, and social redirects.
           </p>
         </div>

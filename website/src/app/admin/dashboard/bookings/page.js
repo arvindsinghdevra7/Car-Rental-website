@@ -158,16 +158,16 @@ export default function BookingsManagerPage() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
 
       {/* Title Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <FaCalendarCheck className="text-red-500" />
             Bookings Manager
           </h1>
-          <p className="text-zinc-500 text-xs sm:text-sm font-medium mt-1">
+          <p className="text-zinc-500 text-xs font-medium mt-0.5">
             Review client reservations queries, approve requests, or cancel entries.
           </p>
         </div>
@@ -182,12 +182,12 @@ export default function BookingsManagerPage() {
       </div>
 
       {/* Filter Tabs Container */}
-      <div className="flex flex-wrap gap-2.5 border-b border-zinc-800/80 pb-4">
+      <div className="flex flex-wrap gap-2 border-b border-zinc-800/80 pb-3">
         {filterOptions.map((opt) => (
           <button
             key={opt.value}
             onClick={() => setFilter(opt.value)}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${filter === opt.value
+            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all duration-200 cursor-pointer ${filter === opt.value
                 ? 'bg-red-600 text-white shadow-lg shadow-red-600/10'
                 : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800/60'
               }`}
@@ -198,13 +198,13 @@ export default function BookingsManagerPage() {
       </div>
 
       {/* Bookings Card List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <AnimatePresence mode="popLayout">
           {filteredBookings.length === 0 ? (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="col-span-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-12 text-center text-zinc-500"
+              className="col-span-full bg-zinc-900/50 border border-zinc-800 rounded-xl p-10 text-center text-zinc-500"
             >
               No bookings found matching selected filters status.
             </motion.div>
@@ -217,7 +217,7 @@ export default function BookingsManagerPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                className="bg-zinc-900 border border-zinc-850 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-5 relative hover:border-zinc-800 transition-colors"
+                className="bg-zinc-900 border border-zinc-850 rounded-xl p-4 shadow-xl flex flex-col justify-between gap-4 relative hover:border-zinc-800 transition-colors"
               >
 
                 {/* Header Block: Customer name, price, status badge */}
@@ -226,7 +226,7 @@ export default function BookingsManagerPage() {
                     <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-extrabold flex items-center gap-1">
                       <FaUser /> Customer Request
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-white truncate">{b.customerName}</h3>
+                  <h3 className="text-sm font-black text-white truncate">{b.customerName}</h3>
                   </div>
 
                   <div className="text-right shrink-0">
@@ -245,7 +245,7 @@ export default function BookingsManagerPage() {
                 </div>
 
                 {/* Details Section: Phone, dates, vehicle info */}
-                <div className="space-y-3.5 bg-zinc-950/60 p-4 rounded-xl border border-zinc-800/40 text-xs sm:text-sm text-zinc-300">
+                <div className="space-y-2.5 bg-zinc-950/60 p-3 rounded-lg border border-zinc-800/40 text-xs text-zinc-300">
                   <div className="flex items-center gap-2.5">
                     <FaPhoneAlt className="text-zinc-500 text-xs" />
                     <span>Phone: <strong className="text-white font-extrabold">{b.customerPhone}</strong></span>
@@ -272,7 +272,7 @@ export default function BookingsManagerPage() {
                     <button
                       onClick={() => handleUpdateStatus(b._id, 'confirmed')}
                       disabled={updatingId === b._id}
-                      className="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <FaCheck size={10} />
                       Confirm Book
