@@ -1,36 +1,47 @@
 const Booking = require('../models/Booking');
 const Car = require('../models/Car');
 
-// Nayi booking banao (public)
+// Create new booking (public)
 const createBooking = async (req, res) => {
   try {
-    const { carId, customerName, customerPhone, startDate, endDate } = req.body;
+    const { car: carId, customerName, customerPhone, startDate, endDate, bookingType } = req.body;
 
-    // Car dhundho
-    const car = await Car.findById(carId);
-    if (!car) return res.status(404).json({ message: 'Car not found' });
-    if (!car.isAvailable) return res.status(400).json({ message: 'Car is not available ' });
+    if (!carId) return res.status(400).json({ message: 'Vehicle ID is required' });
+    if (!customerName) return res.status(400).json({ message: 'Customer name is required' });
+    if (!customerPhone) return res.status(400).json({ message: 'Customer phone is required' });
+    if (!startDate || !endDate) return res.status(400).json({ message: 'Start and end dates are required' });
 
-    // Total price calculate karo
+    // Find the car
+    const carDoc = await Car.findById(carId);
+    if (!carDoc) return res.status(404).json({ message: 'Car not found' });
+
+    // Calculate price
     const start = new Date(startDate);
     const end = new Date(endDate);
     const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-    const totalPrice = days * car.pricePerDay;
+    if (days <= 0) return res.status(400).json({ message: 'End date must be after start date' });
 
-    // Booking save karo
+    let totalPrice = days * carDoc.pricePerDay;
+
+    // Add driver charges if requested (₹500/day)
+    if (bookingType === 'with-driver') {
+      totalPrice += days * 500;
+    }
+
+    // Save booking
     const booking = new Booking({
       car: carId,
       customerName,
       customerPhone,
       startDate,
       endDate,
-      totalPrice
+      totalPrice,
+      bookingType: bookingType || 'self-drive',
     });
     await booking.save();
 
-    // Car ko unavailable mark karo
-    car.isAvailable = false;
-    await car.save();
+    // Populate car info in response
+    await booking.populate('car');
 
     res.status(201).json(booking);
   } catch (error) {
@@ -38,24 +49,27 @@ const createBooking = async (req, res) => {
   }
 };
 
-// Sabhi bookings laao (admin only)
+// Get all bookings (admin only)
 const getAllBookings = async (req, res) => {
   try {
-    const bookings = await Booking.find().populate('car');
+    const bookings = await Booking.find()
+      .populate('car')
+      .sort({ createdAt: -1 });
     res.json(bookings);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
-// Booking status update karo (admin only)
+// Update booking status (admin only)
 const updateBookingStatus = async (req, res) => {
   try {
     const booking = await Booking.findByIdAndUpdate(
       req.params.id,
       { status: req.body.status },
       { new: true }
-    );
+    ).populate('car');
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
     res.json(booking);
   } catch (error) {
     res.status(400).json({ message: error.message });

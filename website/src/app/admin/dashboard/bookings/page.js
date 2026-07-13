@@ -229,10 +229,10 @@ export default function BookingsManagerPage() {
                   <h3 className="text-sm font-black text-white truncate">{b.customerName}</h3>
                   </div>
 
-                  <div className="text-right shrink-0">
-                    <span className="text-sm font-black text-white">₹{(b.totalPrice || 0).toLocaleString('en-IN')}</span>
-                    <div className="mt-1.5">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-extrabold uppercase border ${b.status === 'confirmed'
+                  <div className="text-right shrink-0 space-y-1">
+                    <span className="text-sm font-black text-white block">₹{(b.totalPrice || 0).toLocaleString('en-IN')}</span>
+                    <div className="flex gap-1 justify-end flex-wrap">
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase border ${b.status === 'confirmed'
                           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                           : b.status === 'cancelled'
                             ? 'bg-red-500/10 text-red-400 border-red-500/20'
@@ -240,6 +240,11 @@ export default function BookingsManagerPage() {
                         }`}>
                         {b.status === 'confirmed' ? 'Confirmed' : b.status === 'cancelled' ? 'Cancelled' : 'Pending'}
                       </span>
+                      {b.bookingType === 'with-driver' && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase border bg-blue-500/10 text-blue-400 border-blue-500/20">
+                          👨‍✈️ Driver
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -261,9 +266,16 @@ export default function BookingsManagerPage() {
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <FaClock className="text-zinc-500 text-xs" />
+                    <FaClock className="text-zinc-500 text-xs shrink-0" />
                     <span>Vehicle: <strong className="text-red-500 font-extrabold">{b.car ? `${b.car.brand} ${b.car.model}` : 'Generic Vehicle'}</strong></span>
                   </div>
+
+                  {b.bookingType === 'with-driver' && (
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-zinc-500 text-xs">👨‍✈️</span>
+                      <span>Driver: <strong className="text-blue-400 font-extrabold">Requested (+₹500/day included)</strong></span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Actions Area (Only shown when status is 'pending') */}
@@ -281,7 +293,7 @@ export default function BookingsManagerPage() {
                     <button
                       onClick={() => handleUpdateStatus(b._id, 'cancelled')}
                       disabled={updatingId === b._id}
-                      className="flex-grow bg-zinc-950 border border-zinc-800 hover:border-red-600/40 text-zinc-400 hover:text-red-500 font-extrabold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="flex-grow bg-zinc-950 border border-zinc-800 hover:border-red-600/40 text-zinc-400 hover:text-red-500 font-extrabold py-2 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <FaTimes size={10} />
                       Cancel Request

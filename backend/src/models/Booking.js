@@ -26,6 +26,11 @@ const bookingSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  bookingType: {
+    type: String,
+    enum: ['self-drive', 'with-driver'],
+    default: 'self-drive'
+  },
   status: {
     type: String,
     enum: ['pending', 'confirmed', 'cancelled'],
