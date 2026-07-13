@@ -6,104 +6,18 @@ import { useBooking } from '@/context/BookingContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaSearch } from 'react-icons/fa';
 
-// Expanded Cars List for Fleet Page
-const FLEET_CARS = [
-  {
-    id: '1',
-    brand: 'Mahindra',
-    model: 'Thar 4x4',
-    category: 'SUV',
-    transmission: 'Manual',
-    fuel: 'Diesel',
-    seats: 4,
-    price: 3500,
-    image: '/thar.png'
-  },
-  {
-    id: '2',
-    brand: 'Maruti Suzuki',
-    model: 'Swift VXI',
-    category: 'Hatchback',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 5,
-    price: 1500,
-    image: '/swift.png'
-  },
-  {
-    id: '3',
-    brand: 'Hyundai',
-    model: 'Creta SX',
-    category: 'SUV',
-    transmission: 'Automatic',
-    fuel: 'Petrol',
-    seats: 5,
-    price: 2500,
-    image: '/creta.png'
-  },
-  {
-    id: '4',
-    brand: 'Toyota',
-    model: 'Fortuner Legender',
-    category: 'SUV',
-    transmission: 'Automatic',
-    fuel: 'Diesel',
-    seats: 7,
-    price: 5000,
-    image: '/fortuner.png'
-  },
-  {
-    id: '5',
-    brand: 'Royal Enfield',
-    model: 'Bullet 350',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 1000,
-    image: '/bullet.png'
-  },
-  {
-    id: '6',
-    brand: 'Royal Enfield',
-    model: 'Hunter 350',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 900,
-    image: '/hunter.png'
-  },
-  {
-    id: '7',
-    brand: 'Honda',
-    model: 'Activa 6G',
-    category: 'Bike',
-    transmission: 'Automatic',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 400,
-    image: '/activa.png'
-  },
-  {
-    id: '8',
-    brand: 'Hero',
-    model: 'Splendor Plus',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 350,
-    image: '/splendor.png'
-  }
-];
 
-export default function FleetShowroom() {
+
+export default function FleetShowroom({ initialVehicles = [] }) {
   const { openBooking } = useBooking();
-  const [dbCars, setDbCars] = useState([]);
+  const [dbCars, setDbCars] = useState(initialVehicles);
 
-  // Load database fleet dynamically on mount
+  // Load database fleet dynamically on mount if not preloaded
   useEffect(() => {
+    if (initialVehicles && initialVehicles.length > 0) {
+      setDbCars(initialVehicles);
+      return;
+    }
     const fetchShowroom = async () => {
       try {
         const res = await fetch('http://localhost:5000/api/cars');
@@ -112,13 +26,13 @@ export default function FleetShowroom() {
           setDbCars(data);
         }
       } catch (err) {
-        console.warn('Backend API offline, using fallback mock fleet.');
+        console.error('Error fetching showroom fleet dynamically:', err);
       }
     };
     fetchShowroom();
-  }, []);
+  }, [initialVehicles]);
 
-  const activeFleet = dbCars.length > 0 ? dbCars : FLEET_CARS;
+  const activeFleet = dbCars;
 
   // Filters State
   const [category, setCategory] = useState('All');

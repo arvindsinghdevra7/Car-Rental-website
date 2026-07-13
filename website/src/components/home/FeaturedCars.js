@@ -8,12 +8,16 @@ import { motion } from 'framer-motion';
 
 
 
-export default function FeaturedCars() {
+export default function FeaturedCars({ initialCars = [] }) {
   const { openBooking } = useBooking();
-  const [dbCars, setDbCars] = useState([]);
+  const [dbCars, setDbCars] = useState(initialCars);
 
-  // Load database cars dynamically on mount
+  // Load database cars dynamically on mount if not preloaded
   useEffect(() => {
+    if (initialCars && initialCars.length > 0) {
+      setDbCars(initialCars);
+      return;
+    }
     const fetchFeatured = async () => {
       try {
         const res = await fetch('http://localhost:5000/api/cars');
@@ -28,7 +32,7 @@ export default function FeaturedCars() {
       }
     };
     fetchFeatured();
-  }, []);
+  }, [initialCars]);
 
   const activeList = dbCars;
 

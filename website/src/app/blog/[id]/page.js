@@ -45,7 +45,7 @@ export default async function BlogPostPage({ params }) {
   }
 
   // Generate dynamic JSON-LD BlogPosting schema
-  const siteUrl = 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',

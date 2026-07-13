@@ -19,7 +19,7 @@ export function buildMetadata(seo, slug) {
   const title = seo.metaTitle || 'Parth Rental | Best Car & Bike Rental in Udaipur';
   const description = seo.metaDescription || 'Rent self drive cars, luxury SUVs, and motorbikes in Udaipur at affordable rates.';
   
-  const siteUrl = 'http://localhost:3000'; // Default frontend base URL
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com'; // Dynamic base site URL
   
   // Clean slug to prevent double slashes e.g. http://localhost:3000//about-us
   const cleanSlug = slug ? slug.replace(/^\/+/, '') : '';

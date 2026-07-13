@@ -17,31 +17,60 @@ export async function generateMetadata() {
   return buildMetadata(seo, SLUG);
 }
 
+// Fetch live fleet server-side to prevent loading flashes and boost crawls
+async function fetchServerFleet() {
+  try {
+    const res = await fetch('http://localhost:5000/api/cars', { next: { revalidate: 60 } });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch (err) {
+    console.error('Error fetching fleet server-side on Home Page:', err);
+    return [];
+  }
+}
+
 export default async function Home() {
-  const seoData = await fetchSeoData(SLUG);
+  // Fetch SEO and fleet concurrently
+  const [seoData, fleet] = await Promise.all([
+    fetchSeoData(SLUG),
+    fetchServerFleet()
+  ]);
+
+  // Filter available cars and bikes for homepage features
+  const availableCars = fleet.filter(c => c.category !== 'Bike' && c.isAvailable).slice(0, 4);
+  const availableBikes = fleet.filter(c => c.category === 'Bike' && c.isAvailable).slice(0, 4);
 
   return (
     <>
       <SeoSchema schema={seoData} />
       <main>
-        {/* HeroSection handles booking modal clicks internally now */}
+        {/* HeroSection handles booking modal clicks internally */}
         <HeroSection />
-        {/* FeaturedCars section rendering */}
-        <FeaturedCars />
+        
+        {/* FeaturedCars section rendering with preloaded SSR data */}
+        <FeaturedCars initialCars={availableCars} />
+        
         {/* Call support CTA underneath Featured Cars */}
         <CarsCta title="Not sure which car to choose?" />
-        {/* FeaturedBikes section rendering */}
-        <FeaturedBikes />
+        
+        {/* FeaturedBikes section rendering with preloaded SSR data */}
+        <FeaturedBikes initialBikes={availableBikes} />
+        
         {/* Call support CTA underneath Featured Bikes */}
         <CarsCta title="Not sure which bike to choose?" />
+        
         {/* HowItWorks section rendering */}
         <HowItWorks />
+        
         {/* WhyChooseUs section rendering */}
         <WhyChooseUs />
+        
         {/* Testimonials section rendering */}
         <Testimonials />
+        
         {/* Faq section rendering */}
         <Faq />
+        
         {/* CallToAction section rendering */}
         <CallToAction />
       </main>

@@ -11,19 +11,37 @@ export async function generateMetadata() {
   return buildMetadata(seo, SLUG);
 }
 
+// Fetch available fleet list server-side to generate crawlers schema and remove loading flashes
+async function fetchServerFleet() {
+  try {
+    const res = await fetch('http://localhost:5000/api/cars', { next: { revalidate: 60 } });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch (err) {
+    console.error('Error fetching fleet server-side on Cars Page:', err);
+    return [];
+  }
+}
+
 export default async function CarsPage() {
-  const seoData = await fetchSeoData(SLUG);
+  // Fetch SEO configuration and live fleet concurrently
+  const [seoData, fleet] = await Promise.all([
+    fetchSeoData(SLUG),
+    fetchServerFleet()
+  ]);
 
   return (
     <>
-      <SeoSchema schema={seoData} />
+      {/* Pass fleet details to SeoSchema to build search engine index graphs for each car/bike */}
+      <SeoSchema schema={seoData} vehicles={fleet} />
+      
       <main className="bg-[#fbfbfa] min-h-screen text-zinc-900">
         
         {/* SECTION 1: Cars Hero Header Banner */}
         <CarsHero />
 
-        {/* SECTION 2: Interactive Filters & Fleet Grid */}
-        <FleetShowroom />
+        {/* SECTION 2: Interactive Filters & Fleet Grid with preloaded data */}
+        <FleetShowroom initialVehicles={fleet} />
 
         {/* SECTION 3: Bottom Call to Action Guidance */}
         <CarsCta />

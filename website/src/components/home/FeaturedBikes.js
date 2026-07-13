@@ -6,12 +6,16 @@ import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import { motion } from 'framer-motion';
 
-export default function FeaturedBikes() {
+export default function FeaturedBikes({ initialBikes = [] }) {
   const { openBooking } = useBooking();
-  const [dbBikes, setDbBikes] = useState([]);
+  const [dbBikes, setDbBikes] = useState(initialBikes);
 
-  // Load database bikes dynamically on mount
+  // Load database bikes dynamically on mount if not preloaded
   useEffect(() => {
+    if (initialBikes && initialBikes.length > 0) {
+      setDbBikes(initialBikes);
+      return;
+    }
     const fetchBikes = async () => {
       try {
         const res = await fetch('http://localhost:5000/api/cars');
@@ -26,7 +30,7 @@ export default function FeaturedBikes() {
       }
     };
     fetchBikes();
-  }, []);
+  }, [initialBikes]);
 
   const activeList = dbBikes;
 
