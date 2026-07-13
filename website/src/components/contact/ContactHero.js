@@ -7,7 +7,7 @@ export default function ContactHero() {
     <section 
       className="relative h-[40vh] sm:h-[70vh] flex items-center justify-center bg-zinc-950 text-white overflow-hidden"
       style={{
-        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('/hero.png')",
+        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('/hero-contact.png')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
