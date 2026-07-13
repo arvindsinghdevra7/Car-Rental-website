@@ -3,18 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useBooking } from '@/context/BookingContext';
 
-// Static fallback data (used when backend is offline)
-const MOCK_CARS = [
-  { _id: '1', brand: 'Mahindra', model: 'Thar 4x4', pricePerDay: 3500, category: 'SUV' },
-  { _id: '2', brand: 'Maruti', model: 'Swift', pricePerDay: 1500, category: 'Hatchback' },
-  { _id: '3', brand: 'Hyundai', model: 'Creta', pricePerDay: 2500, category: 'SUV' },
-  { _id: '4', brand: 'Toyota', model: 'Fortuner', pricePerDay: 5000, category: 'SUV' },
-  { _id: '5', brand: 'Royal Enfield', model: 'Bullet 350', pricePerDay: 1000, category: 'Bike' },
-  { _id: '6', brand: 'Royal Enfield', model: 'Hunter 350', pricePerDay: 900, category: 'Bike' },
-  { _id: '7', brand: 'Honda', model: 'Activa 6G', pricePerDay: 400, category: 'Bike' },
-  { _id: '8', brand: 'Hero', model: 'Splendor Plus', pricePerDay: 350, category: 'Bike' },
-];
-
 export default function BookingModal() {
   const { isOpen, selectedCarId, closeBooking, settings } = useBooking();
 
@@ -47,10 +35,10 @@ export default function BookingModal() {
           const available = data.filter(c => c.isAvailable);
           setAllCars(available);
         } else {
-          setAllCars(MOCK_CARS);
+          setAllCars([]);
         }
       } catch {
-        setAllCars(MOCK_CARS);
+        setAllCars([]);
       }
     };
     fetchCars();

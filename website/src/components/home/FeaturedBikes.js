@@ -6,53 +6,6 @@ import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import { motion } from 'framer-motion';
 
-const FEATURED_BIKES = [
-  {
-    id: '5',
-    brand: 'Royal Enfield',
-    model: 'Bullet 350',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 1000,
-    image: '/bullet.png'
-  },
-  {
-    id: '6',
-    brand: 'Royal Enfield',
-    model: 'Hunter 350',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 900,
-    image: '/hunter.png'
-  },
-  {
-    id: '7',
-    brand: 'Honda',
-    model: 'Activa 6G',
-    category: 'Bike',
-    transmission: 'Automatic',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 400,
-    image: '/activa.png'
-  },
-  {
-    id: '8',
-    brand: 'Hero',
-    model: 'Splendor Plus',
-    category: 'Bike',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 2,
-    price: 350,
-    image: '/splendor.png'
-  }
-];
-
 export default function FeaturedBikes() {
   const { openBooking } = useBooking();
   const [dbBikes, setDbBikes] = useState([]);
@@ -69,13 +22,13 @@ export default function FeaturedBikes() {
           setDbBikes(bikes);
         }
       } catch (err) {
-        console.warn('Backend offline, using mock bikes fallback.');
+        console.error('Error fetching featured bikes:', err);
       }
     };
     fetchBikes();
   }, []);
 
-  const activeList = dbBikes.length > 0 ? dbBikes : FEATURED_BIKES;
+  const activeList = dbBikes;
 
   const containerVariants = {
     hidden: { opacity: 0 },

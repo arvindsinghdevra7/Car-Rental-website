@@ -44,50 +44,9 @@ export default function BookingsManagerPage() {
       setIsLive(true);
       setError('');
     } catch (err) {
-      console.warn('Backend offline, loading mock queries for UI demonstration...');
-      // Fallback Mock data for visual test
-      setBookings([
-        {
-          _id: 'mock1',
-          customerName: 'Aman Sharma',
-          customerPhone: '+91 8619221676',
-          startDate: new Date(),
-          endDate: new Date(Date.now() + 86400000 * 2),
-          totalPrice: 9000,
-          status: 'confirmed',
-          car: { brand: 'Mahindra', model: 'Thar' }
-        },
-        {
-          _id: 'mock2',
-          customerName: 'Vikram Singh',
-          customerPhone: '+91 88776 65544',
-          startDate: new Date(),
-          endDate: new Date(Date.now() + 86400000),
-          totalPrice: 2200,
-          status: 'pending',
-          car: { brand: 'Hyundai', model: 'Creta' }
-        },
-        {
-          _id: 'mock3',
-          customerName: 'Rahul Verma',
-          customerPhone: '+91 99887 76655',
-          startDate: new Date(Date.now() + 86400000),
-          endDate: new Date(Date.now() + 86400000 * 2),
-          totalPrice: 700,
-          status: 'pending',
-          car: { brand: 'Royal Enfield', model: 'Bullet 350' }
-        },
-        {
-          _id: 'mock4',
-          customerName: 'Priya Joshi',
-          customerPhone: '+91 77665 54433',
-          startDate: new Date(),
-          endDate: new Date(Date.now() + 86400000 * 3),
-          totalPrice: 4500,
-          status: 'cancelled',
-          car: { brand: 'Maruti Suzuki', model: 'Swift' }
-        }
-      ]);
+      console.error('Error fetching bookings:', err);
+      setError('Could not connect to the booking database server.');
+      setBookings([]);
       setIsLive(false);
     } finally {
       setLoading(false);
@@ -104,14 +63,6 @@ export default function BookingsManagerPage() {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-
-      // Update state locally first for instant snappy response if offline mock
-      if (!isLive) {
-        setBookings(prev =>
-          prev.map(b => b._id === id ? { ...b, status: newStatus } : b)
-        );
-        return;
-      }
 
       const res = await fetch(`http://localhost:5000/api/bookings/${id}`, {
         method: 'PUT',

@@ -1,8 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useBooking } from '@/context/BookingContext';
 
-export default function HeroSection({ onBookClick }) {
+export default function HeroSection() {
+  const { openBooking } = useBooking();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -91,7 +93,7 @@ export default function HeroSection({ onBookClick }) {
             <motion.button
               whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: '#000000' }}
               whileTap={{ scale: 0.95 }}
-              onClick={onBookClick}
+              onClick={openBooking}
               className="border-2 border-white text-white font-bold px-8 py-3 rounded transition text-base sm:text-lg text-center block sm:inline-block cursor-pointer"
             >
               Book Now

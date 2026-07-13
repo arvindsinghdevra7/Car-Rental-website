@@ -42,37 +42,8 @@ export default function ContactQueriesPage() {
       setIsLive(true);
       setError('');
     } catch (err) {
-      console.warn('Backend offline, loading mock queries for UI demonstration...');
-      // Fallback Mock data for visual test
-      setQueries([
-        {
-          _id: 'mock1',
-          name: 'Rajesh Mehta',
-          phone: '+91 9876543210',
-          email: 'rajesh@gmail.com',
-          message: 'I want to book Thar 4x4 self-drive for my wedding trip starting next week. Please share availability.',
-          status: 'unread',
-          createdAt: new Date().toISOString()
-        },
-        {
-          _id: 'mock2',
-          name: 'Nisha Sharma',
-          phone: '+91 8765432109',
-          email: 'nisha.sharma@outlook.com',
-          message: 'Do you offer airport pick and drop service for car rentals? Our flight lands at 4:00 PM.',
-          status: 'read',
-          createdAt: new Date(Date.now() - 3600000 * 5).toISOString()
-        },
-        {
-          _id: 'mock3',
-          name: 'Devendra Singh',
-          phone: '+91 7654321098',
-          email: 'dev.singh@yahoo.com',
-          message: 'Looking for a royal heritage wedding car. Do you have vintage cars or only luxury SUVs?',
-          status: 'replied',
-          createdAt: new Date(Date.now() - 86400000).toISOString()
-        }
-      ]);
+      console.error('Error fetching contact queries:', err);
+      setQueries([]);
       setIsLive(false);
     } finally {
       setLoading(false);
@@ -85,14 +56,6 @@ export default function ContactQueriesPage() {
 
   // Update status (e.g. mark as read/replied)
   const handleUpdateStatus = async (id, newStatus) => {
-    if (id.startsWith('mock')) {
-      // Mock update local state
-      setQueries(prev =>
-        prev.map(q => q._id === id ? { ...q, status: newStatus } : q)
-      );
-      return;
-    }
-
     setUpdatingId(id);
     try {
       const token = localStorage.getItem('token');
@@ -122,11 +85,6 @@ export default function ContactQueriesPage() {
   // Delete query
   const handleDeleteQuery = async (id) => {
     if (!confirm('Are you sure you want to delete this message query?')) return;
-
-    if (id.startsWith('mock')) {
-      setQueries(prev => prev.filter(q => q._id !== id));
-      return;
-    }
 
     try {
       const token = localStorage.getItem('token');

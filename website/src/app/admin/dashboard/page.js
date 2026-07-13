@@ -63,56 +63,14 @@ export default function DashboardPage() {
         setIsLive(true);
 
       } catch (err) {
-        console.warn('Backend offline, loading mock dashboard details...');
-        // Mock fallback data for design review
+        console.error('Error loading dashboard data:', err);
         setStats({
-          totalBookings: 24,
-          totalCars: 8,
-          pendingBookings: 3,
-          totalRevenue: 48500
+          totalBookings: 0,
+          totalCars: 0,
+          pendingBookings: 0,
+          totalRevenue: 0
         });
-        setRecentBookings([
-          {
-            _id: 'mock1',
-            customerName: 'Aman Sharma',
-            customerPhone: '9876543210',
-            startDate: new Date(),
-            endDate: new Date(Date.now() + 86400000 * 2),
-            totalPrice: 9000,
-            status: 'confirmed',
-            car: { brand: 'Mahindra', model: 'Thar' }
-          },
-          {
-            _id: 'mock2',
-            customerName: 'Vikram Singh',
-            customerPhone: '8877665544',
-            startDate: new Date(),
-            endDate: new Date(Date.now() + 86400000),
-            totalPrice: 2200,
-            status: 'pending',
-            car: { brand: 'Hyundai', model: 'Creta' }
-          },
-          {
-            _id: 'mock3',
-            customerName: 'Rahul Verma',
-            customerPhone: '9988776655',
-            startDate: new Date(),
-            endDate: new Date(Date.now() + 86400000),
-            totalPrice: 700,
-            status: 'pending',
-            car: { brand: 'Royal Enfield', model: 'Bullet 350' }
-          },
-          {
-            _id: 'mock4',
-            customerName: 'Priya Joshi',
-            customerPhone: '7766554433',
-            startDate: new Date(),
-            endDate: new Date(Date.now() + 86400000 * 3),
-            totalPrice: 4500,
-            status: 'cancelled',
-            car: { brand: 'Maruti Suzuki', model: 'Swift' }
-          }
-        ]);
+        setRecentBookings([]);
         setIsLive(false);
       } finally {
         setLoading(false);

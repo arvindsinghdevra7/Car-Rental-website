@@ -44,17 +44,8 @@ export default function VehiclesManagerPage() {
       setVehicles(data);
       setIsLive(true);
     } catch (err) {
-      console.warn('Backend offline, using local offline fallback fleet data...');
-      setVehicles([
-        { _id: 'mock1', brand: 'Mahindra', model: 'Thar 4x4', category: 'SUV', pricePerDay: 3500, image: '/thar.png', isAvailable: true },
-        { _id: 'mock2', brand: 'Maruti Suzuki', model: 'Swift VXI', category: 'Hatchback', pricePerDay: 1500, image: '/swift.png', isAvailable: true },
-        { _id: 'mock3', brand: 'Hyundai', model: 'Creta SX', category: 'SUV', pricePerDay: 2500, image: '/creta.png', isAvailable: true },
-        { _id: 'mock4', brand: 'Toyota', model: 'Fortuner Legender', category: 'SUV', pricePerDay: 5000, image: '/fortuner.png', isAvailable: true },
-        { _id: 'mock5', brand: 'Royal Enfield', model: 'Bullet 350', category: 'Bike', pricePerDay: 1000, image: '/bullet.png', isAvailable: true },
-        { _id: 'mock6', brand: 'Royal Enfield', model: 'Hunter 350', category: 'Bike', pricePerDay: 900, image: '/hunter.png', isAvailable: true },
-        { _id: 'mock7', brand: 'Honda', model: 'Activa 6G', category: 'Bike', pricePerDay: 400, image: '/activa.png', isAvailable: true },
-        { _id: 'mock8', brand: 'Hero', model: 'Splendor Plus', category: 'Bike', pricePerDay: 350, image: '/splendor.png', isAvailable: true }
-      ]);
+      console.error('Error fetching vehicles:', err);
+      setVehicles([]);
       setIsLive(false);
     } finally {
       setLoading(false);
@@ -126,22 +117,6 @@ export default function VehiclesManagerPage() {
     }
 
     try {
-      if (!isLive) {
-        // Handle mock offline database changes in client memory
-        if (editingVehicle) {
-          setVehicles((prev) =>
-            prev.map((v) => (v._id === editingVehicle._id ? { ...v, ...formData } : v))
-          );
-        } else {
-          setVehicles((prev) => [
-            ...prev,
-            { _id: 'mock_' + Date.now(), ...formData }
-          ]);
-        }
-        setShowModal(false);
-        return;
-      }
-
       let res;
       if (editingVehicle) {
         // Update request (PUT)
@@ -185,11 +160,6 @@ export default function VehiclesManagerPage() {
     if (!token) return;
 
     try {
-      if (!isLive) {
-        setVehicles((prev) => prev.filter((v) => v._id !== id));
-        return;
-      }
-
       const res = await fetch(`http://localhost:5000/api/cars/${id}`, {
         method: 'DELETE',
         headers: {

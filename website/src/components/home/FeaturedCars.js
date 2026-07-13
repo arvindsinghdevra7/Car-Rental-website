@@ -1,56 +1,12 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import { motion } from 'framer-motion';
 
-// Featured Cars List (Mock Data)
-const FEATURED_CARS = [
-  {
-    id: '1',
-    brand: 'Mahindra',
-    model: 'Thar 4x4',
-    category: 'SUV',
-    transmission: 'Manual',
-    fuel: 'Diesel',
-    seats: 4,
-    price: 3500,
-    image: '/thar.png'
-  },
-  {
-    id: '2',
-    brand: 'Maruti Suzuki',
-    model: 'Swift VXI',
-    category: 'Hatchback',
-    transmission: 'Manual',
-    fuel: 'Petrol',
-    seats: 5,
-    price: 1500,
-    image: '/swift.png'
-  },
-  {
-    id: '3',
-    brand: 'Hyundai',
-    model: 'Creta SX',
-    category: 'SUV',
-    transmission: 'Automatic',
-    fuel: 'Petrol',
-    seats: 5,
-    price: 2500,
-    image: '/creta.png'
-  },
-  {
-    id: '4',
-    brand: 'Toyota',
-    model: 'Fortuner Legender',
-    category: 'SUV',
-    transmission: 'Automatic',
-    fuel: 'Diesel',
-    seats: 7,
-    price: 5000,
-    image: '/fortuner.png'
-  }
-];
+
 
 export default function FeaturedCars() {
   const { openBooking } = useBooking();
@@ -68,13 +24,13 @@ export default function FeaturedCars() {
           setDbCars(cars);
         }
       } catch (err) {
-        console.warn('Backend offline, using fallback mock fleet.');
+        console.error('Error fetching featured cars:', err);
       }
     };
     fetchFeatured();
   }, []);
 
-  const activeList = dbCars.length > 0 ? dbCars : FEATURED_CARS;
+  const activeList = dbCars;
 
   const containerVariants = {
     hidden: { opacity: 0 },
