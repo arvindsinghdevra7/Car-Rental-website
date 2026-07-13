@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 
 // 1. Ek context (broadcast channel) create kiya
 const BookingContext = createContext();
@@ -9,6 +9,40 @@ const BookingContext = createContext();
 export function BookingProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCarId, setSelectedCarId] = useState(null); // Track loaded car selection
+  
+  // Dynamic Global Settings State (with standard fallbacks)
+  const [settings, setSettings] = useState({
+    phone: '+91 86192 21676',
+    timings: 'Monday - Saturday: 09:00 AM - 08:00 PM',
+    email: 'info@parthcarrental.com',
+    address: '6, Chittor Rd, Before Transport Nagar, Adarsh Nagar, Nakoda Nagar, Udaipur, Rajasthan 313001',
+    facebookUrl: 'https://facebook.com',
+    instagramUrl: 'https://instagram.com',
+    youtubeUrl: 'https://youtube.com',
+    whatsappNumber: '918619221676',
+    whatsappTooltip: 'Chat with our Rajasthan Tour Expert!',
+    whatsappMessage: 'Hello! I am planning a trip and would like to inquire about booking a vehicle.',
+    minAgeCar: 21,
+    minAgeBike: 18,
+    securityDepositTerms: 'Security deposit varies based on vehicle class. Refundable immediately upon drop-off subject to inspection.',
+    fuelPolicyTerms: 'Fuel is provided on a Same-to-Same basis. Refund calculations apply on lower fuel return states.'
+  });
+
+  // Fetch settings once on mount
+  useEffect(() => {
+    const fetchGlobalSettings = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/api/global');
+        if (res.ok) {
+          const data = await res.json();
+          setSettings(data);
+        }
+      } catch (err) {
+        console.warn('Backend global API offline. Running in offline fallback mode.');
+      }
+    };
+    fetchGlobalSettings();
+  }, []);
 
   // Modal ko open karne ka function (carId optional parameter ke sath)
   const openBooking = (carId = null) => {
@@ -24,7 +58,7 @@ export function BookingProvider({ children }) {
 
   return (
     // Jo values hum share karna chahte hain use 'value' prop me bhejenge
-    <BookingContext.Provider value={{ isOpen, selectedCarId, openBooking, closeBooking }}>
+    <BookingContext.Provider value={{ isOpen, selectedCarId, openBooking, closeBooking, settings }}>
       {children}
     </BookingContext.Provider>
   );

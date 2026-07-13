@@ -16,7 +16,7 @@ const MOCK_CARS = [
 ];
 
 export default function BookingModal() {
-  const { isOpen, selectedCarId, closeBooking } = useBooking();
+  const { isOpen, selectedCarId, closeBooking, settings } = useBooking();
   // Form State
   const [formData, setFormData] = useState({
     customerName: '',
@@ -76,16 +76,16 @@ export default function BookingModal() {
       const end = new Date(endDate);
       const diffTime = end - start;
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      
+
       const selectedCar = MOCK_CARS.find(c => c._id === carId);
       if (selectedCar && diffDays > 0) {
         let basePrice = diffDays * selectedCar.pricePerDay;
-        
+
         // Add driver fee (₹1000/day) if option selected
         if (bookingType === 'with-driver') {
           basePrice += diffDays * 500;
         }
-        
+
         setEstimatedPrice(basePrice);
       } else {
         setEstimatedPrice(0);
@@ -104,7 +104,7 @@ export default function BookingModal() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // Date validation
     const start = new Date(formData.startDate);
     const end = new Date(formData.endDate);
@@ -114,7 +114,7 @@ export default function BookingModal() {
     }
 
     const selectedCar = MOCK_CARS.find(c => c._id === formData.carId);
-    
+
     // Show success message
     setSuccessMsg(`Booking request received for ${selectedCar.brand} ${selectedCar.model}! Total Estimated Price: ₹${estimatedPrice}. Our representative will contact you soon.`);
   };
@@ -122,8 +122,8 @@ export default function BookingModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop Overlay */}
-      <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-md" 
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-md"
         onClick={closeBooking}
       />
 
@@ -137,7 +137,7 @@ export default function BookingModal() {
             <h3 className="text-xl font-bold">Book Your Ride</h3>
             <p className="text-zinc-400 text-xs">Fill in your details to book a car.</p>
           </div>
-          <button 
+          <button
             onClick={closeBooking}
             className="text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 rounded-full transition text-sm"
           >
@@ -183,7 +183,7 @@ export default function BookingModal() {
                 name="customerPhone"
                 value={formData.customerPhone}
                 onChange={handleChange}
-                placeholder="e.g. +91 98765 43210"
+                placeholder="e.g. +91 8619221676"
                 required
                 className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition"
               />
@@ -199,11 +199,10 @@ export default function BookingModal() {
                     setVehicleType('car');
                     setFormData(prev => ({ ...prev, carId: '1' }));
                   }}
-                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                    vehicleType === 'car'
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${vehicleType === 'car'
                       ? 'bg-red-600 text-white shadow-md'
                       : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   🚘 Cars
                 </button>
@@ -213,11 +212,10 @@ export default function BookingModal() {
                     setVehicleType('bike');
                     setFormData(prev => ({ ...prev, carId: '5' }));
                   }}
-                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                    vehicleType === 'bike'
+                  className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${vehicleType === 'bike'
                       ? 'bg-red-600 text-white shadow-md'
                       : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   🏍️ Bikes & Scooters
                 </button>
@@ -250,22 +248,20 @@ export default function BookingModal() {
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, bookingType: 'self-drive' }))}
-                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                      formData.bookingType === 'self-drive'
+                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingType === 'self-drive'
                         ? 'bg-red-600 text-white shadow-md'
                         : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
+                      }`}
                   >
                     🚘 Self Drive
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, bookingType: 'with-driver' }))}
-                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${
-                      formData.bookingType === 'with-driver'
+                    className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingType === 'with-driver'
                         ? 'bg-red-600 text-white shadow-md'
                         : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
+                      }`}
                   >
                     👨‍✈️ With Driver (+₹500/d)
                   </button>
@@ -311,19 +307,19 @@ export default function BookingModal() {
                 <span>📋 RENTAL POLICY & DOCUMENTS</span>
                 <span>{showPolicy ? '▲' : '▼'}</span>
               </button>
-              {showPolicy && (
+               {showPolicy && (
                 <div className="bg-zinc-950/80 p-4 border-t border-zinc-800 text-[11px] sm:text-xs text-zinc-400 space-y-2.5 leading-relaxed">
                   <p>
                     <strong className="text-zinc-300">🪪 Required Documents:</strong> Original Aadhaar Card and valid Driving License are mandatory to be verified at the time of vehicle delivery/pickup.
                   </p>
                   <p>
-                    <strong className="text-zinc-300">🔑 Security Deposit:</strong> A fully refundable security deposit is applicable depending on the selected vehicle type.
+                    <strong className="text-zinc-300">🔑 Security Deposit:</strong> {settings.securityDepositTerms}
                   </p>
                   <p>
-                    <strong className="text-zinc-300">⛽ Fuel Policy:</strong> Vehicles are delivered with some fuel and must be returned with the same fuel level (Same-to-Same policy).
+                    <strong className="text-zinc-300">⛽ Fuel Policy:</strong> {settings.fuelPolicyTerms}
                   </p>
                   <p>
-                    <strong className="text-zinc-300">🔞 Age Restriction:</strong> The driver must be 21+ years of age and hold a valid non-learner LMV license.
+                    <strong className="text-zinc-300">🔞 Age Restriction:</strong> The driver must be {vehicleType === 'bike' ? settings.minAgeBike : settings.minAgeCar}+ years of age and hold a valid non-learner driving license.
                   </p>
                 </div>
               )}

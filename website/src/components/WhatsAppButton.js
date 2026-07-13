@@ -1,20 +1,20 @@
-'use client';
-
 import { FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
+import { useBooking } from '@/context/BookingContext';
 
 export default function WhatsAppButton() {
-  // Pre-filled WhatsApp message template
-  const phoneNumber = '918619221676'; // User can replace this with their actual business number
-  const message = encodeURIComponent('Hello Parth Rental, I would like to inquire about renting a vehicle in Udaipur.');
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+  const { settings } = useBooking();
+  
+  // Dynamic WhatsApp configurations
+  const message = encodeURIComponent(settings.whatsappMessage);
+  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${message}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center group">
 
       {/* Dynamic Hover Tooltip Label */}
       <span className="mr-3 bg-zinc-950/95 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-lg border border-zinc-800 tracking-wide whitespace-nowrap">
-        Chat on WhatsApp
+        {settings.whatsappTooltip}
       </span>
 
       {/* WhatsApp Button Wrapper */}

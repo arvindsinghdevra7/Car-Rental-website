@@ -4,8 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { MdLocationOn, MdPhone, MdEmail } from 'react-icons/md';
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
+import { useBooking } from '@/context/BookingContext';
 
 export default function Footer() {
+  const { settings } = useBooking();
+
   return (
     <footer className="bg-[#0f1115] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
 
@@ -35,12 +38,16 @@ export default function Footer() {
             </p>
             {/* Social Icons */}
             <div className="flex gap-4 justify-center md:justify-start pt-2">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
-                <FaFacebook size={18} />
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
-                <FaInstagram size={18} />
-              </a>
+              {settings.facebookUrl && (
+                <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
+                  <FaFacebook size={18} />
+                </a>
+              )}
+              {settings.instagramUrl && (
+                <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
+                  <FaInstagram size={18} />
+                </a>
+              )}
               <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
                 <FaTwitter size={18} />
               </a>
@@ -88,15 +95,15 @@ export default function Footer() {
             <ul className="space-y-3.5 text-zinc-400 text-sm pt-2">
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdLocationOn size={20} className="text-red-500 shrink-0" />
-                <span>6, Chittor Rd, Before Transport Nagar, Adarsh Nagar, Nakoda Nagar, Udaipur, Rajasthan 313001</span>
+                <span>{settings.address}</span>
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdPhone size={18} className="text-red-500 shrink-0" />
-                <a href="tel:+918619221676" className="hover:text-red-500 transition-colors duration-200">+91 98765 43210</a>
+                <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} className="hover:text-red-500 transition-colors duration-200">{settings.phone}</a>
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
                 <MdEmail size={18} className="text-red-500 shrink-0" />
-                <a href="mailto:info@parthcarrental.com" className="hover:text-red-500 transition-colors duration-200">info@parthcarrental.com</a>
+                <a href={`mailto:${settings.email}`} className="hover:text-red-500 transition-colors duration-200">{settings.email}</a>
               </li>
             </ul>
           </div>
@@ -110,8 +117,7 @@ export default function Footer() {
               </h4>
             </div>
             <div className="text-zinc-400 text-sm space-y-2 pt-2 leading-relaxed">
-              <p><span className="font-semibold text-white">Monday - Saturday:</span> 09:00 AM - 08:00 PM</p>
-              <p><span className="font-semibold text-white">Sunday:</span> 10:00 AM - 05:00 PM</p>
+              <p>{settings.timings}</p>
               <p className="text-red-400 text-xs font-semibold uppercase tracking-wider pt-2">⚠️ 24/7 Roadside breakdown support</p>
             </div>
           </div>

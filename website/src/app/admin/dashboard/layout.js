@@ -12,7 +12,8 @@ import {
   FaBars, 
   FaTimes, 
   FaShieldAlt,
-  FaUserCheck
+  FaUserCheck,
+  FaGlobe
 } from 'react-icons/fa';
 
 export default function DashboardLayout({ children }) {
@@ -49,6 +50,7 @@ export default function DashboardLayout({ children }) {
     { name: 'Overview', href: '/admin/dashboard', icon: <FaTachometerAlt /> },
     { name: 'Bookings', href: '/admin/dashboard/bookings', icon: <FaCalendarCheck /> },
     { name: 'Vehicles', href: '/admin/dashboard/vehicles', icon: <FaCar /> },
+    { name: 'Global Settings', href: '/admin/dashboard/global', icon: <FaGlobe /> },
   ];
 
   // If not authorized yet, show loader screen
