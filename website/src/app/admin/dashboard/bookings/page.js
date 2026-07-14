@@ -10,7 +10,8 @@ import {
   FaFilter,
   FaPhoneAlt,
   FaCalendarAlt,
-  FaUser
+  FaUser,
+  FaTrash
 } from 'react-icons/fa';
 
 export default function BookingsManagerPage() {
@@ -86,6 +87,34 @@ export default function BookingsManagerPage() {
     }
   };
 
+  // Delete booking (admin only)
+  const handleDelete = async (id) => {
+    if (!confirm('Are you sure you want to delete this booking permanently?')) return;
+    
+    setUpdatingId(id);
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+
+      const res = await fetch(`http://localhost:5000/api/bookings/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to delete booking');
+      }
+
+      await fetchBookings();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
   // Filter Logic
   const filteredBookings = bookings.filter((b) => {
     if (filter === 'All') return true;
@@ -148,116 +177,131 @@ export default function BookingsManagerPage() {
         ))}
       </div>
 
-      {/* Bookings Card List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <AnimatePresence mode="popLayout">
-          {filteredBookings.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="col-span-full bg-zinc-900/50 border border-zinc-800 rounded-xl p-10 text-center text-zinc-500"
-            >
-              No bookings found matching selected filters status.
-            </motion.div>
-          ) : (
-            filteredBookings.map((b) => (
-              <motion.div
-                key={b._id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-                className="bg-zinc-900 border border-zinc-850 rounded-xl p-4 shadow-xl flex flex-col justify-between gap-4 relative hover:border-zinc-800 transition-colors"
-              >
+      {/* Bookings Table List */}
+      <div className="bg-zinc-900 border border-zinc-850 rounded-xl overflow-hidden shadow-xl">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-zinc-800 text-zinc-500 font-bold uppercase tracking-wider text-[9px] bg-zinc-950/40">
+                <th className="py-3 px-4">Customer Details</th>
+                <th className="py-3 px-4">Vehicle Model</th>
+                <th className="py-3 px-4">Duration & Slot</th>
+                <th className="py-3 px-4">Booking Type</th>
+                <th className="py-3 px-4">Total Price</th>
+                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-800/60 font-semibold text-zinc-300">
+              {filteredBookings.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="py-8 text-center text-zinc-500">
+                    No bookings found matching selected filters status.
+                  </td>
+                </tr>
+              ) : (
+                filteredBookings.map((b) => (
+                  <tr key={b._id} className="hover:bg-zinc-800/20 transition-colors">
+                    {/* Customer */}
+                    <td className="py-3.5 px-4">
+                      <span className="text-white font-bold block">{b.customerName}</span>
+                      <span className="text-[10px] text-zinc-500 block mt-0.5">{b.customerPhone}</span>
+                    </td>
 
-                {/* Header Block: Customer name, price, status badge */}
-                <div className="flex justify-between items-start gap-4">
-                  <div className="space-y-1 min-w-0">
-                    <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-extrabold flex items-center gap-1">
-                      <FaUser /> Customer Request
-                    </span>
-                  <h3 className="text-sm font-black text-white truncate">{b.customerName}</h3>
-                  </div>
+                    {/* Vehicle */}
+                    <td className="py-3.5 px-4">
+                      {b.car ? (
+                        <>
+                          <span className="text-red-500 font-bold block">{b.car.brand} {b.car.model}</span>
+                          <span className="text-[9px] text-zinc-500 block uppercase mt-0.5 tracking-wider">{b.car.category}</span>
+                        </>
+                      ) : (
+                        <span className="text-zinc-500 italic">Generic Vehicle</span>
+                      )}
+                    </td>
 
-                  <div className="text-right shrink-0 space-y-1">
-                    <span className="text-sm font-black text-white block">₹{(b.totalPrice || 0).toLocaleString('en-IN')}</span>
-                    <div className="flex gap-1 justify-end flex-wrap">
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase border ${b.status === 'confirmed'
+                    {/* Duration / Slot */}
+                    <td className="py-3.5 px-4">
+                      <span className="text-white font-extrabold block">
+                        {b.bookingDuration === '12h' ? '⏱️ 12 Hours' : b.bookingDuration === '24h' ? '📅 24 Hours' : '🗓️ Multi-Day'}
+                      </span>
+                      <span className="text-[10px] text-zinc-500 block mt-0.5">
+                        {new Date(b.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                        {(!b.bookingDuration || b.bookingDuration === 'custom') && ' - '}
+                        {(!b.bookingDuration || b.bookingDuration === 'custom') && new Date(b.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                        {b.pickupTime && ` @ ${b.pickupTime}`}
+                      </span>
+                    </td>
+
+                    {/* Booking Type */}
+                    <td className="py-3.5 px-4">
+                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${
+                        b.bookingType === 'with-driver'
+                          ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                          : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
+                      }`}>
+                        {b.bookingType === 'with-driver' ? '👨‍✈️ Driver Included' : '🚘 Self Drive'}
+                      </span>
+                    </td>
+
+                    {/* Total Price */}
+                    <td className="py-3.5 px-4 font-black text-white text-xs">
+                      ₹{(b.totalPrice || 0).toLocaleString('en-IN')}
+                    </td>
+
+                    {/* Status */}
+                    <td className="py-3.5 px-4">
+                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase border ${
+                        b.status === 'confirmed'
                           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                           : b.status === 'cancelled'
                             ? 'bg-red-500/10 text-red-400 border-red-500/20'
                             : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                        }`}>
+                      }`}>
                         {b.status === 'confirmed' ? 'Confirmed' : b.status === 'cancelled' ? 'Cancelled' : 'Pending'}
                       </span>
-                      {b.bookingType === 'with-driver' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase border bg-blue-500/10 text-blue-400 border-blue-500/20">
-                          👨‍✈️ Driver
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                    </td>
 
-                {/* Details Section: Phone, dates, vehicle info */}
-                <div className="space-y-2.5 bg-zinc-950/60 p-3 rounded-lg border border-zinc-800/40 text-xs text-zinc-300">
-                  <div className="flex items-center gap-2.5">
-                    <FaPhoneAlt className="text-zinc-500 text-xs" />
-                    <span>Phone: <strong className="text-white font-extrabold">{b.customerPhone}</strong></span>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <FaCalendarAlt className="text-zinc-500 text-xs" />
-                    <span>Duration: <strong className="text-white font-extrabold">
-                      {new Date(b.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                      {' - '}
-                      {new Date(b.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </strong></span>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <FaClock className="text-zinc-500 text-xs shrink-0" />
-                    <span>Vehicle: <strong className="text-red-500 font-extrabold">{b.car ? `${b.car.brand} ${b.car.model}` : 'Generic Vehicle'}</strong></span>
-                  </div>
-
-                  {b.bookingType === 'with-driver' && (
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-zinc-500 text-xs">👨‍✈️</span>
-                      <span>Driver: <strong className="text-blue-400 font-extrabold">Requested (+₹500/day included)</strong></span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Bottom Actions Area (Only shown when status is 'pending') */}
-                {b.status === 'pending' && (
-                  <div className="flex gap-3 mt-1.5">
-                    <button
-                      onClick={() => handleUpdateStatus(b._id, 'confirmed')}
-                      disabled={updatingId === b._id}
-                      className="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    >
-                      <FaCheck size={10} />
-                      Confirm Book
-                    </button>
-
-                    <button
-                      onClick={() => handleUpdateStatus(b._id, 'cancelled')}
-                      disabled={updatingId === b._id}
-                      className="flex-grow bg-zinc-950 border border-zinc-800 hover:border-red-600/40 text-zinc-400 hover:text-red-500 font-extrabold py-2 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    >
-                      <FaTimes size={10} />
-                      Cancel Request
-                    </button>
-                  </div>
-                )}
-
-              </motion.div>
-            ))
-          )}
-        </AnimatePresence>
+                    {/* Actions */}
+                    <td className="py-3.5 px-4 text-right">
+                      <div className="flex gap-2 justify-end items-center">
+                        {b.status === 'pending' ? (
+                          <>
+                            <button
+                              onClick={() => handleUpdateStatus(b._id, 'confirmed')}
+                              disabled={updatingId === b._id}
+                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-1 px-2.5 rounded-lg text-[10px] transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                              <FaCheck size={8} /> Confirm
+                            </button>
+                            <button
+                              onClick={() => handleUpdateStatus(b._id, 'cancelled')}
+                              disabled={updatingId === b._id}
+                              className="bg-zinc-800 border border-zinc-850 hover:border-red-650/40 text-zinc-400 hover:text-red-500 font-extrabold py-1 px-2 rounded-lg text-[10px] transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              <FaTimes size={8} /> Reject
+                            </button>
+                          </>
+                        ) : (
+                          <span className="text-[10px] text-zinc-500 italic font-medium mr-1">Processed</span>
+                        )}
+                        <button
+                          onClick={() => handleDelete(b._id)}
+                          disabled={updatingId === b._id}
+                          className="bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-500 p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                          title="Delete Permanently"
+                        >
+                          <FaTrash size={10} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
-
     </div>
   );
 }

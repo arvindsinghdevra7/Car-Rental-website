@@ -4,7 +4,16 @@ const Car = require('../models/Car');
 // Create new booking (public)
 const createBooking = async (req, res) => {
   try {
-    const { car: carId, customerName, customerPhone, startDate, endDate, bookingType } = req.body;
+    const { 
+      car: carId, 
+      customerName, 
+      customerPhone, 
+      startDate, 
+      endDate, 
+      bookingType,
+      bookingDuration,
+      pickupTime
+    } = req.body;
 
     if (!carId) return res.status(400).json({ message: 'Vehicle ID is required' });
     if (!customerName) return res.status(400).json({ message: 'Customer name is required' });
@@ -15,17 +24,39 @@ const createBooking = async (req, res) => {
     const carDoc = await Car.findById(carId);
     if (!carDoc) return res.status(404).json({ message: 'Car not found' });
 
-    // Calculate price
+    let totalPrice = 0;
     const start = new Date(startDate);
     const end = new Date(endDate);
-    const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-    if (days <= 0) return res.status(400).json({ message: 'End date must be after start date' });
+    let days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
 
-    let totalPrice = days * carDoc.pricePerDay;
+    // Handle flexible pricing logic
+    if (bookingDuration === '12h') {
+      totalPrice = carDoc.price12Hr || carDoc.pricePerDay * 0.7;
+      if (bookingType === 'with-driver') {
+        totalPrice += 500;
+      }
+    } else if (bookingDuration === '24h') {
+      totalPrice = carDoc.price24Hr || carDoc.pricePerDay;
+      if (bookingType === 'with-driver') {
+        totalPrice += 500;
+      }
+    } else {
+      // Multi-Day Booking (custom duration)
+      if (days <= 0) {
+        days = 1;
+      }
 
-    // Add driver charges if requested (₹500/day)
-    if (bookingType === 'with-driver') {
-      totalPrice += days * 500;
+      let dayRate = carDoc.price24Hr || carDoc.pricePerDay;
+      if (days >= 3 && days < 7) {
+        dayRate = carDoc.price3to6Days || carDoc.price24Hr || carDoc.pricePerDay;
+      } else if (days >= 7) {
+        dayRate = carDoc.price7PlusDays || carDoc.price24Hr || carDoc.pricePerDay;
+      }
+
+      totalPrice = days * dayRate;
+      if (bookingType === 'with-driver') {
+        totalPrice += days * 500;
+      }
     }
 
     // Save booking
@@ -37,6 +68,8 @@ const createBooking = async (req, res) => {
       endDate,
       totalPrice,
       bookingType: bookingType || 'self-drive',
+      bookingDuration: bookingDuration || 'custom',
+      pickupTime: pickupTime || ''
     });
     await booking.save();
 
@@ -76,4 +109,15 @@ const updateBookingStatus = async (req, res) => {
   }
 };
 
-module.exports = { createBooking, getAllBookings, updateBookingStatus };
+// Delete booking (admin only)
+const deleteBooking = async (req, res) => {
+  try {
+    const booking = await Booking.findByIdAndDelete(req.params.id);
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+    res.json({ message: 'Booking deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { createBooking, getAllBookings, updateBookingStatus, deleteBooking };

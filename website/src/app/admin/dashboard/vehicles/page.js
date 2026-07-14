@@ -32,6 +32,10 @@ export default function VehiclesManagerPage() {
     model: '',
     category: 'SUV', // Default
     pricePerDay: '',
+    price12Hr: '',
+    price24Hr: '',
+    price3to6Days: '',
+    price7PlusDays: '',
     image: '/creta.png', // Default fallback image path
     isAvailable: true
   });
@@ -75,6 +79,10 @@ export default function VehiclesManagerPage() {
       fuel: 'Petrol',
       seats: activeTab === 'car' ? 5 : 2,
       pricePerDay: '',
+      price12Hr: '',
+      price24Hr: '',
+      price3to6Days: '',
+      price7PlusDays: '',
       image: activeTab === 'car' ? '/creta.png' : '/activa.png',
       isAvailable: true
     });
@@ -90,7 +98,11 @@ export default function VehiclesManagerPage() {
       transmission: vehicle.transmission || 'Manual',
       fuel: vehicle.fuel || 'Petrol',
       seats: vehicle.seats || (vehicle.category === 'Bike' ? 2 : 5),
-      pricePerDay: vehicle.pricePerDay,
+      pricePerDay: vehicle.pricePerDay || '',
+      price12Hr: vehicle.price12Hr || '',
+      price24Hr: vehicle.price24Hr || vehicle.pricePerDay || '',
+      price3to6Days: vehicle.price3to6Days || '',
+      price7PlusDays: vehicle.price7PlusDays || '',
       image: vehicle.image || '/creta.png',
       isAvailable: vehicle.isAvailable
     });
@@ -99,10 +111,14 @@ export default function VehiclesManagerPage() {
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : (name === 'pricePerDay' ? parseInt(value) || '' : value)
-    }));
+    const parsedVal = type === 'checkbox' ? checked : (name.startsWith('price') ? parseInt(value) || '' : value);
+    setFormData((prev) => {
+      const next = { ...prev, [name]: parsedVal };
+      if (name === 'price24Hr') {
+        next.pricePerDay = parsedVal;
+      }
+      return next;
+    });
   };
 
   // Submit Add / Edit Form
@@ -292,11 +308,23 @@ export default function VehiclesManagerPage() {
                     </h3>
                   </div>
 
-                  <div className="flex justify-between items-center bg-zinc-950/60 px-3.5 py-2.5 rounded-xl border border-zinc-850/80">
-                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-extrabold">Price Rate</span>
-                    <span className="text-white text-sm font-black flex items-center gap-0.5">
-                      <FaRupeeSign size={10} /> {vehicle.pricePerDay} <span className="text-[10px] text-zinc-400 font-medium">/day</span>
-                    </span>
+                  <div className="bg-zinc-950/60 p-3 rounded-xl border border-zinc-850/80 space-y-1.5 text-[11px] leading-relaxed">
+                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
+                      <span>12 Hours</span>
+                      <span className="text-white font-black">₹{vehicle.price12Hr || '-'}</span>
+                    </div>
+                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
+                      <span>24 Hours</span>
+                      <span className="text-white font-black">₹{vehicle.price24Hr || vehicle.pricePerDay}</span>
+                    </div>
+                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
+                      <span>3-6 Days</span>
+                      <span className="text-red-400 font-black">₹{vehicle.price3to6Days || '-'}/day</span>
+                    </div>
+                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
+                      <span>7+ Days</span>
+                      <span className="text-emerald-400 font-black">₹{vehicle.price7PlusDays || '-'}/day</span>
+                    </div>
                   </div>
                 </div>
 
@@ -381,39 +409,91 @@ export default function VehiclesManagerPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Category Class</label>
-                  <select
-                    name="category"
-                    value={formData.category}
-                    onChange={handleInputChange}
-                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
-                  >
-                    {activeTab === 'car' ? (
-                      <>
-                        <option value="SUV">SUV</option>
-                        <option value="Sedan">Sedan</option>
-                        <option value="Hatchback">Hatchback</option>
-                        <option value="Luxury">Luxury</option>
-                      </>
-                    ) : (
-                      <option value="Bike">Bike / Scooter</option>
-                    )}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Rent Price per Day (₹)</label>
-                  <input
-                    type="number"
-                    name="pricePerDay"
-                    value={formData.pricePerDay}
-                    onChange={handleInputChange}
-                    placeholder="e.g. 2500"
-                    required
-                    min="100"
-                    className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
-                  />
+              {/* Category selector */}
+              <div>
+                <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Category Class</label>
+                <select
+                  name="category"
+                  value={formData.category}
+                  onChange={handleInputChange}
+                  className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
+                >
+                  {activeTab === 'car' ? (
+                    <>
+                      <option value="SUV">SUV</option>
+                      <option value="Sedan">Sedan</option>
+                      <option value="Hatchback">Hatchback</option>
+                      <option value="Luxury">Luxury</option>
+                    </>
+                  ) : (
+                    <option value="Bike">Bike / Scooter</option>
+                  )}
+                </select>
+              </div>
+
+              {/* Flexible Price Rates Section */}
+              <div className="bg-zinc-950/60 p-4 rounded-xl border border-zinc-850 space-y-4">
+                <h4 className="text-zinc-200 text-xs font-black uppercase tracking-wider border-b border-zinc-800 pb-2 flex items-center gap-1.5">
+                  💰 Rental Rate Slabs (INR ₹)
+                </h4>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  {/* 12 Hour Rate */}
+                  <div>
+                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">12-Hour Rate</label>
+                    <input
+                      type="number"
+                      name="price12Hr"
+                      value={formData.price12Hr}
+                      onChange={handleInputChange}
+                      placeholder="e.g. 1200"
+                      min="50"
+                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
+                    />
+                  </div>
+
+                  {/* 24 Hour Rate */}
+                  <div>
+                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">24-Hour (Base) *</label>
+                    <input
+                      type="number"
+                      name="price24Hr"
+                      value={formData.price24Hr}
+                      onChange={handleInputChange}
+                      placeholder="e.g. 1800"
+                      required
+                      min="100"
+                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
+                    />
+                  </div>
+
+                  {/* 3-6 Days Rate */}
+                  <div>
+                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">3-6 Days (Per Day)</label>
+                    <input
+                      type="number"
+                      name="price3to6Days"
+                      value={formData.price3to6Days}
+                      onChange={handleInputChange}
+                      placeholder="e.g. 1600"
+                      min="100"
+                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
+                    />
+                  </div>
+
+                  {/* 7+ Days Rate */}
+                  <div>
+                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">7+ Days (Per Day)</label>
+                    <input
+                      type="number"
+                      name="price7PlusDays"
+                      value={formData.price7PlusDays}
+                      onChange={handleInputChange}
+                      placeholder="e.g. 1400"
+                      min="100"
+                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 

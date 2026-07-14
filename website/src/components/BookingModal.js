@@ -17,6 +17,8 @@ export default function BookingModal() {
     startDate: '',
     endDate: '',
     bookingType: 'self-drive',
+    bookingDuration: 'custom',
+    pickupTime: '',
   });
 
   const [estimatedPrice, setEstimatedPrice] = useState(0);
@@ -66,7 +68,16 @@ export default function BookingModal() {
         setFormData(prev => ({ ...prev, carId: carList[0]?._id || carList[0]?.id || '1' }));
       }
     } else {
-      setFormData({ customerName: '', customerPhone: '', carId: '', startDate: '', endDate: '', bookingType: 'self-drive' });
+      setFormData({ 
+        customerName: '', 
+        customerPhone: '', 
+        carId: '', 
+        startDate: '', 
+        endDate: '', 
+        bookingType: 'self-drive',
+        bookingDuration: 'custom',
+        pickupTime: ''
+      });
       setSuccessMsg('');
       setEstimatedPrice(0);
       setVehicleType('car');
@@ -92,22 +103,43 @@ export default function BookingModal() {
 
   // Live price calculation
   useEffect(() => {
-    const { carId, startDate, endDate, bookingType } = formData;
-    if (carId && startDate && endDate) {
-      const start = new Date(startDate);
-      const end = new Date(endDate);
-      const diffDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-
-      const car = allCars.find(c => (c._id || c.id) === carId);
-      if (car && diffDays > 0) {
-        let basePrice = diffDays * (car.pricePerDay || 0);
+    const { carId, startDate, endDate, bookingType, bookingDuration } = formData;
+    const car = allCars.find(c => (c._id || c.id) === carId);
+    if (car) {
+      let basePrice = 0;
+      
+      if (bookingDuration === '12h') {
+        basePrice = car.price12Hr || (car.pricePerDay * 0.7);
         if (bookingType === 'with-driver') {
-          basePrice += diffDays * 500;
+          basePrice += 500;
         }
-        setEstimatedPrice(basePrice);
+      } else if (bookingDuration === '24h') {
+        basePrice = car.price24Hr || car.pricePerDay;
+        if (bookingType === 'with-driver') {
+          basePrice += 500;
+        }
       } else {
-        setEstimatedPrice(0);
+        // Multi-day custom dates
+        if (startDate && endDate) {
+          const start = new Date(startDate);
+          const end = new Date(endDate);
+          let diffDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+          if (diffDays <= 0) diffDays = 1;
+
+          let dayRate = car.price24Hr || car.pricePerDay;
+          if (diffDays >= 3 && diffDays < 7) {
+            dayRate = car.price3to6Days || car.price24Hr || car.pricePerDay;
+          } else if (diffDays >= 7) {
+            dayRate = car.price7PlusDays || car.price24Hr || car.pricePerDay;
+          }
+
+          basePrice = diffDays * dayRate;
+          if (bookingType === 'with-driver') {
+            basePrice += diffDays * 500;
+          }
+        }
       }
+      setEstimatedPrice(Math.round(basePrice));
     } else {
       setEstimatedPrice(0);
     }
@@ -123,11 +155,13 @@ export default function BookingModal() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const start = new Date(formData.startDate);
-    const end = new Date(formData.endDate);
-    if (end <= start) {
-      alert('End date must be after Start date!');
-      return;
+    if (formData.bookingDuration === 'custom') {
+      const start = new Date(formData.startDate);
+      const end = new Date(formData.endDate);
+      if (end <= start) {
+        alert('End date must be after Start date!');
+        return;
+      }
     }
     if (!formData.carId) {
       alert('Please select a vehicle!');
@@ -145,9 +179,11 @@ export default function BookingModal() {
           customerName: formData.customerName,
           customerPhone: formData.customerPhone,
           startDate: formData.startDate,
-          endDate: formData.endDate,
+          endDate: formData.bookingDuration === 'custom' ? formData.endDate : formData.startDate,
           totalPrice: estimatedPrice,
           bookingType: formData.bookingType,
+          bookingDuration: formData.bookingDuration,
+          pickupTime: formData.pickupTime
         }),
       });
 
@@ -257,16 +293,88 @@ export default function BookingModal() {
               </div>
             )}
 
-            {/* Dates */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Start Date</label>
-                <input type="date" name="startDate" value={formData.startDate} onChange={handleChange} required min={new Date().toISOString().split('T')[0]} className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" />
+            {/* Rental Duration Options */}
+            <div>
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Rental Duration</label>
+              <div className="grid grid-cols-3 gap-1.5 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800 mb-3">
+                <button 
+                  type="button" 
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '12h' }))} 
+                  className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === '12h' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
+                >
+                  ⏱️ 12 Hours
+                </button>
+                <button 
+                  type="button" 
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '24h' }))} 
+                  className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === '24h' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
+                >
+                  📅 24 Hours
+                </button>
+                <button 
+                  type="button" 
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: 'custom' }))} 
+                  className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === 'custom' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
+                >
+                  🗓️ Multi-Day
+                </button>
               </div>
+            </div>
+
+            {/* Time Slot Select (12h & 24h only) */}
+            {(formData.bookingDuration === '12h' || formData.bookingDuration === '24h') && (
               <div>
-                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">End Date</label>
-                <input type="date" name="endDate" value={formData.endDate} onChange={handleChange} required min={formData.startDate || new Date().toISOString().split('T')[0]} className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" />
+                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Select Pickup Time</label>
+                <select 
+                  name="pickupTime" 
+                  value={formData.pickupTime} 
+                  onChange={handleChange} 
+                  required 
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
+                >
+                  <option value="">Choose time...</option>
+                  <option value="08:00 AM">08:00 AM</option>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                </select>
               </div>
+            )}
+
+            {/* Dates Selection block */}
+            <div className={formData.bookingDuration === 'custom' ? 'grid grid-cols-2 gap-4' : 'w-full'}>
+              <div>
+                <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">
+                  {formData.bookingDuration === 'custom' ? 'Start Date' : 'Rental Date'}
+                </label>
+                <input 
+                  type="date" 
+                  name="startDate" 
+                  value={formData.startDate} 
+                  onChange={handleChange} 
+                  required 
+                  min={new Date().toISOString().split('T')[0]} 
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" 
+                />
+              </div>
+              {formData.bookingDuration === 'custom' && (
+                <div>
+                  <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">End Date</label>
+                  <input 
+                    type="date" 
+                    name="endDate" 
+                    value={formData.endDate} 
+                    onChange={handleChange} 
+                    required 
+                    min={formData.startDate || new Date().toISOString().split('T')[0]} 
+                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" 
+                  />
+                </div>
+              )}
             </div>
 
             {/* Policy Accordion */}
@@ -289,17 +397,27 @@ export default function BookingModal() {
             {estimatedPrice > 0 && (
               <div className="mt-2 p-3 bg-zinc-900 border border-zinc-800 rounded-lg space-y-1.5">
                 <div className="flex justify-between items-center text-xs text-zinc-400">
-                  <span>Vehicle Rental</span>
+                  <span>Vehicle Rental (Slab Rate)</span>
                   <span className="text-white font-bold">
-                    ₹{(estimatedPrice - (formData.bookingType === 'with-driver' ? Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) * 500 : 0)).toLocaleString('en-IN')}
+                    ₹{(estimatedPrice - (formData.bookingType === 'with-driver' ? (formData.bookingDuration === 'custom' ? Math.max(1, Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24))) * 500 : 500) : 0)).toLocaleString('en-IN')}
                   </span>
                 </div>
                 {formData.bookingType === 'with-driver' && !isBike && (
                   <div className="flex justify-between items-center text-xs text-zinc-400">
                     <span>Driver Charges</span>
                     <span className="text-amber-400 font-bold">
-                      +₹{(Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) * 500).toLocaleString('en-IN')}
+                      +₹{(formData.bookingDuration === 'custom' ? Math.max(1, Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24))) * 500 : 500).toLocaleString('en-IN')}
                     </span>
+                  </div>
+                )}
+                {/* Feedback message for dynamic discount applied */}
+                {formData.bookingDuration === 'custom' && (
+                  <div className="text-[10px] text-emerald-400 font-bold tracking-wide">
+                    {Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) >= 7 ? (
+                      '⭐ Max long-term discount rate auto-applied (7+ Days slab)'
+                    ) : Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) >= 3 ? (
+                      '⭐ Special multi-day discount rate auto-applied (3-6 Days slab)'
+                    ) : null}
                   </div>
                 )}
                 <div className="flex justify-between items-center pt-1.5 border-t border-zinc-700">

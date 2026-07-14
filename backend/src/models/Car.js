@@ -18,6 +18,18 @@ const carSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  price12Hr: {
+    type: Number
+  },
+  price24Hr: {
+    type: Number
+  },
+  price3to6Days: {
+    type: Number
+  },
+  price7PlusDays: {
+    type: Number
+  },
   transmission: {
     type: String,
     enum: ['Manual', 'Automatic'],

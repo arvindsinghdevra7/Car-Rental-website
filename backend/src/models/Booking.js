@@ -31,6 +31,15 @@ const bookingSchema = new mongoose.Schema({
     enum: ['self-drive', 'with-driver'],
     default: 'self-drive'
   },
+  bookingDuration: {
+    type: String,
+    enum: ['12h', '24h', 'custom'],
+    default: 'custom'
+  },
+  pickupTime: {
+    type: String,
+    default: ''
+  },
   status: {
     type: String,
     enum: ['pending', 'confirmed', 'cancelled'],
