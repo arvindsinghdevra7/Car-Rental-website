@@ -14,7 +14,7 @@ export async function generateMetadata() {
 // Fetch available fleet list server-side to generate crawlers schema and remove loading flashes
 async function fetchServerFleet() {
   try {
-    const res = await fetch('http://localhost:5000/api/cars', { next: { revalidate: 60 } });
+    const res = await fetch('http://localhost:5000/api/cars', { cache: 'no-store' });
     if (!res.ok) return [];
     return await res.json();
   } catch (err) {

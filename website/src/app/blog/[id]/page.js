@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { BLOG_POSTS } from '@/data/blogData';
 import BlogPostClient from '@/components/blog/BlogPostClient';
+import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 
 // Helper to fetch live published article details by slug
 async function fetchServerBlogDetails(slug) {
   try {
     const res = await fetch(`http://localhost:5000/api/blogs/public/${encodeURIComponent(slug)}`, {
-      next: { revalidate: 60 }
+      cache: 'no-store'
     });
     if (!res.ok) return null;
     return await res.json();
@@ -25,24 +25,24 @@ export async function generateMetadata({ params }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
 
   if (dbPost) {
-    const title = dbPost.metaTitle || `${dbPost.blogTitle} | Parth Rental Udaipur`;
-    const description = dbPost.metaDescription || dbPost.subtitle || '';
-    const keywords = Array.isArray(dbPost.keywords) ? dbPost.keywords.join(', ') : '';
+    const pathSlug = `/blog/${dbPost.slug}`;
+    
+    // Check if there is a custom SEO override for this specific path in the SEO Manager
+    const customSeo = await fetchSeoData(pathSlug);
+    if (customSeo && customSeo.metaTitle) {
+      return buildMetadata(customSeo, pathSlug);
+    }
+
+    // Otherwise, generate default metadata using blog attributes
+    const title = `${dbPost.blogTitle} | Parth Rental Udaipur`;
+    const description = dbPost.subtitle || '';
     const cleanImage = dbPost.featureImage.startsWith('http') ? dbPost.featureImage : `${siteUrl}${dbPost.featureImage}`;
 
     return {
       title,
       description,
-      keywords,
-      robots: {
-        index: dbPost.indexNoindex !== false,
-        follow: dbPost.followNofollow !== false,
-        'max-snippet': -1,
-        'max-video-preview': -1,
-        'max-image-preview': 'large'
-      },
       alternates: {
-        canonical: `${siteUrl}/blog/${dbPost.slug}`
+        canonical: `${siteUrl}${pathSlug}`
       },
       openGraph: {
         title,
@@ -54,30 +54,9 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // Fallback to static mockup posts
-  const postId = parseInt(slugOrId, 10);
-  const staticPost = BLOG_POSTS.find((p) => p.id === postId);
-
-  if (!staticPost) {
-    return {
-      title: 'Article Not Found | Parth Rental Udaipur',
-      description: 'The requested blog post was not found.'
-    };
-  }
-
   return {
-    title: `${staticPost.title} | Parth Rental Udaipur`,
-    description: staticPost.introduction.slice(0, 155) + '...',
-    alternates: {
-      canonical: `${siteUrl}/blog/${staticPost.id}`
-    },
-    openGraph: {
-      title: staticPost.title,
-      description: staticPost.introduction,
-      type: 'article',
-      publishedTime: staticPost.date,
-      images: [{ url: `${siteUrl}${staticPost.image}` }]
-    }
+    title: 'Article Not Found | Parth Rental Udaipur',
+    description: 'The requested blog post was not found.'
   };
 }
 
@@ -106,13 +85,6 @@ export default async function BlogPostPage({ params }) {
       introduction: dbPost.subtitle,
       blogContent: dbPost.blogContent // Pass rich HTML directly
     };
-  } else {
-    // Fallback to static mockup posts
-    const postId = parseInt(slugOrId, 10);
-    const staticPost = BLOG_POSTS.find((p) => p.id === postId);
-    if (staticPost) {
-      post = staticPost;
-    }
   }
 
   if (!post) {

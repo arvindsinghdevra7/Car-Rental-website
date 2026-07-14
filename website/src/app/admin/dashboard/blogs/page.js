@@ -45,13 +45,7 @@ export default function AdminBlogsPage() {
     position: 'Rajasthan Tour Expert',
     status: 'publish',
     featured: false,
-    category: 'Travel',
-    metaTitle: '',
-    metaDescription: '',
-    keywordsInput: '',
-    tagsInput: '',
-    indexNoindex: true,
-    followNofollow: true
+    category: 'Travel'
   });
 
   const fetchBlogs = async () => {
@@ -129,13 +123,7 @@ export default function AdminBlogsPage() {
       position: 'Rajasthan Tour Expert',
       status: 'publish',
       featured: false,
-      category: 'Travel',
-      metaTitle: '',
-      metaDescription: '',
-      keywordsInput: '',
-      tagsInput: '',
-      indexNoindex: true,
-      followNofollow: true
+      category: 'Travel'
     });
     setError('');
     setShowModal(true);
@@ -154,13 +142,7 @@ export default function AdminBlogsPage() {
       position: blog.position || '',
       status: blog.status || 'publish',
       featured: blog.featured || false,
-      category: blog.category || 'Travel',
-      metaTitle: blog.metaTitle || '',
-      metaDescription: blog.metaDescription || '',
-      keywordsInput: Array.isArray(blog.keywords) ? blog.keywords.join(', ') : '',
-      tagsInput: Array.isArray(blog.tags) ? blog.tags.join(', ') : '',
-      indexNoindex: blog.indexNoindex !== false,
-      followNofollow: blog.followNofollow !== false
+      category: blog.category || 'Travel'
     });
     setError('');
     setShowModal(true);
@@ -202,13 +184,6 @@ export default function AdminBlogsPage() {
       return;
     }
 
-    const keywordsArray = formData.keywordsInput
-      ? formData.keywordsInput.split(',').map((k) => k.trim()).filter(Boolean)
-      : [];
-    const tagsArray = formData.tagsInput
-      ? formData.tagsInput.split(',').map((t) => t.trim()).filter(Boolean)
-      : [];
-
     const payload = {
       blogTitle: formData.blogTitle.trim(),
       slug: formData.slug.trim(),
@@ -220,13 +195,7 @@ export default function AdminBlogsPage() {
       position: formData.position.trim(),
       status: formData.status,
       featured: formData.featured,
-      category: formData.category.trim(),
-      metaTitle: formData.metaTitle.trim(),
-      metaDescription: formData.metaDescription.trim(),
-      keywords: keywordsArray,
-      tags: tagsArray,
-      indexNoindex: formData.indexNoindex,
-      followNofollow: formData.followNofollow
+      category: formData.category.trim()
     };
 
     try {
@@ -597,91 +566,6 @@ export default function AdminBlogsPage() {
                     </div>
                   </div>
 
-                  {/* SEO METADATA PANEL Accordion header */}
-                  <div className="border-t border-zinc-800/60 pt-4 mt-6">
-                    <h4 className="text-[10px] text-red-500 font-extrabold uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                      <FaGlobe /> SEO & Search Crawlers Configuration
-                    </h4>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">Meta Title</label>
-                        <input
-                          type="text"
-                          name="metaTitle"
-                          value={formData.metaTitle}
-                          onChange={handleInputChange}
-                          maxLength={70}
-                          placeholder="If left blank, matches blog title"
-                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">Meta Description</label>
-                        <input
-                          type="text"
-                          name="metaDescription"
-                          value={formData.metaDescription}
-                          onChange={handleInputChange}
-                          maxLength={160}
-                          placeholder="If left blank, matches summary"
-                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-                      <div>
-                        <label className="block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">Keywords (Comma-separated)</label>
-                        <input
-                          type="text"
-                          name="keywordsInput"
-                          value={formData.keywordsInput}
-                          onChange={handleInputChange}
-                          placeholder="e.g. travel udaipur, bike rental advice"
-                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-zinc-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">Tags (Comma-separated)</label>
-                        <input
-                          type="text"
-                          name="tagsInput"
-                          value={formData.tagsInput}
-                          onChange={handleInputChange}
-                          placeholder="e.g. guide, safety, lakes"
-                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex gap-6 mt-4 pl-1">
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          name="indexNoindex"
-                          id="blogIndex"
-                          checked={formData.indexNoindex}
-                          onChange={handleInputChange}
-                          className="w-3.5 h-3.5 rounded text-red-650 bg-zinc-950 border-zinc-800 focus:ring-red-600"
-                        />
-                        <label htmlFor="blogIndex" className="text-zinc-400 text-[10px] font-bold uppercase tracking-wider cursor-pointer">Allow Search Indexing (Index)</label>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          name="followNofollow"
-                          id="blogFollow"
-                          checked={formData.followNofollow}
-                          onChange={handleInputChange}
-                          className="w-3.5 h-3.5 rounded text-red-650 bg-zinc-950 border-zinc-800 focus:ring-red-600"
-                        />
-                        <label htmlFor="blogFollow" className="text-zinc-400 text-[10px] font-bold uppercase tracking-wider cursor-pointer">Follow Hyperlinks (Follow)</label>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Submit buttons */}
                   <div className="flex gap-3 justify-end pt-4 border-t border-zinc-800/60 shrink-0">
                     <button
                       type="button"

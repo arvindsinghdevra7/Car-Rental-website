@@ -1,8 +1,7 @@
 export async function fetchSeoData(slug) {
   try {
-    // Call public endpoint with URL encoded target slug
     const res = await fetch(`http://localhost:5000/api/seo/public?slug=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 60 } // Revalidate cache every 60 seconds
+      cache: 'no-store'
     });
 
     if (!res.ok) return null;

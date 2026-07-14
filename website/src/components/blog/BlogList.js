@@ -5,20 +5,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
-import { BLOG_POSTS } from '@/data/blogData';
-
 export default function BlogList({ initialBlogs = [] }) {
   const [blogs, setBlogs] = useState(initialBlogs);
 
   // Sync state if props update
   useEffect(() => {
-    if (initialBlogs && initialBlogs.length > 0) {
+    if (initialBlogs) {
       setBlogs(initialBlogs);
     }
   }, [initialBlogs]);
 
-  // Fallback to static mockup data if database is completely empty
-  const activeList = blogs.length > 0 ? blogs : BLOG_POSTS;
+  const activeList = blogs;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -51,13 +48,18 @@ export default function BlogList({ initialBlogs = [] }) {
         </motion.div>
 
         {/* Blog Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
-        >
+        {activeList.length === 0 ? (
+          <div className="text-center py-16 text-zinc-500 font-semibold bg-white rounded-2xl border border-zinc-200/60 shadow-[0_4px_20px_rgba(0,0,0,0.01)] max-w-lg mx-auto">
+            No travel guides published yet. Check back soon for exciting Rajasthan road trip insights!
+          </div>
+        ) : (
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
+          >
           {activeList.map((post) => {
             const idOrSlug = post.slug || post.id;
             const title = post.blogTitle || post.title;
@@ -66,14 +68,7 @@ export default function BlogList({ initialBlogs = [] }) {
             const category = post.category || 'Travel';
             const readTime = post.readTime || '5 min read';
             
-            // Format dynamic date
-            const dateStr = post.publishedDate 
-              ? new Date(post.publishedDate).toLocaleDateString('en-IN', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric'
-                })
-              : post.date;
+            const dateStr = post.formattedDate || post.date;
 
             return (
               <motion.div
@@ -139,6 +134,7 @@ export default function BlogList({ initialBlogs = [] }) {
             );
           })}
         </motion.div>
+        )}
 
       </div>
     </section>

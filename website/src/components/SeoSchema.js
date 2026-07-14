@@ -16,7 +16,7 @@ export default async function SeoSchema({ schema, vehicles = [] }) {
   // Fetch dynamic office details from GlobalSettings API
   let globalData = null;
   try {
-    const res = await fetch('http://localhost:5000/api/global', { next: { revalidate: 60 } });
+    const res = await fetch('http://localhost:5000/api/global', { cache: 'no-store' });
     if (res.ok) {
       globalData = await res.json();
     }

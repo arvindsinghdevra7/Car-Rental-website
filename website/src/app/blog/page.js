@@ -14,7 +14,7 @@ export async function generateMetadata() {
 // Fetch published blogs list server-side
 async function fetchServerBlogs() {
   try {
-    const res = await fetch('http://localhost:5000/api/blogs/public', { next: { revalidate: 60 } });
+    const res = await fetch('http://localhost:5000/api/blogs/public', { cache: 'no-store' });
     if (!res.ok) return [];
     return await res.json();
   } catch (err) {
@@ -30,6 +30,16 @@ export default async function BlogPage() {
     fetchServerBlogs()
   ]);
 
+  // Pre-format the publishedDate on the server-side to prevent hydration mismatch
+  const formattedBlogs = blogs.map(blog => ({
+    ...blog,
+    formattedDate: blog.publishedDate ? new Date(blog.publishedDate).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }) : ''
+  }));
+
   return (
     <>
       <SeoSchema schema={seoData} />
@@ -39,7 +49,7 @@ export default async function BlogPage() {
         <BlogHero />
 
         {/* SECTION 2: Blog Posts Grid with preloaded database data */}
-        <BlogList initialBlogs={blogs} />
+        <BlogList initialBlogs={formattedBlogs} />
 
         {/* SECTION 3: Newsletter Subscription CTA */}
         <BlogSubscribe />
