@@ -15,8 +15,18 @@
   background: #fafafa;
   flex-wrap: wrap;
   gap: 4px;
+  color: #18181b;
 }
- 
+
+.toolbar select,
+.toolbar button,
+.toolbar span,
+.toolbar i,
+.toolbar-select,
+.toolbar-item {
+  color: #18181b !important;
+}
+
 .toolbar-item {
   border: none;
   display: flex;

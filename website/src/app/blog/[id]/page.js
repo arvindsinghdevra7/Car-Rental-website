@@ -33,14 +33,34 @@ export async function generateMetadata({ params }) {
       return buildMetadata(customSeo, pathSlug);
     }
 
-    // Otherwise, generate default metadata using blog attributes
-    const title = `${dbPost.blogTitle} | Parth Rental Udaipur`;
-    const description = dbPost.subtitle || '';
+    // Otherwise, generate metadata using blog-level SEO fields or dynamic fallbacks
+    const title = dbPost.metaTitle || `${dbPost.blogTitle} | Parth Rental Udaipur`;
+    const description = dbPost.metaDescription || dbPost.subtitle || '';
     const cleanImage = dbPost.featureImage.startsWith('http') ? dbPost.featureImage : `${siteUrl}${dbPost.featureImage}`;
+    const keywords = Array.isArray(dbPost.keywords) && dbPost.keywords.length > 0
+      ? dbPost.keywords.join(', ')
+      : 'car rental Udaipur, self drive car Udaipur, parth car rental, travel Udaipur';
+
+    const robots = {
+      index: dbPost.indexNoindex !== false,
+      follow: dbPost.followNofollow !== false,
+      'max-snippet': -1,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      googleBot: {
+        index: dbPost.indexNoindex !== false,
+        follow: dbPost.followNofollow !== false,
+        'max-snippet': -1,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+      }
+    };
 
     return {
       title,
       description,
+      keywords,
+      robots,
       alternates: {
         canonical: `${siteUrl}${pathSlug}`
       },
@@ -104,6 +124,11 @@ export default async function BlogPostPage({ params }) {
   const postUrl = post.slug ? `${siteUrl}/blog/${post.slug}` : `${siteUrl}/blog/${post.id}`;
   const imageUrl = post.image.startsWith('http') ? post.image : `${siteUrl}${post.image}`;
 
+  // Get keywords dynamically for JSON-LD schema
+  const schemaKeywords = dbPost && Array.isArray(dbPost.keywords) && dbPost.keywords.length > 0
+    ? dbPost.keywords.join(', ')
+    : 'car rental Udaipur, self drive car Udaipur, parth car rental, travel Udaipur';
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -126,7 +151,8 @@ export default async function BlogPostPage({ params }) {
         '@type': 'ImageObject',
         url: `${siteUrl}/logo.png`
       }
-    }
+    },
+    keywords: schemaKeywords
   };
 
   return (

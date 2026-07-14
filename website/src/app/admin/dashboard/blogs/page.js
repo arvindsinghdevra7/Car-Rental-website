@@ -45,7 +45,12 @@ export default function AdminBlogsPage() {
     position: 'Rajasthan Tour Expert',
     status: 'publish',
     featured: false,
-    category: 'Travel'
+    category: 'Travel',
+    metaTitle: '',
+    metaDescription: '',
+    keywordsInput: '',
+    indexNoindex: true,
+    followNofollow: true
   });
 
   const fetchBlogs = async () => {
@@ -123,7 +128,12 @@ export default function AdminBlogsPage() {
       position: 'Rajasthan Tour Expert',
       status: 'publish',
       featured: false,
-      category: 'Travel'
+      category: 'Travel',
+      metaTitle: '',
+      metaDescription: '',
+      keywordsInput: '',
+      indexNoindex: true,
+      followNofollow: true
     });
     setError('');
     setShowModal(true);
@@ -142,7 +152,12 @@ export default function AdminBlogsPage() {
       position: blog.position || '',
       status: blog.status || 'publish',
       featured: blog.featured || false,
-      category: blog.category || 'Travel'
+      category: blog.category || 'Travel',
+      metaTitle: blog.metaTitle || '',
+      metaDescription: blog.metaDescription || '',
+      keywordsInput: Array.isArray(blog.keywords) ? blog.keywords.join(', ') : '',
+      indexNoindex: blog.indexNoindex !== false,
+      followNofollow: blog.followNofollow !== false
     });
     setError('');
     setShowModal(true);
@@ -184,6 +199,10 @@ export default function AdminBlogsPage() {
       return;
     }
 
+    const keywordsArray = formData.keywordsInput
+      ? formData.keywordsInput.split(',').map((k) => k.trim()).filter(Boolean)
+      : [];
+
     const payload = {
       blogTitle: formData.blogTitle.trim(),
       slug: formData.slug.trim(),
@@ -195,7 +214,12 @@ export default function AdminBlogsPage() {
       position: formData.position.trim(),
       status: formData.status,
       featured: formData.featured,
-      category: formData.category.trim()
+      category: formData.category.trim(),
+      metaTitle: formData.metaTitle.trim(),
+      metaDescription: formData.metaDescription.trim(),
+      keywords: keywordsArray,
+      indexNoindex: formData.indexNoindex,
+      followNofollow: formData.followNofollow
     };
 
     try {
@@ -556,9 +580,88 @@ export default function AdminBlogsPage() {
                         id="featured"
                         checked={formData.featured}
                         onChange={handleInputChange}
-                        className="w-4 h-4 rounded text-red-600 bg-zinc-950 border-zinc-800 focus:ring-red-600"
+                        className="w-4 h-4 rounded text-red-650 bg-zinc-950 border-zinc-800 focus:ring-red-650"
                       />
                       <label htmlFor="featured" className="text-zinc-300 text-xs font-bold uppercase tracking-wide cursor-pointer select-none">Featured Article</label>
+                    </div>
+                  </div>
+
+                  {/* SEO Configuration Block */}
+                  <div className="bg-zinc-950/60 p-4 rounded-xl border border-zinc-850 space-y-4">
+                    <h4 className="text-zinc-200 text-xs font-black uppercase tracking-wider border-b border-zinc-800 pb-2 flex items-center gap-2">
+                      🌐 SEO Optimization Settings
+                    </h4>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Meta Title */}
+                      <div>
+                        <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                          SEO Meta Title <span className="text-zinc-500 font-medium">({formData.metaTitle?.length || 0}/70 chars)</span>
+                        </label>
+                        <input
+                          type="text"
+                          name="metaTitle"
+                          value={formData.metaTitle}
+                          onChange={handleInputChange}
+                          maxLength={70}
+                          placeholder="e.g. Best Car Rentals in Udaipur | Parth Rental"
+                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                        />
+                      </div>
+
+                      {/* Keywords */}
+                      <div>
+                        <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">SEO Search Keywords (Comma-separated)</label>
+                        <input
+                          type="text"
+                          name="keywordsInput"
+                          value={formData.keywordsInput}
+                          onChange={handleInputChange}
+                          placeholder="e.g. car rental, thar self drive, udaipur"
+                          className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Meta Description */}
+                    <div>
+                      <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                        SEO Meta Description <span className="text-zinc-500 font-medium">({formData.metaDescription?.length || 0}/160 chars)</span>
+                      </label>
+                      <textarea
+                        rows={2}
+                        name="metaDescription"
+                        value={formData.metaDescription}
+                        onChange={handleInputChange}
+                        maxLength={160}
+                        placeholder="e.g. Explore Udaipur at your own pace with our well-maintained self-drive SUVs..."
+                        className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                      />
+                    </div>
+
+                    {/* Toggles */}
+                    <div className="grid grid-cols-2 gap-4 bg-zinc-950/60 p-2.5 rounded-lg border border-zinc-850">
+                      <label className="flex items-center gap-2 cursor-pointer text-[10px] font-extrabold uppercase text-zinc-400">
+                        <input
+                          type="checkbox"
+                          name="indexNoindex"
+                          checked={formData.indexNoindex}
+                          onChange={handleInputChange}
+                          className="accent-red-650 cursor-pointer w-4 h-4"
+                        />
+                        <span>Allow Google Indexing</span>
+                      </label>
+
+                      <label className="flex items-center gap-2 cursor-pointer text-[10px] font-extrabold uppercase text-zinc-400">
+                        <input
+                          type="checkbox"
+                          name="followNofollow"
+                          checked={formData.followNofollow}
+                          onChange={handleInputChange}
+                          className="accent-red-650 cursor-pointer w-4 h-4"
+                        />
+                        <span>Follow Links on Page</span>
+                      </label>
                     </div>
                   </div>
 
