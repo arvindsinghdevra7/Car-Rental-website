@@ -220,8 +220,16 @@ export default function AdminBlogsPage() {
         });
       }
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to save blog post');
+      let data = null;
+      const contentType = res.headers.get("content-type");
+      if (contentType && contentType.indexOf("application/json") !== -1) {
+        data = await res.json();
+      } else {
+        const errText = await res.text();
+        throw new Error(errText || `Server returned error status ${res.status}`);
+      }
+
+      if (!res.ok) throw new Error(data?.message || 'Failed to save blog post');
 
       showNotification(
         editingBlog ? 'Blog post updated successfully!' : 'New blog post created successfully!',

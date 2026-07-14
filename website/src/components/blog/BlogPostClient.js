@@ -1,17 +1,71 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { FaCalendarAlt, FaClock, FaArrowLeft } from 'react-icons/fa';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  FaCalendarAlt, 
+  FaClock, 
+  FaArrowLeft, 
+  FaListUl, 
+  FaChevronDown, 
+  FaCar, 
+  FaUserCircle 
+} from 'react-icons/fa';
 
 export default function BlogPostClient({ post }) {
+  const [headings, setHeadings] = useState([]);
+  const [processedContent, setProcessedContent] = useState(post.blogContent || '');
+  const [isTocOpen, setIsTocOpen] = useState(true);
+
+  // Generate dynamic Table of Contents headings
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if (post.blogContent) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(post.blogContent, 'text/html');
+        const h2Elements = doc.querySelectorAll('h2');
+        const parsedList = [];
+
+        h2Elements.forEach((el, index) => {
+          const headingId = `toc-heading-${index}`;
+          el.id = headingId;
+          el.className = 'text-xl sm:text-2xl font-extrabold text-zinc-900 tracking-tight leading-snug mt-8 mb-4 border-b border-zinc-150 pb-2 scroll-mt-24';
+          parsedList.push({
+            id: headingId,
+            text: el.textContent || el.innerText
+          });
+        });
+
+        setHeadings(parsedList);
+        setProcessedContent(doc.body.innerHTML);
+      } else if (post.content) {
+        const parsedList = post.content.map((section, idx) => ({
+          id: `mock-heading-${idx}`,
+          text: section.subheading
+        }));
+        setHeadings(parsedList);
+      }
+    }
+  }, [post.blogContent, post.content]);
+
+  // Smooth scroll handler with offset height for sticky navigation bars
+  const handleScrollTo = (e, id) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      const yOffset = -90;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
   return (
     <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
       
-      {/* Blog Article Cover Image Header */}
-      <section className="relative h-[45vh] sm:h-[60vh] flex items-end bg-zinc-950 text-white overflow-hidden">
-        {/* Fill Image */}
+      {/* 1. HERO COVER BANNER */}
+      <section className="relative h-[50vh] sm:h-[65vh] flex items-end bg-zinc-950 text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={post.image}
@@ -21,38 +75,27 @@ export default function BlogPostClient({ post }) {
             className="object-cover object-center"
             unoptimized={true}
           />
-          {/* Solid gradient top-down overlay for maximum readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fbfbfa] via-zinc-950/65 to-black/35"></div>
         </div>
 
-        {/* Text Details Wrapper */}
-        <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 pb-8 sm:pb-12 relative z-10 space-y-4">
-          {/* Category Badge */}
-          <motion.span 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block bg-red-600 text-[10px] sm:text-xs uppercase font-extrabold tracking-widest px-3 py-1 rounded-full text-white"
-          >
-            {post.category}
-          </motion.span>
+        {/* Title details */}
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-16 sm:pb-24 relative z-10 flex flex-col items-start justify-end space-y-4">
 
-          {/* Headline Title */}
+
           <motion.h1 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-white"
+            transition={{ delay: 0.05 }}
+            className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-white drop-shadow-md text-center max-w-4xl w-full mx-auto"
           >
             {post.title}
           </motion.h1>
 
-          {/* Dates & Time meta info */}
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex items-center gap-6 text-xs sm:text-sm text-zinc-300 font-semibold"
+            transition={{ delay: 0.15 }}
+            className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-zinc-200 font-semibold"
           >
             <span className="flex items-center gap-2">
               <FaCalendarAlt className="text-red-500" />
@@ -66,85 +109,143 @@ export default function BlogPostClient({ post }) {
         </div>
       </section>
 
-      {/* Main Core Content Area */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12 space-y-8">
-        
-        {/* Back Link Button */}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
+      {/* 2. THREE COLUMN LAYOUT CONTAINER */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 mt-8 sm:mt-12">
+        {/* Back navigation */}
+        <Link 
+          href="/blog"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-650 hover:text-red-750 transition-colors uppercase tracking-wider mb-6"
         >
-          <Link 
-            href="/blog"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-650 hover:text-red-750 transition-colors uppercase tracking-wider"
-          >
-            <FaArrowLeft size={12} />
-            Back to Travel Blog
-          </Link>
-        </motion.div>
+          <FaArrowLeft size={10} /> Back to Blog Feed
+        </Link>
 
-        {/* Content Body Block */}
-        <article className="prose prose-zinc max-w-none">
-          {post.blogContent ? (
-            // Render the rich HTML content directly from Lexical Editor
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              dangerouslySetInnerHTML={{ __html: post.blogContent }} 
-              className="styled-blog-content mt-6 leading-relaxed"
-            />
-          ) : (
-            <>
-              {/* Introduction blockquote */}
-              <motion.p 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8"
-              >
-                {post.introduction}
-              </motion.p>
-
-              {/* Section details list */}
-              <div className="space-y-8 mt-6">
-                {post.content && post.content.map((section, idx) => (
-                  <motion.div 
-                    key={idx}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="space-y-3"
-                  >
-                    <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight leading-snug">
-                      {section.subheading}
-                    </h3>
-                    <p className="text-zinc-650 text-sm sm:text-base leading-relaxed">
-                      {section.text}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Conclusion Highlight Section */}
-              {post.conclusion && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  className="bg-zinc-50 border border-zinc-200/60 p-5 sm:p-7 rounded-2xl text-zinc-700 text-sm sm:text-base leading-relaxed mt-10 font-semibold"
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          
+          {/* COLUMN A: LEFT SIDEBAR (STICKY TOC ONLY) */}
+          {headings.length > 0 && (
+            <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24">
+              <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_4px_25px_rgba(0,0,0,0.02)] overflow-hidden">
+                <button 
+                  onClick={() => setIsTocOpen(!isTocOpen)}
+                  className="w-full flex items-center justify-between bg-zinc-50/50 hover:bg-zinc-50 text-zinc-900 px-4 py-3.5 border-b border-zinc-200 transition-colors cursor-pointer"
                 >
-                  <h4 className="text-zinc-900 font-extrabold mb-1.5 uppercase tracking-wider text-xs sm:text-sm">Summary Guidance</h4>
-                  {post.conclusion}
-                </motion.div>
-              )}
-            </>
-          )}
-        </article>
+                  <span className="font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                    <FaListUl className="text-red-500" /> Table of Contents
+                  </span>
+                  <FaChevronDown className={`w-3 h-3 text-zinc-500 transition-transform duration-300 ${isTocOpen ? 'rotate-180' : ''}`} />
+                </button>
 
+                <AnimatePresence initial={false}>
+                  {isTocOpen && (
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <ol className="p-4 space-y-3 max-h-[300px] overflow-y-auto custom-scrollbar list-decimal list-inside text-xs font-bold text-zinc-650">
+                        {headings.map((h) => (
+                          <li key={h.id} className="leading-relaxed hover:text-red-600 transition-colors">
+                            <a 
+                              href={`#${h.id}`}
+                              onClick={(e) => handleScrollTo(e, h.id)}
+                              className="hover:underline align-top inline-block max-w-[85%] truncate ml-1 font-medium"
+                            >
+                              {h.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </aside>
+          )}
+
+          {/* COLUMN B: MIDDLE (MAIN BLOG CONTENT CARD) */}
+          <article className="flex-grow min-w-0 bg-white border border-zinc-200/80 rounded-2xl p-5 sm:p-10 shadow-[0_4px_30px_rgba(0,0,0,0.015)] space-y-6">
+            <div className="prose prose-zinc max-w-none">
+              {post.blogContent ? (
+                <div 
+                  dangerouslySetInnerHTML={{ __html: processedContent }} 
+                  className="styled-blog-content text-zinc-800 leading-relaxed text-sm sm:text-base space-y-4"
+                />
+              ) : (
+                <>
+                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8">
+                    {post.introduction}
+                  </p>
+
+                  <div className="space-y-8 mt-6">
+                    {post.content && post.content.map((section, idx) => (
+                      <div 
+                        key={idx}
+                        id={`mock-heading-${idx}`}
+                        className="space-y-3 scroll-mt-24"
+                      >
+                        <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight leading-snug">
+                          {section.subheading}
+                        </h3>
+                        <p className="text-zinc-650 text-sm sm:text-base leading-relaxed">
+                          {section.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {post.conclusion && (
+                    <div className="bg-zinc-50 border border-zinc-200/60 p-5 sm:p-7 rounded-2xl text-zinc-700 text-sm sm:text-base leading-relaxed mt-10 font-semibold">
+                      <h4 className="text-zinc-900 font-extrabold mb-1.5 uppercase tracking-wider text-xs sm:text-sm">Summary Guidance</h4>
+                      {post.conclusion}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </article>
+
+          {/* COLUMN C: RIGHT SIDEBAR (STICKY AUTHOR & FLEET CTAS) */}
+          <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-6">
+            
+            {/* Author Profile Bio Card */}
+            <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-[0_4px_25px_rgba(0,0,0,0.02)] text-center space-y-3">
+              <div className="flex justify-center">
+                <FaUserCircle className="text-zinc-300 text-5xl" />
+              </div>
+              <div>
+                <span className="text-xs font-black uppercase text-zinc-400 block tracking-widest">WRITTEN BY</span>
+                <span className="text-zinc-900 font-extrabold text-sm block mt-0.5">{post.author || 'Rajasthan Travel Expert'}</span>
+              </div>
+              <p className="text-zinc-500 text-[11px] leading-relaxed font-semibold">
+                Rajasthan's premium guide planner, designing self-drive routes across Udaipur lakes, fort routes, and Thar desert dunes.
+              </p>
+            </div>
+
+            {/* Car Rental Booking CTA Card */}
+            <div className="bg-zinc-950 border border-zinc-900 text-white rounded-2xl p-5 shadow-xl text-center space-y-4 relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 via-transparent to-zinc-950 z-0"></div>
+              
+              <div className="relative z-10 space-y-3">
+                <div className="bg-red-600 w-10 h-10 rounded-full flex items-center justify-center mx-auto text-lg text-white shadow-lg">
+                  <FaCar />
+                </div>
+                <h4 className="text-sm font-black uppercase tracking-wider text-white">Explore Udaipur Live</h4>
+                <p className="text-zinc-400 text-[11px] leading-relaxed font-medium">
+                  Rent a self-drive SUV, luxury Creta, Thar, or cruise scooty to Udaipur's lakes and mount temples.
+                </p>
+                <Link 
+                  href="/cars" 
+                  className="bg-red-600 hover:bg-red-750 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl w-full block transition-colors shadow-md hover:shadow-red-600/10 cursor-pointer"
+                >
+                  Book Self Drive Fleet
+                </Link>
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
       </div>
 
     </main>

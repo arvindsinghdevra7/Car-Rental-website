@@ -306,6 +306,7 @@
 }
  
 .editor-input {
+  color: #18181b;
   min-height: 400px;
   resize: vertical;
   font-size: 15px;
@@ -314,6 +315,19 @@
   outline: 0;
   padding: 15px 20px;
   caret-color: #444;
+}
+
+.editor-input h1,
+.editor-input h2,
+.editor-input h3,
+.editor-input h4,
+.editor-input h5,
+.editor-input h6,
+.editor-input p,
+.editor-input ul,
+.editor-input ol,
+.editor-input li {
+  color: #18181b;
 }
  
 .editor-placeholder {
