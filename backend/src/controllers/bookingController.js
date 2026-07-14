@@ -12,7 +12,9 @@ const createBooking = async (req, res) => {
       endDate, 
       bookingType,
       bookingDuration,
-      pickupTime
+      pickupTime,
+      deliveryOption,
+      deliveryAddress
     } = req.body;
 
     if (!carId) return res.status(400).json({ message: 'Vehicle ID is required' });
@@ -69,7 +71,9 @@ const createBooking = async (req, res) => {
       totalPrice,
       bookingType: bookingType || 'self-drive',
       bookingDuration: bookingDuration || 'custom',
-      pickupTime: pickupTime || ''
+      pickupTime: pickupTime || '',
+      deliveryOption: deliveryOption || 'office',
+      deliveryAddress: deliveryAddress || ''
     });
     await booking.save();
 

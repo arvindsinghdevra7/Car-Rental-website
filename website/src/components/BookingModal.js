@@ -19,6 +19,8 @@ export default function BookingModal() {
     bookingType: 'self-drive',
     bookingDuration: 'custom',
     pickupTime: '',
+    deliveryOption: 'office',
+    deliveryAddress: '',
   });
 
   const [estimatedPrice, setEstimatedPrice] = useState(0);
@@ -76,7 +78,9 @@ export default function BookingModal() {
         endDate: '', 
         bookingType: 'self-drive',
         bookingDuration: 'custom',
-        pickupTime: ''
+        pickupTime: '',
+        deliveryOption: 'office',
+        deliveryAddress: ''
       });
       setSuccessMsg('');
       setEstimatedPrice(0);
@@ -183,7 +187,9 @@ export default function BookingModal() {
           totalPrice: estimatedPrice,
           bookingType: formData.bookingType,
           bookingDuration: formData.bookingDuration,
-          pickupTime: formData.pickupTime
+          pickupTime: formData.pickupTime,
+          deliveryOption: formData.deliveryOption,
+          deliveryAddress: formData.deliveryAddress
         }),
       });
 
@@ -373,6 +379,54 @@ export default function BookingModal() {
                     min={formData.startDate || new Date().toISOString().split('T')[0]} 
                     className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" 
                   />
+                </div>
+              )}
+            </div>
+
+            {/* Delivery / Pickup Choice */}
+            <div className="mt-1">
+              <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">How would you like to get the vehicle?</label>
+              <div className="grid grid-cols-2 gap-2 mb-2">
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, deliveryOption: 'office', deliveryAddress: '' }))}
+                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${
+                    formData.deliveryOption === 'office'
+                      ? 'bg-red-600/10 border-red-600 text-red-500'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                  }`}
+                >
+                  🏢 Pick up from Office
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, deliveryOption: 'delivery' }))}
+                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${
+                    formData.deliveryOption === 'delivery'
+                      ? 'bg-red-600/10 border-red-600 text-red-500'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                  }`}
+                >
+                  📍 Home Delivery
+                </button>
+              </div>
+
+              {/* Delivery Address Field */}
+              {formData.deliveryOption === 'delivery' && (
+                <div className="mt-2 animate-in fade-in slide-in-from-top-1 duration-300">
+                  <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Delivery Address</label>
+                  <textarea
+                    name="deliveryAddress"
+                    value={formData.deliveryAddress}
+                    onChange={handleChange}
+                    required={formData.deliveryOption === 'delivery'}
+                    rows={2}
+                    placeholder="Enter full address for delivery..."
+                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition text-white resize-none"
+                  ></textarea>
+                  <p className="text-[10px] text-amber-500 font-bold mt-1 tracking-wide">
+                    ⚠️ Note: Extra delivery charges may apply based on your distance.
+                  </p>
                 </div>
               )}
             </div>

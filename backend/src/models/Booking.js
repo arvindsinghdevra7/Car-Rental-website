@@ -40,6 +40,15 @@ const bookingSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  deliveryOption: {
+    type: String,
+    enum: ['office', 'delivery'],
+    default: 'office'
+  },
+  deliveryAddress: {
+    type: String,
+    default: ''
+  },
   status: {
     type: String,
     enum: ['pending', 'confirmed', 'cancelled'],

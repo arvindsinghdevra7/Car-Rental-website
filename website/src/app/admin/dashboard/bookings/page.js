@@ -235,13 +235,29 @@ export default function BookingsManagerPage() {
 
                     {/* Booking Type */}
                     <td className="py-3.5 px-4">
-                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${
-                        b.bookingType === 'with-driver'
-                          ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                          : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
-                      }`}>
-                        {b.bookingType === 'with-driver' ? '👨‍✈️ Driver Included' : '🚘 Self Drive'}
-                      </span>
+                      <div className="flex flex-col gap-1.5 items-start">
+                        <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${
+                          b.bookingType === 'with-driver'
+                            ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                            : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
+                        }`}>
+                          {b.bookingType === 'with-driver' ? '👨‍✈️ Driver Included' : '🚘 Self Drive'}
+                        </span>
+
+                        <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${
+                          b.deliveryOption === 'delivery'
+                            ? 'bg-purple-500/10 text-purple-400 border-purple-500/20'
+                            : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
+                        }`} title={b.deliveryOption === 'delivery' ? b.deliveryAddress : 'Pickup from Office'}>
+                          {b.deliveryOption === 'delivery' ? '📍 Home Delivery' : '🏢 Office Pickup'}
+                        </span>
+                        
+                        {b.deliveryOption === 'delivery' && b.deliveryAddress && (
+                          <span className="text-[9px] text-zinc-400 leading-tight line-clamp-2 max-w-[140px]" title={b.deliveryAddress}>
+                            {b.deliveryAddress}
+                          </span>
+                        )}
+                      </div>
                     </td>
 
                     {/* Total Price */}
