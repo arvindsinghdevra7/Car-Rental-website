@@ -6,6 +6,7 @@ import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
 import Faq from '@/components/home/Faq';
+import LocationSection from '@/components/home/LocationSection';
 import CallToAction from '@/components/home/CallToAction';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
@@ -70,6 +71,9 @@ export default async function Home() {
         
         {/* Faq section rendering */}
         <Faq />
+        
+        {/* Location Section Map rendering */}
+        <LocationSection />
         
         {/* CallToAction section rendering */}
         <CallToAction />

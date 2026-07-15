@@ -71,24 +71,23 @@ export default function Testimonials() {
           <div className="w-12 sm:w-16 h-[3px] bg-red-600 mx-auto mt-2 sm:mt-4"></div>
         </motion.div>
 
-        {/* Infinite Marquee Container */}
-        <div className="relative w-full overflow-hidden flex py-4">
+        {/* 🖥️ Desktop view: Infinite Marquee Container */}
+        <div className="hidden md:flex relative w-full overflow-hidden py-4">
           
           {/* Gradient Masks for smooth fade out at the edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-48 bg-gradient-to-r from-[#fbfbfa] to-transparent z-20 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-48 bg-gradient-to-l from-[#fbfbfa] to-transparent z-20 pointer-events-none"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-48 bg-gradient-to-r from-[#fbfbfa] to-transparent z-20 pointer-events-none"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-48 bg-gradient-to-l from-[#fbfbfa] to-transparent z-20 pointer-events-none"></div>
 
           <motion.div 
-            className="flex gap-6 sm:gap-8 w-max pr-6 sm:pr-8"
+            className="flex gap-8 w-max pr-8"
             animate={{ x: ["0%", "-50%"] }}
             transition={{ ease: "linear", duration: marqueeItems.length * 3, repeat: Infinity }}
           >
             {marqueeItems.map((review, index) => (
               <div
                 key={`${review._id}-${index}`}
-                className="w-[280px] sm:w-[400px] shrink-0 bg-white border border-zinc-200/80 p-6 sm:p-8 rounded-2xl flex flex-col justify-between group hover:border-red-600/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] relative"
+                className="w-[400px] shrink-0 bg-white border border-zinc-200/80 p-8 rounded-2xl flex flex-col justify-between group hover:border-red-600/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] relative"
               >
-                
                 {/* Quote Icon watermark */}
                 <FaQuoteLeft className="absolute top-6 right-6 text-zinc-100 text-4xl pointer-events-none" />
 
@@ -117,7 +116,7 @@ export default function Testimonials() {
                     <h4 className="text-sm sm:text-base font-bold text-zinc-900 group-hover:text-red-600 transition-colors duration-300 truncate">
                       {review.name}
                     </h4>
-                    <p className="text-zinc-400 text-xs mt-0.5 truncate w-[180px] sm:w-[250px]">
+                    <p className="text-zinc-400 text-xs mt-0.5 truncate w-[250px]">
                       {review.role} — <span className="text-red-600 font-semibold">Rented {review.carRented}</span>
                     </p>
                   </div>
@@ -126,6 +125,54 @@ export default function Testimonials() {
               </div>
             ))}
           </motion.div>
+        </div>
+
+        {/* 📱 Mobile view: Touch-Swipable Scroll Container */}
+        <div 
+          className="flex md:hidden relative w-full overflow-x-auto snap-x snap-mandatory py-4 px-6 gap-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {reviews.map((review) => (
+            <div
+              key={review._id}
+              className="w-[82vw] shrink-0 snap-center bg-white border border-zinc-200/80 p-6 rounded-2xl flex flex-col justify-between shadow-[0_4px_15px_rgba(0,0,0,0.02)] relative"
+            >
+              {/* Quote Icon watermark */}
+              <FaQuoteLeft className="absolute top-5 right-5 text-zinc-100 text-3xl pointer-events-none" />
+
+              {/* Review Text */}
+              <div className="space-y-3">
+                {/* Stars */}
+                <div className="flex gap-0.5">
+                  {[...Array(review.rating)].map((_, i) => (
+                    <FaStar key={i} className="text-amber-500 text-xs" />
+                  ))}
+                </div>
+                
+                <p className="text-zinc-650 text-xs sm:text-sm italic leading-relaxed">
+                  "{review.text}"
+                </p>
+              </div>
+
+              {/* Customer Profile Footer */}
+              <div className="mt-6 pt-5 border-t border-zinc-100 flex items-center gap-3">
+                {/* Initials Avatar */}
+                <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-amber-600 rounded-full flex items-center justify-center font-bold text-white shadow-sm text-xs shrink-0">
+                  {review.name.split(' ').map(n => n[0]).join('').substring(0, 2)}
+                </div>
+                
+                <div className="overflow-hidden">
+                  <h4 className="text-xs sm:text-sm font-bold text-zinc-900 truncate">
+                    {review.name}
+                  </h4>
+                  <p className="text-zinc-400 text-[10px] mt-0.5 truncate w-[190px]">
+                    {review.role} — <span className="text-red-600 font-semibold">Rented {review.carRented}</span>
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          ))}
         </div>
 
       </div>

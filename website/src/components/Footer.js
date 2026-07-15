@@ -18,12 +18,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         {/* Footer Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 items-start">
 
           {/* Column 1: Brand Info */}
-          <div className="space-y-4 text-center md:text-left">
+          <div className="space-y-4 text-center sm:text-left">
             <Link href="/" className="inline-block">
-              <div className="h-8 flex items-center justify-center md:justify-start">
+              <div className="h-8 flex items-center justify-center sm:justify-start">
                 <Image
                   src="/Parthcarlogo.png"
                   alt="ParthCarRental Logo"
@@ -33,11 +33,11 @@ export default function Footer() {
                 />
               </div>
             </Link>
-            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto sm:mx-0">
               Premium car and bike rental services providing top-tier luxury SUVs, hatchbacks, sedans, and two-wheelers. Travel in style and extreme comfort.
             </p>
             {/* Social Icons */}
-            <div className="flex gap-4 justify-center md:justify-start pt-2">
+            <div className="flex gap-4 justify-center sm:justify-start pt-2">
               {settings.facebookUrl && (
                 <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
                   <FaFacebook size={18} />
@@ -55,8 +55,8 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="space-y-4 text-center md:text-left">
-            <div className="h-8 flex items-center justify-center md:justify-start">
+          <div className="space-y-4 text-center sm:text-left">
+            <div className="h-8 flex items-center justify-center sm:justify-start">
               <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
                 Quick Links
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
@@ -85,23 +85,23 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Contact Details */}
-          <div className="space-y-4 text-center md:text-left">
-            <div className="h-8 flex items-center justify-center md:justify-start">
+          <div className="space-y-4 text-center sm:text-left">
+            <div className="h-8 flex items-center justify-center sm:justify-start">
               <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
                 Contact Info
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
               </h4>
             </div>
             <ul className="space-y-3.5 text-zinc-400 text-sm pt-2">
-              <li className="flex items-center justify-center md:justify-start gap-3">
-                <MdLocationOn size={20} className="text-red-500 shrink-0" />
-                <span>{settings.address}</span>
+              <li className="flex items-start justify-center sm:justify-start gap-3">
+                <MdLocationOn size={20} className="text-red-500 shrink-0 mt-0.5" />
+                <span className="text-left max-w-[250px] sm:max-w-none">{settings.address}</span>
               </li>
-              <li className="flex items-center justify-center md:justify-start gap-3">
+              <li className="flex items-center justify-center sm:justify-start gap-3">
                 <MdPhone size={18} className="text-red-500 shrink-0" />
                 <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} className="hover:text-red-500 transition-colors duration-200">{settings.phone}</a>
               </li>
-              <li className="flex items-center justify-center md:justify-start gap-3">
+              <li className="flex items-center justify-center sm:justify-start gap-3">
                 <MdEmail size={18} className="text-red-500 shrink-0" />
                 <a href={`mailto:${settings.email}`} className="hover:text-red-500 transition-colors duration-200">{settings.email}</a>
               </li>
@@ -109,8 +109,8 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Opening Hours */}
-          <div className="space-y-4 text-center md:text-left">
-            <div className="h-8 flex items-center justify-center md:justify-start">
+          <div className="space-y-4 text-center sm:text-left">
+            <div className="h-8 flex items-center justify-center sm:justify-start">
               <h4 className="text-xs uppercase font-extrabold tracking-widest text-zinc-300 flex items-center gap-1.5">
                 Business Hours
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
