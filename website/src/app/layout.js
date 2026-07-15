@@ -10,6 +10,13 @@ export const metadata = {
   description: "Best car rental service",
 };
 
+export const viewport = {
+  themeColor: '#dc2626',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">

@@ -10,7 +10,7 @@ export default function Footer() {
   const { settings } = useBooking();
 
   return (
-    <footer className="bg-[#171717] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-[#0f1115] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
 
       {/* Decorative Glow */}
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[100px] pointer-events-none"></div>
