@@ -9,18 +9,18 @@ export default function Navbar() {
   const { openBooking } = useBooking();
 
   return (
-    <nav className="absolute top-0 left-0 right-0 z-50  text-white px-6 py-3">
+    <nav className="absolute top-0 left-0 right-0 z-50 text-white px-6 py-5">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         
         {/* Logo */}
         <Link href="/" className="inline-block">
           <Image 
-            src="/Parthcarlogo.png" 
+            src="/ParthCarRental_logo_v2.png" 
             alt="ParthCarRental" 
-            width={150} 
-            height={55} 
+            width={240} 
+            height={85} 
             priority 
-            className="w-32 sm:w-40 h-auto object-contain" 
+            className="w-44 sm:w-60 h-auto object-contain" 
           />
         </Link>
 

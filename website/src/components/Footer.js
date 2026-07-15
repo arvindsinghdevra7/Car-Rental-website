@@ -10,7 +10,7 @@ export default function Footer() {
   const { settings } = useBooking();
 
   return (
-    <footer className="bg-[#0f1115] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-[#171717] text-white border-t border-zinc-800/40 pt-16 pb-8 relative overflow-hidden">
 
       {/* Decorative Glow */}
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[100px] pointer-events-none"></div>
@@ -23,15 +23,13 @@ export default function Footer() {
           {/* Column 1: Brand Info */}
           <div className="space-y-4 text-center sm:text-left">
             <Link href="/" className="inline-block">
-              <div className="h-8 flex items-center justify-center sm:justify-start">
-                <Image
-                  src="/Parthcarlogo.png"
-                  alt="ParthCarRental Logo"
-                  width={140}
-                  height={50}
-                  className="w-28 h-auto object-contain"
-                />
-              </div>
+              <Image
+                src="/ParthCarRental_logo_v2.png"
+                alt="ParthCarRental Logo"
+                width={200}
+                height={70}
+                className="w-48 h-auto object-contain "
+              />
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto sm:mx-0">
               Premium car and bike rental services providing top-tier luxury SUVs, hatchbacks, sedans, and two-wheelers. Travel in style and extreme comfort.
