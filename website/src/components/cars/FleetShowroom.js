@@ -20,7 +20,7 @@ export default function FleetShowroom({ initialVehicles = [] }) {
     }
     const fetchShowroom = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/cars');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`);
         if (res.ok) {
           const data = await res.json();
           setDbCars(data);

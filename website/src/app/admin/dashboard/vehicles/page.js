@@ -42,7 +42,7 @@ export default function VehiclesManagerPage() {
 
   const fetchVehicles = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/cars');
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`);
       if (!res.ok) throw new Error('API communication error');
       const data = await res.json();
       setVehicles(data);
@@ -136,7 +136,7 @@ export default function VehiclesManagerPage() {
       let res;
       if (editingVehicle) {
         // Update request (PUT)
-        res = await fetch(`http://localhost:5000/api/cars/${editingVehicle._id}`, {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars/${editingVehicle._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -146,7 +146,7 @@ export default function VehiclesManagerPage() {
         });
       } else {
         // Create request (POST)
-        res = await fetch('http://localhost:5000/api/cars', {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -176,7 +176,7 @@ export default function VehiclesManagerPage() {
     if (!token) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/cars/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

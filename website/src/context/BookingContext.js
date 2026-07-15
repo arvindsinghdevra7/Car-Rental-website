@@ -32,7 +32,7 @@ export function BookingProvider({ children }) {
   useEffect(() => {
     const fetchGlobalSettings = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/global');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/global`);
         if (res.ok) {
           const data = await res.json();
           setSettings(data);
@@ -46,6 +46,10 @@ export function BookingProvider({ children }) {
 
   // Modal ko open karne ka function (carId optional parameter ke sath)
   const openBooking = (carId = null) => {
+    // Prevent React synthetic events (button clicks) from accidentally being saved as carId
+    if (typeof carId === 'object') {
+      carId = null;
+    }
     setSelectedCarId(carId);
     setIsOpen(true);
   };

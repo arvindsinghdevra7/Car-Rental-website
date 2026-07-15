@@ -41,7 +41,7 @@ export default function GlobalSettingsPage() {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/global');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/global`);
         if (!res.ok) throw new Error('API communication error');
         
         const data = await res.json();
@@ -86,7 +86,7 @@ export default function GlobalSettingsPage() {
         return;
       }
 
-      const res = await fetch('http://localhost:5000/api/global', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/global`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

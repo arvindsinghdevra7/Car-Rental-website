@@ -5,7 +5,7 @@ import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 // Helper to fetch live published article details by slug
 async function fetchServerBlogDetails(slug) {
   try {
-    const res = await fetch(`http://localhost:5000/api/blogs/public/${encodeURIComponent(slug)}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs/public/${encodeURIComponent(slug)}`, {
       cache: 'no-store'
     });
     if (!res.ok) return null;

@@ -53,7 +53,7 @@ export default function SeoManagerPage() {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/seo', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -152,7 +152,7 @@ export default function SeoManagerPage() {
     try {
       let res;
       if (editingConfig) {
-        res = await fetch(`http://localhost:5000/api/seo/${editingConfig._id}`, {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/${editingConfig._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -161,7 +161,7 @@ export default function SeoManagerPage() {
           body: JSON.stringify(payload)
         });
       } else {
-        res = await fetch('http://localhost:5000/api/seo', {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -194,7 +194,7 @@ export default function SeoManagerPage() {
     if (!token) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/seo/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

@@ -1,6 +1,6 @@
 export async function fetchSeoData(slug) {
   try {
-    const res = await fetch(`http://localhost:5000/api/seo/public?slug=${encodeURIComponent(slug)}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/public?slug=${encodeURIComponent(slug)}`, {
       cache: 'no-store'
     });
 

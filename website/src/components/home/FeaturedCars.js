@@ -20,7 +20,7 @@ export default function FeaturedCars({ initialCars = [] }) {
     }
     const fetchFeatured = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/cars');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`);
         if (res.ok) {
           const data = await res.json();
           // Filter out bikes and limit to first 4 entries

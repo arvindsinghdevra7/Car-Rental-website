@@ -31,14 +31,14 @@ export default function DashboardPage() {
         if (!token) return;
 
         // Fetch bookings
-        const bookingsRes = await fetch('http://localhost:5000/api/bookings', {
+        const bookingsRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
         });
 
         // Fetch cars
-        const carsRes = await fetch('http://localhost:5000/api/cars');
+        const carsRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`);
 
         if (!bookingsRes.ok || !carsRes.ok) {
           throw new Error('API communication error');

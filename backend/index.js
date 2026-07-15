@@ -20,7 +20,11 @@ connectDB();
 const app = express();
 
 // Enable CORS
-app.use(cors());
+const corsOptions = {
+  origin: process.env.FRONTEND_URL || '*',
+  optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
 
 // JSON data samajhne ke liye
 app.use(express.json({ limit: '50mb' }));

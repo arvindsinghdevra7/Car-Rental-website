@@ -27,7 +27,7 @@ export default function ContactQueriesPage() {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/contacts', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contacts`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -59,7 +59,7 @@ export default function ContactQueriesPage() {
     setUpdatingId(id);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/contacts/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contacts/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -88,7 +88,7 @@ export default function ContactQueriesPage() {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5000/api/contacts/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contacts/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

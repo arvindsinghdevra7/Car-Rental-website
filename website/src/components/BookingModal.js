@@ -33,7 +33,7 @@ export default function BookingModal() {
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/cars');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`);
         if (res.ok) {
           const data = await res.json();
           const available = data.filter(c => c.isAvailable);
@@ -175,7 +175,7 @@ export default function BookingModal() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/bookings', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -200,10 +200,9 @@ export default function BookingModal() {
         const err = await res.json();
         alert(err.message || 'Booking failed. Please try again.');
       }
-    } catch {
-      // Fallback offline success
-      const carLabel = selectedCar ? `${selectedCar.brand} ${selectedCar.model}` : 'your vehicle';
-      setSuccessMsg(`Booking request received for ${carLabel}! Estimated: ₹${estimatedPrice.toLocaleString('en-IN')}. Our team will call you shortly.`);
+    } catch (error) {
+      alert('Network error: Could not connect to the booking server. Please try again.');
+      console.error('Booking submission error:', error);
     } finally {
       setIsSubmitting(false);
     }

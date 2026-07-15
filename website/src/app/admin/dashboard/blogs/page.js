@@ -58,7 +58,7 @@ export default function AdminBlogsPage() {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/blogs', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -169,7 +169,7 @@ export default function AdminBlogsPage() {
     if (!token) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/blogs/${id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -225,7 +225,7 @@ export default function AdminBlogsPage() {
     try {
       let res;
       if (editingBlog) {
-        res = await fetch(`http://localhost:5000/api/blogs/${editingBlog._id}`, {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs/${editingBlog._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -234,7 +234,7 @@ export default function AdminBlogsPage() {
           body: JSON.stringify(payload)
         });
       } else {
-        res = await fetch('http://localhost:5000/api/blogs', {
+        res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

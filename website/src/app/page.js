@@ -20,7 +20,7 @@ export async function generateMetadata() {
 // Fetch live fleet server-side to prevent loading flashes and boost crawls
 async function fetchServerFleet() {
   try {
-    const res = await fetch('http://localhost:5000/api/cars', { cache: 'no-store' });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`, { cache: 'no-store' });
     if (!res.ok) return [];
     return await res.json();
   } catch (err) {
