@@ -2,101 +2,155 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft, FaShieldAlt, FaUserLock, FaMapMarkerAlt, FaFileContract } from 'react-icons/fa';
 
 export default function PrivacyPolicyClient() {
   return (
-    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
+    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-24">
       
       {/* Page Header */}
       <section 
-        className="relative h-[35vh] sm:h-[50vh] flex items-center justify-center bg-zinc-950 text-white overflow-hidden"
+        className="relative h-[50vh] sm:h-[60vh] w-full bg-zinc-950 text-white overflow-hidden"
         style={{
-          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('/hero-about.png')",
+          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('/privacy-bg.png')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
-        {/* Faint Red Glow Accent */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[150px] bg-red-600/10 rounded-full blur-[80px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] bg-red-600/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 pt-12 sm:pt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 h-full flex flex-col justify-center pt-28">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-2xl sm:text-4xl font-extrabold tracking-tight"
+            className="text-3xl sm:text-5xl font-black tracking-tight mb-4"
           >
             Privacy Policy
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-zinc-300 font-medium tracking-wide max-w-xl mx-auto"
+          >
+            Your trust is our priority. Learn how we handle and protect your personal information at Parth Rental.
+          </motion.p>
         </div>
       </section>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 mt-12 space-y-8">
+      {/* Main Content Area */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 relative z-20">
         
-        {/* Back Link Button */}
+        {/* Back Link Button below hero image */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
+          className="mb-6"
         >
           <Link 
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-650 hover:text-red-755 transition-colors uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white shadow-sm border border-zinc-200 text-xs sm:text-sm font-extrabold text-red-650 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-all rounded-full uppercase tracking-wider"
           >
             <FaArrowLeft size={12} />
             Back to Home
           </Link>
         </motion.div>
 
-        {/* Policy Body */}
+        {/* Policy Body inside a beautiful Card */}
         <motion.article 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="prose prose-zinc max-w-none text-zinc-655 text-sm sm:text-base leading-relaxed space-y-6"
+          className="bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-zinc-100 p-8 sm:p-12"
         >
-          <p>
-            At <strong className="text-zinc-900">Parth Rental</strong>, accessible from our website, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Parth Rental and how we use it.
+          <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-10">
+            At <strong className="text-zinc-900">Parth Rental</strong>, accessible from <a href="https://parthrental.com" className="text-red-600 hover:underline">parthrental.com</a>, one of our main priorities is the privacy of our visitors and customers. This Privacy Policy document contains types of information that is collected and recorded by Parth Rental and how we use it. If you have additional questions, please do not hesitate to contact us.
           </p>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">1. Information We Collect</h3>
-          <p>
-            If you make a query or use our vehicle booking form, we may ask you for personal details. This includes:
-          </p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Your name and contact phone number.</li>
-            <li>Booking details such as target dates, times, and selected vehicle preferences.</li>
-            <li>Identification documents (e.g. driving license and Aadhaar) submitted physically at the time of delivery.</li>
-          </ul>
+          <div className="grid md:grid-cols-2 gap-10">
+            {/* Section 1 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                  <FaUserLock size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">1. Information We Collect</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                To provide you with a safe and secure rental experience, we collect the following personal and legal information:
+              </p>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-red-500">
+                <li><strong className="text-zinc-800">Personal Details:</strong> Your full name, email address, and active phone number.</li>
+                <li><strong className="text-zinc-800">Legal Documents:</strong> Original Aadhaar Card and valid Driving License are physically verified and recorded at the time of vehicle delivery.</li>
+                <li><strong className="text-zinc-800">Booking Data:</strong> Your selected travel dates, times, pickup location, and chosen vehicle.</li>
+              </ul>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">2. How We Use Your Information</h3>
-          <p>
-            We use the information we collect in various ways, including to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Process and confirm your vehicle reservation query.</li>
-            <li>Communicate with you regarding delivery coordinates or instant bookings.</li>
-            <li>Maintain logs for security, insurance verification, and regional compliance.</li>
-            <li>Understand and analyze how you interact with our travel blogs and website guides.</li>
-          </ul>
+            {/* Section 2 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                  <FaFileContract size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">2. How We Use Your Data</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                The information we collect is strictly used to process your rentals and maintain legal compliance. We use it to:
+              </p>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-blue-500">
+                <li>Confirm and process your vehicle reservation query.</li>
+                <li>Verify your identity and driving eligibility as per RTO rules.</li>
+                <li>Contact you regarding pickup/drop-off coordination or emergency updates.</li>
+                <li>Maintain mandatory security logs required by local traffic and law enforcement authorities.</li>
+              </ul>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">3. Security of Your Data</h3>
-          <p>
-            Your data is strictly confidential. We do not sell, distribute, or leak your personal contact numbers or document details to third-party marketing companies. Document verification is completed purely for legal and vehicle safety compliance.
-          </p>
+            {/* Section 3 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                  <FaMapMarkerAlt size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">3. GPS Tracking & Telematics</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                For the safety of our customers and the security of our fleet, some of our vehicles may be equipped with GPS tracking systems. 
+              </p>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                This location data is monitored <strong className="text-zinc-800">only in case of emergencies, suspected theft, or policy violations</strong> (such as taking the vehicle outside permitted state borders without prior permission). We respect your privacy and do not actively monitor your live route otherwise.
+              </p>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">4. WhatsApp Redirection Privacy</h3>
-          <p>
-            When utilizing our floating WhatsApp feature to inquire about bookings, standard WhatsApp terms and privacy configurations apply. Communication logs inside WhatsApp are secure and managed according to standard end-to-end encryption protocols.
-          </p>
+            {/* Section 4 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                  <FaShieldAlt size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">4. Data Security & Sharing</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                We take data protection very seriously. <strong className="text-zinc-800">We do not sell, distribute, or lease your personal information to third-party marketing companies.</strong>
+              </p>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                Your submitted documents are stored securely. We will only share your information with third parties (such as the Police or Insurance agencies) if it is legally required due to an accident, theft, or traffic violation during your rental period.
+              </p>
+            </div>
+          </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">5. Contact Us</h3>
-          <p>
-            If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at our office address or call our local support experts.
-          </p>
+          <div className="mt-12 pt-8 border-t border-zinc-100">
+            <h3 className="text-xl font-extrabold text-zinc-900 mb-4">5. Updates & Contact</h3>
+            <p className="text-zinc-600 text-sm leading-relaxed mb-4">
+              We may update our Privacy Policy from time to time. Any changes will be posted on this page. If you have any questions or concerns regarding our data practices, please contact our support team.
+            </p>
+            <p className="text-sm font-semibold text-zinc-900">
+              Last Updated: July 2026
+            </p>
+          </div>
+
         </motion.article>
-
       </div>
     </main>
   );

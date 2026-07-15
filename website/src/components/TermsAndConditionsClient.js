@@ -2,104 +2,169 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft, FaIdCard, FaGasPump, FaExclamationTriangle, FaMoneyBillWave, FaClock } from 'react-icons/fa';
 
 export default function TermsAndConditionsClient() {
   return (
-    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
+    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-24">
       
       {/* Page Header */}
       <section 
-        className="relative h-[35vh] sm:h-[50vh] flex items-center justify-center bg-zinc-950 text-white overflow-hidden"
+        className="relative h-[50vh] sm:h-[60vh] w-full bg-zinc-950 text-white overflow-hidden"
         style={{
-          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('/hero-about.png')",
+          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('/terms-bg.png')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
-        {/* Faint Red Glow Accent */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[150px] bg-red-600/10 rounded-full blur-[80px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] bg-red-600/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 pt-12 sm:pt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 h-full flex flex-col justify-center pt-28">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-2xl sm:text-4xl font-extrabold tracking-tight"
+            className="text-3xl sm:text-5xl font-black tracking-tight mb-4"
           >
             Terms & Conditions
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-zinc-300 font-medium tracking-wide max-w-xl mx-auto"
+          >
+            Please read these rental rules carefully. By renting a vehicle from Parth Rental, you agree to comply with the following conditions.
+          </motion.p>
         </div>
       </section>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 mt-12 space-y-8">
+      {/* Main Content Area */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 relative z-20">
         
-        {/* Back Link Button */}
+        {/* Back Link Button below hero image */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
+          className="mb-6"
         >
           <Link 
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-red-650 hover:text-red-750 transition-colors uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white shadow-sm border border-zinc-200 text-xs sm:text-sm font-extrabold text-red-650 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-all rounded-full uppercase tracking-wider"
           >
             <FaArrowLeft size={12} />
             Back to Home
           </Link>
         </motion.div>
 
-        {/* Terms Body */}
+        {/* Policy Body inside a beautiful Card */}
         <motion.article 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="prose prose-zinc max-w-none text-zinc-650 text-sm sm:text-base leading-relaxed space-y-6"
+          className="bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-zinc-100 p-8 sm:p-12"
         >
-          <p>
-            Welcome to <strong className="text-zinc-900">Parth Rental</strong>. By booking and renting vehicles (cars, SUVs, scooters, or bikes) from us, you agree to comply with and be bound by the following terms and conditions. Please read these terms carefully.
+          <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-10">
+            Welcome to <strong className="text-zinc-900">Parth Rental</strong>. By booking and renting vehicles (cars, SUVs, scooters, or bikes) from us, you enter into a binding agreement. These terms are designed to ensure a smooth, transparent, and safe experience for both you (the renter) and our business.
           </p>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">1. Document Verification Requirements</h3>
-          <p>
-            To pick up a rented vehicle (Self-Drive mode), the customer must provide:
-          </p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Original and valid Driving License (LMV class for cars, Class-A/M for two-wheelers). Learner licenses are strictly rejected.</li>
-            <li>Original Aadhaar Card or Passport for identification matching.</li>
-            <li>Photos or digital copies of documents will not be accepted as standalone proof.</li>
-          </ul>
+          <div className="grid md:grid-cols-2 gap-10">
+            {/* Section 1 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                  <FaIdCard size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">1. Eligibility & Documents</h3>
+              </div>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-blue-500">
+                <li><strong className="text-zinc-800">Age Limit:</strong> The driver must be at least 21 years of age for car rentals, and 18 years for two-wheelers.</li>
+                <li><strong className="text-zinc-800">Driving License:</strong> An Original & Valid Driving License must be shown at pickup. Learner licenses are strictly prohibited.</li>
+                <li><strong className="text-zinc-800">ID Proof:</strong> Original Aadhaar Card (or Passport for foreigners) is mandatory. Photos or digital copies in phones are not accepted as standalone proof.</li>
+              </ul>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">2. Age Limit</h3>
-          <p>
-            The driver must be at least <strong className="text-zinc-900">21 years of age</strong> for car rentals, and at least <strong className="text-zinc-900">18 years of age</strong> for two-wheeler rentals.
-          </p>
+            {/* Section 2 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                  <FaMoneyBillWave size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">2. Security Deposit</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                A refundable security deposit is required before handing over the vehicle keys. 
+              </p>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-emerald-500">
+                <li>Deposit amounts vary between ₹1000 - ₹5000 based on the selected vehicle class.</li>
+                <li>It is fully refundable at the time of drop-off, provided there are no scratches, dents, or traffic challans issued during your rental period.</li>
+              </ul>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">3. Refundable Security Deposit</h3>
-          <p>
-            A security deposit is required at the time of vehicle hand-over. 
-          </p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>The deposit amount varies based on the vehicle class (SUV, Hatchback, or Bike category).</li>
-            <li>This deposit is fully refundable at vehicle drop-off, subject to inspection confirming no external damages or major mechanical faults caused by misuse.</li>
-          </ul>
+            {/* Section 3 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                  <FaGasPump size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">3. Fuel Policy</h3>
+              </div>
+              <p className="text-zinc-600 text-sm leading-relaxed">
+                We operate on a strict <strong className="text-zinc-800">Same-to-Same</strong> fuel policy.
+              </p>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-amber-500">
+                <li>The vehicle is delivered with a specific fuel level marked in your contract.</li>
+                <li>You must return the vehicle with the exact same fuel level. If returned with less fuel, the difference amount will be deducted directly from your security deposit. No refunds are given for extra fuel.</li>
+              </ul>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">4. Fuel Policy (Same-to-Same)</h3>
-          <p>
-            Vehicles are delivered with a specific fuel level. The renter must return the vehicle with the exact same fuel level. If returned with less fuel, local refueling charges will be calculated and deducted from the security deposit.
-          </p>
+            {/* Section 4 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                  <FaExclamationTriangle size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">4. Damages, Accidents & Fines</h3>
+              </div>
+              <ul className="list-disc pl-5 text-sm text-zinc-600 space-y-2 marker:text-red-500">
+                <li><strong className="text-zinc-800">Minor Damages:</strong> Repair costs for scratches, dents, or tyre punctures will be deducted from your deposit.</li>
+                <li><strong className="text-zinc-800">Major Accidents:</strong> The renter is liable to pay for the garage repair cost up to the insurance deductible limit.</li>
+                <li><strong className="text-zinc-800">Traffic Fines (Challans):</strong> Any speeding tickets, parking fines, or toll violations incurred during the rental time are 100% the renter's responsibility.</li>
+              </ul>
+            </div>
+            
+            {/* Section 5 */}
+            <div className="space-y-4 md:col-span-2">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                  <FaClock size={18} />
+                </div>
+                <h3 className="text-xl font-extrabold text-zinc-900">5. Late Return Policy & Speed Limits</h3>
+              </div>
+              <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-100">
+                <p className="text-zinc-600 text-sm leading-relaxed mb-2">
+                  <strong className="text-zinc-800">Late Fees:</strong> We understand slight delays, but returning the vehicle significantly late disrupts bookings for other customers. A penalty of ₹200 to ₹500 per hour will be charged for unnotified late returns. If it exceeds 4 hours, a full day's rent will be charged.
+                </p>
+                <p className="text-zinc-600 text-sm leading-relaxed">
+                  <strong className="text-zinc-800">Speed Limits:</strong> For your safety, cars have a recommended limit of 100 km/h. Severe overspeeding, rash driving, or taking the vehicle to restricted off-road tracks may result in immediate cancellation of the trip without any refund.
+                </p>
+              </div>
+            </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">5. Speed Limit & Violations</h3>
-          <p>
-            For safety compliance, cars have a maximum recommended speed limit of <strong className="text-zinc-900">100 km/h</strong>. Continuous overspeeding violations may trigger penalties or immediate cancellation of the rental agreement. Local state border entry fees, toll taxes, and traffic fines are the sole responsibility of the renter.
-          </p>
+          </div>
 
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 pt-4">6. Cancellation & Refunds</h3>
-          <p>
-            Cancellations made 24 hours prior to the scheduled pickup time attract zero cancellation fees. Last-minute cancellations are subject to standard deduction criteria based on rental duration.
-          </p>
+          <div className="mt-12 pt-8 border-t border-zinc-100">
+            <h3 className="text-xl font-extrabold text-zinc-900 mb-4">6. Need Clarification?</h3>
+            <p className="text-zinc-600 text-sm leading-relaxed mb-4">
+              If you have any doubts regarding our rental policies or security deposits, please ask our executive at the time of picking up the vehicle. We are always happy to help!
+            </p>
+            <p className="text-sm font-semibold text-zinc-900">
+              Effective Date: July 2026
+            </p>
+          </div>
+
         </motion.article>
-
       </div>
     </main>
   );

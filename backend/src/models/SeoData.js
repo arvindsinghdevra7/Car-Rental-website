@@ -10,7 +10,7 @@ const seoDataSchema = new mongoose.Schema({
   metaDescription: {
     type: String,
     required: true,
-    maxlength: 160,
+    maxlength: 1000,
     trim: true
   },
   metaImage: {
