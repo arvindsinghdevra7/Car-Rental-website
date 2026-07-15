@@ -5,18 +5,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaTachometerAlt, 
-  FaCar, 
-  FaCalendarCheck, 
-  FaSignOutAlt, 
-  FaBars, 
-  FaTimes, 
-  FaShieldAlt,
-  FaUserCheck,
-  FaGlobe,
-  FaEnvelope,
-  FaSearch,
-  FaBlog
+  FaCar, FaCalendarCheck, FaUsers, FaChartLine, FaBars, FaTimes, 
+  FaSignOutAlt, FaTachometerAlt, FaGlobe, FaEnvelope, FaBlog, FaSearch, FaStar, FaShieldAlt, FaUserCheck
 } from 'react-icons/fa';
 
 export default function DashboardLayout({ children }) {
@@ -55,6 +45,7 @@ export default function DashboardLayout({ children }) {
     { name: 'Vehicles', href: '/admin/dashboard/vehicles', icon: <FaCar /> },
     { name: 'Messages', href: '/admin/dashboard/contacts', icon: <FaEnvelope /> },
     { name: 'Blogs', href: '/admin/dashboard/blogs', icon: <FaBlog /> },
+    { name: 'Reviews', href: '/admin/dashboard/reviews', icon: <FaStar /> },
     { name: 'SEO Manager', href: '/admin/dashboard/seo', icon: <FaSearch /> },
     { name: 'Global Settings', href: '/admin/dashboard/global', icon: <FaGlobe /> },
   ];
