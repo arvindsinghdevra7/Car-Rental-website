@@ -15,6 +15,8 @@ export default function DashboardLayout({ children }) {
   const [authorized, setAuthorized] = useState(false);
   const [adminUser, setAdminUser] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pendingBookingsCount, setPendingBookingsCount] = useState(0);
+  const [unreadContactsCount, setUnreadContactsCount] = useState(0);
 
   // Auth Guard Verification
   useEffect(() => {
@@ -31,6 +33,44 @@ export default function DashboardLayout({ children }) {
       setAdminUser(JSON.parse(adminData));
     }
   }, [router]);
+
+  // Fetch pending counts for alert dots
+  useEffect(() => {
+    if (!authorized) return;
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    const fetchCounts = async () => {
+      try {
+        // Fetch Bookings Count
+        const bookingsRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (bookingsRes.ok) {
+          const bookingsData = await bookingsRes.json();
+          const pending = bookingsData.filter(b => b.status === 'pending').length;
+          setPendingBookingsCount(pending);
+        }
+
+        // Fetch Contacts Count
+        const contactsRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contacts`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (contactsRes.ok) {
+          const contactsData = await contactsRes.json();
+          const unread = contactsData.filter(c => c.status === 'unread').length;
+          setUnreadContactsCount(unread);
+        }
+      } catch (err) {
+        console.error('Error fetching alert counts:', err);
+      }
+    };
+
+    fetchCounts();
+    // Poll every 20 seconds
+    const interval = setInterval(fetchCounts, 20000);
+    return () => clearInterval(interval);
+  }, [authorized]);
 
   // Log Out handler
   const handleLogout = () => {
@@ -99,18 +139,30 @@ export default function DashboardLayout({ children }) {
           <nav className="space-y-1.5">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
+              let badgeCount = 0;
+              if (link.name === 'Bookings') badgeCount = pendingBookingsCount;
+              if (link.name === 'Messages') badgeCount = unreadContactsCount;
+
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
                     isActive 
                       ? 'bg-red-600 text-white shadow-md shadow-red-600/10' 
                       : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-white'
                   }`}
                 >
-                  {link.icon}
-                  {link.name}
+                  <div className="flex items-center gap-3">
+                    {link.icon}
+                    {link.name}
+                  </div>
+                  {badgeCount > 0 && (
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600 shadow-[0_0_8px_#ef4444]"></span>
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -178,19 +230,31 @@ export default function DashboardLayout({ children }) {
                 <nav className="space-y-1.5">
                   {navLinks.map((link) => {
                     const isActive = pathname === link.href;
+                    let badgeCount = 0;
+                    if (link.name === 'Bookings') badgeCount = pendingBookingsCount;
+                    if (link.name === 'Messages') badgeCount = unreadContactsCount;
+
                     return (
                       <Link
                         key={link.name}
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
+                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
                           isActive 
                             ? 'bg-red-600 text-white' 
                             : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                         }`}
                       >
-                        {link.icon}
-                        {link.name}
+                        <div className="flex items-center gap-3">
+                          {link.icon}
+                          {link.name}
+                        </div>
+                        {badgeCount > 0 && (
+                          <span className="relative flex h-2.5 w-2.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600 shadow-[0_0_8px_#ef4444]"></span>
+                          </span>
+                        )}
                       </Link>
                     );
                   })}

@@ -11,7 +11,8 @@ import {
   FaPhoneAlt,
   FaCalendarAlt,
   FaUser,
-  FaTrash
+  FaTrash,
+  FaWhatsapp
 } from 'react-icons/fa';
 
 export default function BookingsManagerPage() {
@@ -120,6 +121,17 @@ export default function BookingsManagerPage() {
     }
   };
 
+  // WhatsApp Message Link Generator
+  const getWhatsAppLink = (booking) => {
+    let phone = booking.customerPhone.replace(/\D/g, ''); // remove non-digits
+    if (phone.length === 10) {
+      phone = '91' + phone;
+    }
+    const vehicleName = booking.car ? `${booking.car.brand} ${booking.car.model}` : 'vehicle';
+    const message = `Hi ${booking.customerName}, Parth Rental me booking request ke liye shukriya! Apni ${vehicleName} ki delivery ke liye please apna location aur original documents share karein.`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  };
+
   // Filter Logic
   const filteredBookings = bookings.filter((b) => {
     if (filter === 'All') return true;
@@ -211,6 +223,15 @@ export default function BookingsManagerPage() {
                     <td className="py-3.5 px-4">
                       <span className="text-white font-bold block">{b.customerName}</span>
                       <span className="text-[10px] text-zinc-500 block mt-0.5">{b.customerPhone}</span>
+                      <a
+                        href={getWhatsAppLink(b)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 mt-2 text-[10px] text-emerald-500 hover:text-emerald-400 font-extrabold transition-colors cursor-pointer w-fit"
+                        title="Send WhatsApp Request Message"
+                      >
+                        <FaWhatsapp size={12} className="text-emerald-500" /> Chat on WhatsApp
+                      </a>
                     </td>
 
                     {/* Vehicle */}
