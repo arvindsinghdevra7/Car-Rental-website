@@ -8,7 +8,7 @@ export default function AboutHero() {
     <section 
       className="relative h-[40vh] sm:h-[70vh] flex items-center justify-center bg-zinc-950 text-white overflow-hidden"
       style={{
-        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('/hero-about.png')",
+        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('/hero-about.webp')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

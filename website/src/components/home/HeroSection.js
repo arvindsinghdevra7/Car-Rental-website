@@ -22,7 +22,7 @@ export default function HeroSection() {
     <section
       className="min-h-screen flex flex-col justify-center pt-24 relative overflow-hidden"
       style={{
-        backgroundImage: "url('/hero.png')",
+        backgroundImage: "url('/hero.webp')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',

@@ -36,7 +36,7 @@ export default function VehiclesManagerPage() {
     price24Hr: '',
     price3to6Days: '',
     price7PlusDays: '',
-    image: '/creta.png', // Default fallback image path
+    image: '/creta.webp', // Default fallback image path
     isAvailable: true
   });
 
@@ -83,7 +83,7 @@ export default function VehiclesManagerPage() {
       price24Hr: '',
       price3to6Days: '',
       price7PlusDays: '',
-      image: activeTab === 'car' ? '/creta.png' : '/activa.png',
+      image: activeTab === 'car' ? '/creta.webp' : '/activa.webp',
       isAvailable: true
     });
     setShowModal(true);
@@ -103,7 +103,7 @@ export default function VehiclesManagerPage() {
       price24Hr: vehicle.price24Hr || vehicle.pricePerDay || '',
       price3to6Days: vehicle.price3to6Days || '',
       price7PlusDays: vehicle.price7PlusDays || '',
-      image: vehicle.image || '/creta.png',
+      image: vehicle.image || '/creta.webp',
       isAvailable: vehicle.isAvailable
     });
     setShowModal(true);
@@ -282,7 +282,7 @@ export default function VehiclesManagerPage() {
                 {/* Image & Status Area */}
                 <div className="bg-zinc-950 p-4 relative h-36 flex items-center justify-center border-b border-zinc-850">
                   <img
-                    src={vehicle.image || (activeTab === 'car' ? '/creta.png' : '/activa.png')}
+                    src={vehicle.image || (activeTab === 'car' ? '/creta.webp' : '/activa.webp')}
                     alt={`${vehicle.brand} ${vehicle.model}`}
                     className="max-h-24 object-contain"
                   />
@@ -548,7 +548,7 @@ export default function VehiclesManagerPage() {
                   name="image"
                   value={formData.image}
                   onChange={handleInputChange}
-                  placeholder="e.g. /creta.png"
+                  placeholder="e.g. /creta.webp"
                   required
                   className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
                 />

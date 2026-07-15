@@ -5,14 +5,14 @@ const Car = require('./src/models/Car');
 dotenv.config();
 
 const vehicles = [
-  { brand: 'Mahindra', model: 'Thar 4x4', category: 'SUV', pricePerDay: 3500, image: '/thar.png', isAvailable: true },
-  { brand: 'Maruti', model: 'Swift', category: 'Hatchback', pricePerDay: 1500, image: '/swift.png', isAvailable: true },
-  { brand: 'Hyundai', model: 'Creta', category: 'SUV', pricePerDay: 2500, image: '/creta.png', isAvailable: true },
-  { brand: 'Toyota', model: 'Fortuner', category: 'SUV', pricePerDay: 5000, image: '/fortuner.png', isAvailable: true },
-  { brand: 'Royal Enfield', model: 'Bullet 350', category: 'Bike', pricePerDay: 1000, image: '/bullet.png', isAvailable: true },
-  { brand: 'Royal Enfield', model: 'Hunter 350', category: 'Bike', pricePerDay: 900, image: '/hunter.png', isAvailable: true },
-  { brand: 'Honda', model: 'Activa 6G', category: 'Bike', pricePerDay: 400, image: '/activa.png', isAvailable: true },
-  { brand: 'Hero', model: 'Splendor Plus', category: 'Bike', pricePerDay: 350, image: '/splendor.png', isAvailable: true }
+  { brand: 'Mahindra', model: 'Thar 4x4', category: 'SUV', pricePerDay: 3500, image: '/thar.webp', isAvailable: true },
+  { brand: 'Maruti', model: 'Swift', category: 'Hatchback', pricePerDay: 1500, image: '/swift.webp', isAvailable: true },
+  { brand: 'Hyundai', model: 'Creta', category: 'SUV', pricePerDay: 2500, image: '/creta.webp', isAvailable: true },
+  { brand: 'Toyota', model: 'Fortuner', category: 'SUV', pricePerDay: 5000, image: '/fortuner.webp', isAvailable: true },
+  { brand: 'Royal Enfield', model: 'Bullet 350', category: 'Bike', pricePerDay: 1000, image: '/bullet.webp', isAvailable: true },
+  { brand: 'Royal Enfield', model: 'Hunter 350', category: 'Bike', pricePerDay: 900, image: '/hunter.webp', isAvailable: true },
+  { brand: 'Honda', model: 'Activa 6G', category: 'Bike', pricePerDay: 400, image: '/activa.webp', isAvailable: true },
+  { brand: 'Hero', model: 'Splendor Plus', category: 'Bike', pricePerDay: 350, image: '/splendor.webp', isAvailable: true }
 ];
 
 const seedVehicles = async () => {

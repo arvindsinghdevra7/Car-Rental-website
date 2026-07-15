@@ -19,7 +19,7 @@ export default function OurStory() {
             className="relative h-[250px] sm:h-[400px] rounded-3xl overflow-hidden shadow-lg border border-zinc-200/60"
           >
             <Image
-              src="/about-story.png"
+              src="/about-story.webp"
               alt="Luxury Car Keys Handover"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

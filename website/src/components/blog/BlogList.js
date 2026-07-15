@@ -64,7 +64,7 @@ export default function BlogList({ initialBlogs = [] }) {
             const idOrSlug = post.slug || post.id;
             const title = post.blogTitle || post.title;
             const subtitle = post.subtitle || post.description;
-            const image = post.featureImage || post.image || '/blog_road_trip.png';
+            const image = post.featureImage || post.image || '/blog_road_trip.webp';
             const category = post.category || 'Travel';
             const readTime = post.readTime || '5 min read';
             

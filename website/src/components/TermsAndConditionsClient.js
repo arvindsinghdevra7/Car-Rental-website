@@ -12,7 +12,7 @@ export default function TermsAndConditionsClient() {
       <section 
         className="relative h-[50vh] sm:h-[60vh] w-full bg-zinc-950 text-white overflow-hidden"
         style={{
-          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('/terms-bg.png')",
+          backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('/terms-bg.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

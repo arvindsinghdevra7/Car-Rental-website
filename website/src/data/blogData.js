@@ -6,7 +6,7 @@ export const BLOG_POSTS = [
     category: 'Travel Guide',
     date: 'July 10, 2026',
     readTime: '5 Min Read',
-    image: '/blog-road-trip.png',
+    image: '/blog-road-trip.webp',
     introduction: 'Udaipur, the city of lakes, is surrounded by the rugged and magnificent Aravalli hills. This geographical setting makes it the perfect starting point for some of the most breathtaking road trips in Rajasthan. Whether you are driving a premium SUV or cruising on a rented Bullet, these destinations promise scenic roads, cultural depth, and unmatched thrill.',
     content: [
       {
@@ -39,7 +39,7 @@ export const BLOG_POSTS = [
     category: 'Vehicle Review',
     date: 'July 08, 2026',
     readTime: '4 Min Read',
-    image: '/blog-thar.png',
+    image: '/blog-thar.webp',
     introduction: 'Rajasthan is a land of extremes. From the ultra-smooth national highways to the narrow, crowded streets of old heritage cities, and finally the challenging sandy trails of the Thar Desert. Navigating these varied terrains requires a vehicle that is rugged, powerful, yet extremely fun. Here is why the Mahindra Thar 4x4 has emerged as the absolute king of Rajasthan road trips.',
     content: [
       {
@@ -68,7 +68,7 @@ export const BLOG_POSTS = [
     category: 'Two-Wheeler Guide',
     date: 'July 05, 2026',
     readTime: '6 Min Read',
-    image: '/blog-scooter.png',
+    image: '/blog-scooter.webp',
     introduction: 'Udaipur is fondly called the Venice of the East, but its historical old city area is built with extremely narrow alleys, steep climbs, and crowded bazaars. Trying to drive a large SUV through these lanes can be stressful. The absolute best way to experience Udaipur\'s lakeside magic and heritage charm is on two wheels. Here is your ultimate riding guide.',
     content: [
       {
@@ -97,7 +97,7 @@ export const BLOG_POSTS = [
     category: 'Driving Safety',
     date: 'July 01, 2026',
     readTime: '4 Min Read',
-    image: '/blog-safety.png',
+    image: '/blog-safety.webp',
     introduction: 'Renting a self-drive vehicle gives you unparalleled freedom, but it also comes with the responsibility of ensuring the vehicle is in top-notch condition before you embark on a long road trip. Spending 10 minutes on these basic checks can save you hours of breakdown delays during your vacation.',
     content: [
       {

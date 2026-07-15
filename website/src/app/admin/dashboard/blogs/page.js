@@ -39,7 +39,7 @@ export default function AdminBlogsPage() {
     blogTitle: '',
     slug: '',
     subtitle: '',
-    featureImage: '/blog_road_trip.png',
+    featureImage: '/blog_road_trip.webp',
     blogContent: '',
     author: 'Parth Rental',
     authorDescription: '',
@@ -126,7 +126,7 @@ export default function AdminBlogsPage() {
       blogTitle: '',
       slug: '',
       subtitle: '',
-      featureImage: '/blog_road_trip.png',
+      featureImage: '/blog_road_trip.webp',
       blogContent: '',
       author: 'Parth Rental',
       authorDescription: '',
@@ -521,7 +521,7 @@ export default function AdminBlogsPage() {
                         name="featureImage"
                         value={formData.featureImage}
                         onChange={handleInputChange}
-                        placeholder="e.g. /blog_road_trip.png"
+                        placeholder="e.g. /blog_road_trip.webp"
                         required
                         className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
                       />
