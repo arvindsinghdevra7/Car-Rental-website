@@ -142,20 +142,32 @@ export default async function SeoSchema({ schema, vehicles = [] }) {
   if (schema.targetSlug === '/') {
     const faqItems = [
       {
-        q: 'What documents are required to rent a car?',
-        a: 'A valid Driving License (DL) and a Government ID (Aadhaar Card, Passport, or Voter ID) are required to book and pick up the vehicle.'
+        q: 'What documents do I need to rent a car or scooter?',
+        a: 'You need a valid original Driving License (DL) and an original Government ID (Aadhaar Card, Passport, or Voter ID). We will verify the original documents at the time of vehicle pickup.'
       },
       {
-        q: 'Is there a security deposit?',
-        a: 'Yes, a fully refundable security deposit starting from ₹3,000 is collected at the time of vehicle delivery. It is returned immediately upon car return after checking for any damages.'
+        q: 'How does the security deposit work?',
+        a: 'A fully refundable security deposit is collected at the time of delivery (starting from ₹3,000 depending on the vehicle category). The deposit is instantly refunded to your bank account or UPI when you return the vehicle in its original condition.'
       },
       {
-        q: 'Can I request a booking extension?',
-        a: 'Absolutely! You can extend your rental duration by contacting our support team at least 4 hours prior to your scheduled return time. Extension is subject to vehicle availability.'
+        q: 'Are there any kilometer limits?',
+        a: 'We offer flexible packages. Most of our standard rentals come with a daily kilometer limit. If you exceed the allowed kilometers, a nominal extra per-kilometer charge will be applied based on the car model. We also offer unlimited kilometer packages upon request.'
       },
       {
         q: 'Is fuel included in the rental price?',
-        a: 'No, fuel is not included in the base rental price. We deliver the vehicle with a certain level of fuel, and we request that you return the car with the same fuel level.'
+        a: 'No, fuel is not included. The vehicle will be delivered with a specific fuel level (which will be noted during pickup). You are expected to return the vehicle with the exact same level of fuel.'
+      },
+      {
+        q: 'Can I take the vehicle outside Udaipur or Rajasthan?',
+        a: 'Yes, you can take our cars out of Udaipur for outstation trips. However, crossing state borders requires you to pay state entry taxes and tolls at the border, which are the responsibility of the renter. Please inform us of your route during booking.'
+      },
+      {
+        q: 'Do you offer cars with a driver (Chauffeur service)?',
+        a: 'Yes, we provide premium chauffeur-driven services. Our drivers are highly experienced, professional, and very familiar with all the tourist routes, hotels, and hidden gems in and around Rajasthan.'
+      },
+      {
+        q: 'What is your cancellation and refund policy?',
+        a: 'Cancellations made 24 hours before the scheduled trip are eligible for a full refund. Cancellations made within 24 hours of the pickup time may incur a small cancellation fee. Please contact our support team immediately if you need to change your plans.'
       }
     ];
 
