@@ -1,5 +1,6 @@
 const Booking = require('../models/Booking');
 const Car = require('../models/Car');
+const sendEmail = require('../utils/sendEmail');
 
 // Create new booking (public)
 const createBooking = async (req, res) => {
@@ -79,6 +80,67 @@ const createBooking = async (req, res) => {
 
     // Populate car info in response
     await booking.populate('car');
+
+    // Send email alert to admin (runs in background, doesn't block API response)
+    const emailOptions = {
+      email: process.env.ADMIN_EMAIL || 'admin@parthrental.com',
+      subject: `🚨 New Car Booking Request: ${booking.customerName}`,
+      htmlContent: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #e4e4e7; border-radius: 12px; padding: 24px; color: #18181b; background-color: #ffffff; margin: 0 auto;">
+          <h2 style="color: #dc2626; border-bottom: 2px solid #f4f4f5; padding-bottom: 12px; margin-top: 0; text-align: center;">🚨 New Booking Received</h2>
+          
+          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a; width: 40%;">Customer Name:</td>
+              <td style="padding: 8px 0; font-weight: bold; color: #18181b;">${booking.customerName}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Phone Number:</td>
+              <td style="padding: 8px 0; color: #18181b;">${booking.customerPhone}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Vehicle Rented:</td>
+              <td style="padding: 8px 0; font-weight: bold; color: #dc2626;">${booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Generic Vehicle'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Duration Slot:</td>
+              <td style="padding: 8px 0; color: #18181b;">${booking.bookingDuration === '12h' ? '12 Hours' : booking.bookingDuration === '24h' ? '24 Hours' : 'Multi-Day'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Start Date:</td>
+              <td style="padding: 8px 0; color: #18181b;">${new Date(booking.startDate).toDateString()} ${booking.pickupTime ? `@ ${booking.pickupTime}` : ''}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">End Date:</td>
+              <td style="padding: 8px 0; color: #18181b;">${new Date(booking.endDate).toDateString()}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Ride Type:</td>
+              <td style="padding: 8px 0; color: #18181b; text-transform: uppercase;">${booking.bookingType}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Delivery Option:</td>
+              <td style="padding: 8px 0; color: #18181b; text-transform: uppercase;">${booking.deliveryOption}</td>
+            </tr>
+            ${booking.deliveryOption === 'delivery' && booking.deliveryAddress ? `
+            <tr>
+              <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Delivery Address:</td>
+              <td style="padding: 8px 0; color: #18181b;">${booking.deliveryAddress}</td>
+            </tr>` : ''}
+            <tr style="border-top: 1px solid #f4f4f5;">
+              <td style="padding: 16px 0 8px 0; font-weight: bold; color: #71717a;">Estimated Total:</td>
+              <td style="padding: 16px 0 8px 0; font-size: 18px; font-weight: bold; color: #059669;">₹${booking.totalPrice.toLocaleString('en-IN')}</td>
+            </tr>
+          </table>
+
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 2px solid #f4f4f5; text-align: center;">
+            <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/admin/dashboard/bookings" style="display: inline-block; background-color: #dc2626; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 14px;">Open Booking Dashboard</a>
+          </div>
+        </div>
+      `
+    };
+
+    sendEmail(emailOptions);
 
     res.status(201).json(booking);
   } catch (error) {
