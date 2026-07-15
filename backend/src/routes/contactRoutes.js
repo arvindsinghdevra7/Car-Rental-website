@@ -6,7 +6,7 @@ const {
   updateContactStatus,
   deleteContact
 } = require('../controllers/contactController');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, superAdminOnly } = require('../middleware/authMiddleware');
 
 // POST /api/contacts → submit query (public)
 router.post('/', createContact);
@@ -18,6 +18,6 @@ router.get('/', protect, adminOnly, getAllContacts);
 router.put('/:id', protect, adminOnly, updateContactStatus);
 
 // DELETE /api/contacts/:id → delete message (admin only)
-router.delete('/:id', protect, adminOnly, deleteContact);
+router.delete('/:id', protect, superAdminOnly, deleteContact);
 
 module.exports = router;

@@ -21,6 +21,7 @@ export default function BookingsManagerPage() {
   const [error, setError] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
   const [isLive, setIsLive] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
   // Fetch all bookings from backend
   const fetchBookings = async () => {
@@ -56,6 +57,10 @@ export default function BookingsManagerPage() {
 
   useEffect(() => {
     fetchBookings();
+    const storedUser = localStorage.getItem('admin');
+    if (storedUser) {
+      setCurrentUser(JSON.parse(storedUser));
+    }
   }, []);
 
   // Update status (Confirm or Cancel)
@@ -301,14 +306,16 @@ export default function BookingsManagerPage() {
                         ) : (
                           <span className="text-[10px] text-zinc-500 italic font-medium mr-1">Processed</span>
                         )}
-                        <button
-                          onClick={() => handleDelete(b._id)}
-                          disabled={updatingId === b._id}
-                          className="bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-500 p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-                          title="Delete Permanently"
-                        >
-                          <FaTrash size={10} />
-                        </button>
+                        {currentUser?.adminType !== 'sub' && (
+                          <button
+                            onClick={() => handleDelete(b._id)}
+                            disabled={updatingId === b._id}
+                            className="bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-500 p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                            title="Delete Permanently"
+                          >
+                            <FaTrash size={10} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

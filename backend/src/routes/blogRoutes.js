@@ -8,7 +8,7 @@ const {
   getPublicBlogPosts,
   getPublicBlogDetails
 } = require('../controllers/blogController');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, superAdminOnly } = require('../middleware/authMiddleware');
 
 // Public lookup endpoints
 router.get('/public', getPublicBlogPosts);
@@ -16,8 +16,8 @@ router.get('/public/:slug', getPublicBlogDetails);
 
 // Admin-protected operations
 router.get('/', protect, adminOnly, getAllBlogPosts);
-router.post('/', protect, adminOnly, createBlogPost);
-router.put('/:id', protect, adminOnly, updateBlogPost);
-router.delete('/:id', protect, adminOnly, deleteBlogPost);
+router.post('/', protect, superAdminOnly, createBlogPost);
+router.put('/:id', protect, superAdminOnly, updateBlogPost);
+router.delete('/:id', protect, superAdminOnly, deleteBlogPost);
 
 module.exports = router;

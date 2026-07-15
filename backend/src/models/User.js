@@ -19,6 +19,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ['user', 'admin'],
     default: 'user'
+  },
+  adminType: {
+    type: String,
+    enum: ['super', 'sub'],
+    default: 'super'
   }
 }, { timestamps: true });
 

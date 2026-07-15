@@ -18,6 +18,7 @@ export default function SeoManagerPage() {
   const [error, setError] = useState('');
   const [statusMsg, setStatusMsg] = useState({ text: '', type: '' });
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentUser, setCurrentUser] = useState(null);
 
   // Modal State
   const [showModal, setShowModal] = useState(false);
@@ -72,6 +73,10 @@ export default function SeoManagerPage() {
 
   useEffect(() => {
     fetchSeoConfigs();
+    const storedUser = localStorage.getItem('admin');
+    if (storedUser) {
+      setCurrentUser(JSON.parse(storedUser));
+    }
   }, []);
 
   const handleOpenAddModal = () => {
@@ -244,12 +249,18 @@ export default function SeoManagerPage() {
           </p>
         </div>
 
-        <button
-          onClick={handleOpenAddModal}
-          className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-2 rounded-lg text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2"
-        >
-          <FaPlus size={10} /> Add SEO Path
-        </button>
+        {currentUser?.adminType !== 'sub' ? (
+          <button
+            onClick={handleOpenAddModal}
+            className="bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-2 rounded-lg text-xs transition-all shadow-lg hover:shadow-red-600/10 cursor-pointer flex items-center gap-2"
+          >
+            <FaPlus size={10} /> Add SEO Path
+          </button>
+        ) : (
+          <span className="px-3 py-1 rounded bg-zinc-800 text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
+            View-Only Access
+          </span>
+        )}
       </div>
 
       {/* Notifications */}
@@ -331,20 +342,24 @@ export default function SeoManagerPage() {
                       </div>
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <div className="flex gap-2 justify-end">
-                        <button
-                          onClick={() => handleOpenEditModal(config)}
-                          className="bg-zinc-800 hover:bg-zinc-700 text-white font-extrabold py-1 px-2.5 rounded-lg text-[10px] transition-colors flex items-center gap-1 cursor-pointer"
-                        >
-                          <FaEdit size={8} /> Edit
-                        </button>
-                        <button
-                          onClick={() => handleDelete(config._id)}
-                          className="bg-zinc-950 border border-zinc-800 hover:border-red-600/40 text-zinc-400 hover:text-red-500 py-1 px-2 rounded-lg text-[10px] transition-colors cursor-pointer"
-                        >
-                          <FaTrash size={8} />
-                        </button>
-                      </div>
+                      {currentUser?.adminType !== 'sub' ? (
+                        <div className="flex gap-2 justify-end">
+                          <button
+                            onClick={() => handleOpenEditModal(config)}
+                            className="bg-zinc-800 hover:bg-zinc-700 text-white font-extrabold py-1 px-2.5 rounded-lg text-[10px] transition-colors flex items-center gap-1 cursor-pointer"
+                          >
+                            <FaEdit size={8} /> Edit
+                          </button>
+                          <button
+                            onClick={() => handleDelete(config._id)}
+                            className="bg-zinc-950 border border-zinc-800 hover:border-red-600/40 text-zinc-400 hover:text-red-500 py-1 px-2 rounded-lg text-[10px] transition-colors cursor-pointer"
+                          >
+                            <FaTrash size={8} />
+                          </button>
+                        </div>
+                      ) : (
+                        <span className="text-[10px] text-zinc-500 italic font-bold">No Actions</span>
+                      )}
                     </td>
                   </tr>
                 ))

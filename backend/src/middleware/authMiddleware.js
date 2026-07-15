@@ -23,4 +23,12 @@ const adminOnly = (req, res, next) => {
   next();
 };
 
-module.exports = { protect, adminOnly };
+const superAdminOnly = (req, res, next) => {
+  const type = req.user.adminType || 'super'; // Fallback to super for legacy sessions
+  if (req.user.role !== 'admin' || type !== 'super') {
+    return res.status(403).json({ message: 'Access Denied: Super Admin permissions required' });
+  }
+  next();
+};
+
+module.exports = { protect, adminOnly, superAdminOnly };

@@ -49,6 +49,9 @@ export default function DashboardLayout({ children }) {
     { name: 'SEO Manager', href: '/admin/dashboard/seo', icon: <FaSearch /> },
     { name: 'Global Settings', href: '/admin/dashboard/global', icon: <FaGlobe /> },
   ];
+  if (adminUser?.adminType !== 'sub') {
+    navLinks.push({ name: 'Manage Admins', href: '/admin/dashboard/admins', icon: <FaUsers size={16} /> });
+  }
 
   // If not authorized yet, show loader screen
   if (!authorized) {
@@ -123,7 +126,9 @@ export default function DashboardLayout({ children }) {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-extrabold text-white truncate">{adminUser.name}</span>
-                <span className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">Super Admin</span>
+                <span className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">
+                  {adminUser.adminType === 'super' ? 'Super Admin' : 'Sub-Admin'}
+                </span>
               </div>
             </div>
           )}
@@ -198,9 +203,11 @@ export default function DashboardLayout({ children }) {
                     <div className="bg-red-500/10 p-2 rounded-xl text-red-400">
                       <FaUserCheck size={14} />
                     </div>
-                    <div className="flex flex-col min-w-0">
+                     <div className="flex flex-col min-w-0">
                       <span className="text-xs font-bold text-white truncate">{adminUser.name}</span>
-                      <span className="text-[10px] text-zinc-500 font-semibold uppercase">Super Admin</span>
+                      <span className="text-[10px] text-zinc-500 font-semibold uppercase">
+                        {adminUser.adminType === 'super' ? 'Super Admin' : 'Sub-Admin'}
+                      </span>
                     </div>
                   </div>
                 )}
