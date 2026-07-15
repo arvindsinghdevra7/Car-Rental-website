@@ -17,10 +17,10 @@ export default function Navbar() {
           <Image 
             src="/ParthCarRental_logo_v2.png" 
             alt="ParthCarRental" 
-            width={160} 
-            height={55} 
+            width={200} 
+            height={70} 
             priority 
-            className="w-28 sm:w-36 h-auto object-contain" 
+            className="w-36 sm:w-48 h-auto object-contain" 
           />
         </Link>
 
