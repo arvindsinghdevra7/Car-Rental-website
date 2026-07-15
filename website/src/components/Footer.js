@@ -129,7 +129,8 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} ParthCarRental. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="/privacy-policy" className="hover:text-zinc-300 transition-colors duration-200">Privacy Policy</a>
-            <a href="/terms-and-conditions" className="hover:text-zinc-300 transition-colors duration-200">Terms & Conditions</a>
+            <a href="/terms-and-conditions" className="hover:text-zinc-300 transition-colors duration-200">Terms &amp; Conditions</a>
+            <a href="/sitemap-html" className="hover:text-zinc-300 transition-colors duration-200">Sitemap</a>
           </div>
         </div>
 

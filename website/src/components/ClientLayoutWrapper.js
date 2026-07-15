@@ -13,8 +13,11 @@ export default function ClientLayoutWrapper({ children }) {
   // Check if current route is under the admin section
   const isAdminRoute = pathname ? pathname.startsWith('/admin') : false;
 
-  // If it is an admin route, do not render public TopBar, Navbar, Footer or WhatsApp button
-  if (isAdminRoute) {
+  // Check if current route is the sitemap HTML page (standalone - no navbar/footer needed)
+  const isSitemapPage = pathname === '/sitemap-html';
+
+  // If it is an admin or sitemap route, do not render public TopBar, Navbar, Footer or WhatsApp button
+  if (isAdminRoute || isSitemapPage) {
     return <>{children}</>;
   }
 

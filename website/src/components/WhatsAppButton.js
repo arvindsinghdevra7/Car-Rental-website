@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
   const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${message}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center group">
+    <div className="fixed bottom-20 right-6 z-50 flex items-center group">
 
       {/* Dynamic Hover Tooltip Label */}
       <span className="mr-3 bg-zinc-950/95 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-lg border border-zinc-800 tracking-wide whitespace-nowrap">
