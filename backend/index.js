@@ -46,7 +46,7 @@ app.get('/',(req,res)=>{
     res.json({
         message:'Car Rental Backend '
     });
-});
+});  
 
 // Server start karo
 const PORT = process.env.PORT 
