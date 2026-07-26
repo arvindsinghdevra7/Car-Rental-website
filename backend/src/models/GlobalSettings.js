@@ -11,7 +11,7 @@ const globalSettingsSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    default: 'info@parthcarrental.com'
+    default: 'Parthrentalsudaipur@gmail.com'
   },
   address: {
     type: String,

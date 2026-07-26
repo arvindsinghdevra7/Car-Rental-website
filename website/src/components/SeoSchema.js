@@ -25,7 +25,7 @@ export default async function SeoSchema({ schema, vehicles = [] }) {
   }
 
   const phone = globalData?.phone || '+91 86192 21676';
-  const email = globalData?.email || 'info@parthcarrental.com';
+  const email = globalData?.email || 'Parthrentalsudaipur@gmail.com';
   const rawAddress = globalData?.address || '6, Chittor Rd, Nakoda Nagar, Udaipur, Rajasthan 313001';
 
   // Extract Pincode if present (6 digits)

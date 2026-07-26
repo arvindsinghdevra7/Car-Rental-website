@@ -191,7 +191,7 @@ export default function ContactDetails() {
                 <div>
                   <h4 className="text-sm font-bold text-zinc-900">Email Address</h4>
                   <p className="text-xs text-zinc-500 mt-0.5">
-                    <a href="mailto:info@parthcarrental.com" className="hover:text-red-600 transition-colors font-semibold block">info@parthcarrental.com</a>
+                    <a href="mailto:Parthrentalsudaipur@gmail.com" className="hover:text-red-600 transition-colors font-semibold block">Parthrentalsudaipur@gmail.com</a>
                   </p>
                 </div>
               </div>
