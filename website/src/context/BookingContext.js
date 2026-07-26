@@ -9,7 +9,7 @@ const BookingContext = createContext();
 export function BookingProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCarId, setSelectedCarId] = useState(null); // Track loaded car selection
-  
+
   // Dynamic Global Settings State (with standard fallbacks)
   const [settings, setSettings] = useState({
     phone: '+91 86192 21676',
@@ -19,7 +19,7 @@ export function BookingProvider({ children }) {
     facebookUrl: 'https://facebook.com',
     instagramUrl: 'https://instagram.com',
     youtubeUrl: 'https://youtube.com',
-    whatsappNumber: '918619221676',
+    whatsappNumber: '919352335772',
     whatsappTooltip: 'Chat with our Rajasthan Tour Expert!',
     whatsappMessage: 'Hello! I am planning a trip and would like to inquire about booking a vehicle.',
     minAgeCar: 21,

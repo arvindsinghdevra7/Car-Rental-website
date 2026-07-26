@@ -29,7 +29,7 @@ export default function SeoManagerPage() {
     targetSlug: '',
     metaTitle: '',
     metaDescription: '',
-    metaImage: '/og-image.png',
+    metaImage: '/og-image.jpg',
     keywordsInput: '',
     indexNoindex: true,
     followNofollow: true,
@@ -85,7 +85,7 @@ export default function SeoManagerPage() {
       targetSlug: '',
       metaTitle: '',
       metaDescription: '',
-      metaImage: '/og-image.png',
+      metaImage: '/og-image.jpg',
       keywordsInput: '',
       indexNoindex: true,
       followNofollow: true,
@@ -101,7 +101,7 @@ export default function SeoManagerPage() {
       targetSlug: config.targetSlug,
       metaTitle: config.metaTitle,
       metaDescription: config.metaDescription,
-      metaImage: config.metaImage || '/og-image.png',
+      metaImage: config.metaImage || '/og-image.jpg',
       keywordsInput: Array.isArray(config.keywords) ? config.keywords.join(', ') : '',
       indexNoindex: config.indexNoindex !== false,
       followNofollow: config.followNofollow !== false,
@@ -469,7 +469,7 @@ export default function SeoManagerPage() {
                     name="metaImage"
                     value={formData.metaImage}
                     onChange={handleInputChange}
-                    placeholder="e.g. /og-image.png"
+                    placeholder="e.g. /og-image.jpg"
                     required
                     className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
                   />

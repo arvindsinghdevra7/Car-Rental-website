@@ -27,7 +27,7 @@ export function buildMetadata(seo, slug) {
   const keywords = Array.isArray(seo.keywords) ? seo.keywords.join(', ') : seo.keywords || '';
 
   // Process custom social preview image
-  const defaultOgImage = `${siteUrl}/og-image.png`;
+  const defaultOgImage = `${siteUrl}/og-image.jpg`;
   const ogImage = seo.metaImage
     ? (seo.metaImage.startsWith('http') ? seo.metaImage : `${siteUrl}${seo.metaImage.startsWith('/') ? '' : '/'}${seo.metaImage}`)
     : defaultOgImage;

@@ -26,11 +26,11 @@ export const metadata = {
     description: 'Premium self-drive car and bike rental in Udaipur. Book Mahindra Thar, Creta, Swift, Bullet, Activa at affordable rates. 24/7 roadside support.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Parth Car Rental - Self Drive Cars & Bikes in Udaipur',
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -40,7 +40,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Parth Car Rental | Self Drive Cars & Bikes in Udaipur',
     description: 'Premium self-drive car and bike rental in Udaipur. Book Mahindra Thar, Creta, Swift, Bullet, Activa at affordable rates.',
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
     creator: '@parthcarrental',
   },
 

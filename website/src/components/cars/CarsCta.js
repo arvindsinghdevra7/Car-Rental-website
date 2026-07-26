@@ -31,7 +31,7 @@ export default function CarsCta({
 
           {/* Call Trigger Button */}
           <a
-            href="tel:+918619221676"
+            href="tel:+919352335772"
             className="flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-red-600/10 hover:scale-105 transition-all duration-300 cursor-pointer text-sm"
           >
             <FaPhoneAlt size={14} />

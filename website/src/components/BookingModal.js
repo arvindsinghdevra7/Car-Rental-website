@@ -70,12 +70,12 @@ export default function BookingModal() {
         setFormData(prev => ({ ...prev, carId: carList[0]?._id || carList[0]?.id || '1' }));
       }
     } else {
-      setFormData({ 
-        customerName: '', 
-        customerPhone: '', 
-        carId: '', 
-        startDate: '', 
-        endDate: '', 
+      setFormData({
+        customerName: '',
+        customerPhone: '',
+        carId: '',
+        startDate: '',
+        endDate: '',
         bookingType: 'self-drive',
         bookingDuration: 'custom',
         pickupTime: '',
@@ -111,7 +111,7 @@ export default function BookingModal() {
     const car = allCars.find(c => (c._id || c.id) === carId);
     if (car) {
       let basePrice = 0;
-      
+
       if (bookingDuration === '12h') {
         basePrice = car.price12Hr || (car.pricePerDay * 0.7);
         if (bookingType === 'with-driver') {
@@ -248,7 +248,7 @@ export default function BookingModal() {
             {/* Phone */}
             <div>
               <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Phone Number</label>
-              <input type="tel" name="customerPhone" value={formData.customerPhone} onChange={handleChange} placeholder="e.g. +91 8619221676" required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition" />
+              <input type="tel" name="customerPhone" value={formData.customerPhone} onChange={handleChange} placeholder="e.g. +91 9352335772" required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition" />
             </div>
 
             {/* Vehicle Type Toggle */}
@@ -302,23 +302,23 @@ export default function BookingModal() {
             <div>
               <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Rental Duration</label>
               <div className="grid grid-cols-3 gap-1.5 bg-zinc-900/60 p-1.5 rounded-lg border border-zinc-800 mb-3">
-                <button 
-                  type="button" 
-                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '12h' }))} 
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '12h' }))}
                   className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === '12h' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
                 >
                   ⏱️ 12 Hours
                 </button>
-                <button 
-                  type="button" 
-                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '24h' }))} 
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: '24h' }))}
                   className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === '24h' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
                 >
                   📅 24 Hours
                 </button>
-                <button 
-                  type="button" 
-                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: 'custom' }))} 
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, bookingDuration: 'custom' }))}
                   className={`py-2 text-[10px] sm:text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingDuration === 'custom' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}
                 >
                   🗓️ Multi-Day
@@ -330,11 +330,11 @@ export default function BookingModal() {
             {(formData.bookingDuration === '12h' || formData.bookingDuration === '24h') && (
               <div>
                 <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Select Pickup Time</label>
-                <select 
-                  name="pickupTime" 
-                  value={formData.pickupTime} 
-                  onChange={handleChange} 
-                  required 
+                <select
+                  name="pickupTime"
+                  value={formData.pickupTime}
+                  onChange={handleChange}
+                  required
                   className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
                 >
                   <option value="">Choose time...</option>
@@ -356,27 +356,27 @@ export default function BookingModal() {
                 <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">
                   {formData.bookingDuration === 'custom' ? 'Start Date' : 'Rental Date'}
                 </label>
-                <input 
-                  type="date" 
-                  name="startDate" 
-                  value={formData.startDate} 
-                  onChange={handleChange} 
-                  required 
-                  min={new Date().toISOString().split('T')[0]} 
-                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" 
+                <input
+                  type="date"
+                  name="startDate"
+                  value={formData.startDate}
+                  onChange={handleChange}
+                  required
+                  min={new Date().toISOString().split('T')[0]}
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
                 />
               </div>
               {formData.bookingDuration === 'custom' && (
                 <div>
                   <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">End Date</label>
-                  <input 
-                    type="date" 
-                    name="endDate" 
-                    value={formData.endDate} 
-                    onChange={handleChange} 
-                    required 
-                    min={formData.startDate || new Date().toISOString().split('T')[0]} 
-                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white" 
+                  <input
+                    type="date"
+                    name="endDate"
+                    value={formData.endDate}
+                    onChange={handleChange}
+                    required
+                    min={formData.startDate || new Date().toISOString().split('T')[0]}
+                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition cursor-pointer text-white"
                   />
                 </div>
               )}
@@ -389,22 +389,20 @@ export default function BookingModal() {
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, deliveryOption: 'office', deliveryAddress: '' }))}
-                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${
-                    formData.deliveryOption === 'office'
+                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${formData.deliveryOption === 'office'
                       ? 'bg-red-600/10 border-red-600 text-red-500'
                       : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   🏢 Pick up from Office
                 </button>
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, deliveryOption: 'delivery' }))}
-                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${
-                    formData.deliveryOption === 'delivery'
+                  className={`py-2 px-3 text-[10px] sm:text-xs font-bold rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${formData.deliveryOption === 'delivery'
                       ? 'bg-red-600/10 border-red-600 text-red-500'
                       : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   📍 Home Delivery
                 </button>

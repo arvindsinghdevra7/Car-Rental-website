@@ -31,7 +31,7 @@ const globalSettingsSchema = new mongoose.Schema({
   },
   whatsappNumber: {
     type: String,
-    default: '918619221676'
+    default: '919352335772'
   },
   whatsappTooltip: {
     type: String,

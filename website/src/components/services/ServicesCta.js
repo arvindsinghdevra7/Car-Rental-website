@@ -32,7 +32,7 @@ export default function ServicesCta() {
           {/* Action buttons */}
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto shrink-0">
             <a
-              href="tel:+918619221676"
+              href="tel:+919352335772"
               className="flex items-center justify-center gap-2 bg-transparent border-2 border-zinc-200 hover:border-red-600 hover:text-red-600 text-zinc-700 font-bold px-6 py-3 rounded-xl transition-all duration-300 text-sm"
             >
               <FaPhoneAlt size={12} />

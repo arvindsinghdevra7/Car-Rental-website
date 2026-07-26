@@ -2,14 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FaGlobe, 
-  FaSave, 
-  FaPhoneAlt, 
-  FaClock, 
-  FaMapMarkerAlt, 
-  FaWhatsapp, 
-  FaUserCheck, 
+import {
+  FaGlobe,
+  FaSave,
+  FaPhoneAlt,
+  FaClock,
+  FaMapMarkerAlt,
+  FaWhatsapp,
+  FaUserCheck,
   FaShareAlt,
   FaEnvelope
 } from 'react-icons/fa';
@@ -31,7 +31,7 @@ export default function GlobalSettingsPage() {
     securityDepositTerms: '',
     fuelPolicyTerms: ''
   });
-  
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
@@ -43,7 +43,7 @@ export default function GlobalSettingsPage() {
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/global`);
         if (!res.ok) throw new Error('API communication error');
-        
+
         const data = await res.json();
         setFormData(data);
         setIsLive(true);
@@ -64,9 +64,9 @@ export default function GlobalSettingsPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ 
-      ...prev, 
-      [name]: name.startsWith('minAge') ? parseInt(value) || 0 : value 
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name.startsWith('minAge') ? parseInt(value) || 0 : value
     }));
   };
 
@@ -122,7 +122,7 @@ export default function GlobalSettingsPage() {
 
   return (
     <div className="space-y-5">
-      
+
       {/* Title Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -135,11 +135,10 @@ export default function GlobalSettingsPage() {
           </p>
         </div>
 
-        <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border ${
-          isLive 
-            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+        <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border ${isLive
+            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
             : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-        }`}>
+          }`}>
           <span className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-amber-500'} animate-pulse`}></span>
           {isLive ? 'Live DB Synced' : 'Offline / Demo Mode'}
         </div>
@@ -150,11 +149,10 @@ export default function GlobalSettingsPage() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-4 rounded-xl text-xs sm:text-sm font-bold text-center border ${
-            statusMsg.type === 'success'
+          className={`p-4 rounded-xl text-xs sm:text-sm font-bold text-center border ${statusMsg.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
               : 'bg-red-500/10 text-red-400 border-red-500/20'
-          }`}
+            }`}
         >
           {statusMsg.type === 'success' ? '✅' : '⚠️'} {statusMsg.text}
         </motion.div>
@@ -162,21 +160,21 @@ export default function GlobalSettingsPage() {
 
       {/* Main Settings Form */}
       <form onSubmit={handleSubmit} className="space-y-8">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
+
           {/* Card Group 1: Header & Contact Settings */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="border-b border-zinc-850 pb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                <FaPhoneAlt className="text-red-500 text-xs sm:text-sm" /> 
+                <FaPhoneAlt className="text-red-500 text-xs sm:text-sm" />
                 Header & Top Bar Settings
               </h3>
               <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
                 Updates top navigation bar contact details
               </p>
             </div>
-            
+
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1.5">
@@ -232,14 +230,14 @@ export default function GlobalSettingsPage() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="border-b border-zinc-850 pb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                <FaMapMarkerAlt className="text-red-500 text-xs sm:text-sm" /> 
+                <FaMapMarkerAlt className="text-red-500 text-xs sm:text-sm" />
                 Office Location & Social Settings
               </h3>
               <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
                 Updates physical address blocks and social redirects
               </p>
             </div>
-            
+
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1.5">
@@ -293,14 +291,14 @@ export default function GlobalSettingsPage() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="border-b border-zinc-850 pb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                <FaWhatsapp className="text-red-500 text-xs sm:text-sm" /> 
+                <FaWhatsapp className="text-red-500 text-xs sm:text-sm" />
                 WhatsApp Chat Button Widget
               </h3>
               <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
                 Configures the floating click-to-chat action widget
               </p>
             </div>
-            
+
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -312,7 +310,7 @@ export default function GlobalSettingsPage() {
                     name="whatsappNumber"
                     value={formData.whatsappNumber}
                     onChange={handleChange}
-                    placeholder="e.g. 918619221676"
+                    placeholder="e.g. 919352335772"
                     required
                     className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                   />
@@ -356,14 +354,14 @@ export default function GlobalSettingsPage() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="border-b border-zinc-850 pb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                <FaUserCheck className="text-red-500 text-xs sm:text-sm" /> 
+                <FaUserCheck className="text-red-500 text-xs sm:text-sm" />
                 Booking Modal & Policy Rules
               </h3>
               <p className="text-zinc-500 text-[10px] mt-0.5 font-medium uppercase tracking-wider">
                 Configures accordion terms and age limits in reservation popup
               </p>
             </div>
-            
+
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
