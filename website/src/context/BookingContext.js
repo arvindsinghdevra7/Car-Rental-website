@@ -12,7 +12,7 @@ export function BookingProvider({ children }) {
 
   // Dynamic Global Settings State (with standard fallbacks)
   const [settings, setSettings] = useState({
-    phone: '+91 86192 21676',
+    phone: '+91 93523 35772',
     timings: 'Monday - Saturday: 09:00 AM - 08:00 PM',
     email: 'Parthrentalsudaipur@gmail.com',
     address: '6, Chittor Rd, Before Transport Nagar, Adarsh Nagar, Nakoda Nagar, Udaipur, Rajasthan 313001',

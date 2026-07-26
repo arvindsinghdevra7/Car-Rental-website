@@ -59,7 +59,7 @@ export default function LocationSection() {
                 <div>
                   <h4 className="text-[10px] font-black uppercase text-zinc-400 tracking-wider">Call Support</h4>
                   <p className="text-xs sm:text-sm font-bold text-zinc-800 mt-1">
-                    +91 86192 21676
+                    +91 93523 35772
                   </p>
                 </div>
               </div>

@@ -24,7 +24,7 @@ export default async function SeoSchema({ schema, vehicles = [] }) {
     console.error('SeoSchema failed to fetch global settings:', err);
   }
 
-  const phone = globalData?.phone || '+91 86192 21676';
+  const phone = globalData?.phone || '+91 93523 35772';
   const email = globalData?.email || 'Parthrentalsudaipur@gmail.com';
   const rawAddress = globalData?.address || '6, Chittor Rd, Nakoda Nagar, Udaipur, Rajasthan 313001';
 

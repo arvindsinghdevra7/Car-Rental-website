@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const globalSettingsSchema = new mongoose.Schema({
   phone: {
     type: String,
-    default: '+91 86192 21676'
+    default: '+91 93523 35772'
   },
   timings: {
     type: String,

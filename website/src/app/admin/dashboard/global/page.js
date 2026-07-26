@@ -186,7 +186,7 @@ export default function GlobalSettingsPage() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 86192 21676"
+                  placeholder="+91 93523 35772"
                   required
                   className="w-full bg-zinc-950 border border-zinc-850 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none transition-colors"
                 />
