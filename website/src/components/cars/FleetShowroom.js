@@ -155,7 +155,6 @@ export default function FleetShowroom({ initialVehicles = [] }) {
             {filteredCars.length > 0 ? (
               filteredCars.map((car) => {
                 const carId = car._id || car.id;
-                const price = car.pricePerDay || car.price;
                 const seats = car.seats || (car.category === 'Bike' ? 2 : 5);
                 const fuel = car.fuel || 'Petrol';
                 const transmission = car.transmission || 'Manual';
@@ -216,12 +215,7 @@ export default function FleetShowroom({ initialVehicles = [] }) {
                       </div>
 
                       {/* Footer Part: Pricing and Action */}
-                      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
-                        <div className="leading-tight">
-                          <span className="text-zinc-400 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
-                          <span className="text-red-600 font-extrabold text-base sm:text-lg">₹{price}</span>
-                        </div>
-                        
+                      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-end items-start sm:items-center gap-2 sm:gap-0">
                         {/* Book Now Button */}
                         <button
                           onClick={() => openBooking(carId)}

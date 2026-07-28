@@ -132,11 +132,7 @@ export default function FeaturedBikes({ initialBikes = [] }) {
                   </div>
 
                   {/* Footer Part: Pricing and Action */}
-                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
-                    <div className="leading-tight">
-                      <span className="text-zinc-400 text-[8px] sm:text-[10px] uppercase font-bold tracking-wider block">Per Day</span>
-                      <span className="text-red-600 font-extrabold text-base sm:text-lg">₹{price}</span>
-                    </div>
+                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex flex-col sm:flex-row justify-end items-start sm:items-center gap-2 sm:gap-0">
                     
                     {/* Book Now Button */}
                     <button

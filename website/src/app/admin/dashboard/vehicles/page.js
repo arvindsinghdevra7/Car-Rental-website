@@ -32,11 +32,6 @@ export default function VehiclesManagerPage() {
     brand: '',
     model: '',
     category: 'SUV', // Default
-    pricePerDay: '',
-    price12Hr: '',
-    price24Hr: '',
-    price3to6Days: '',
-    price7PlusDays: '',
     image: '', // Default empty for new upload
     isAvailable: true
   });
@@ -79,11 +74,6 @@ export default function VehiclesManagerPage() {
       transmission: 'Manual',
       fuel: 'Petrol',
       seats: activeTab === 'car' ? 5 : 2,
-      pricePerDay: '',
-      price12Hr: '',
-      price24Hr: '',
-      price3to6Days: '',
-      price7PlusDays: '',
       image: '', // No default image for new vehicle
       isAvailable: true
     });
@@ -99,11 +89,6 @@ export default function VehiclesManagerPage() {
       transmission: vehicle.transmission || 'Manual',
       fuel: vehicle.fuel || 'Petrol',
       seats: vehicle.seats || (vehicle.category === 'Bike' ? 2 : 5),
-      pricePerDay: vehicle.pricePerDay || '',
-      price12Hr: vehicle.price12Hr || '',
-      price24Hr: vehicle.price24Hr || vehicle.pricePerDay || '',
-      price3to6Days: vehicle.price3to6Days || '',
-      price7PlusDays: vehicle.price7PlusDays || '',
       image: vehicle.image || '',
       isAvailable: vehicle.isAvailable
     });
@@ -112,14 +97,8 @@ export default function VehiclesManagerPage() {
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
-    const parsedVal = type === 'checkbox' ? checked : (name.startsWith('price') ? parseInt(value) || '' : value);
-    setFormData((prev) => {
-      const next = { ...prev, [name]: parsedVal };
-      if (name === 'price24Hr') {
-        next.pricePerDay = parsedVal;
-      }
-      return next;
-    });
+    const parsedVal = type === 'checkbox' ? checked : value;
+    setFormData((prev) => ({ ...prev, [name]: parsedVal }));
   };
 
   const handleImageUpload = async (e) => {
@@ -341,34 +320,15 @@ export default function VehiclesManagerPage() {
                       {vehicle.brand} <span className="font-extrabold text-red-500">{vehicle.model}</span>
                     </h3>
                   </div>
-
-                  <div className="bg-zinc-950/60 p-3 rounded-xl border border-zinc-850/80 space-y-1.5 text-[11px] leading-relaxed">
-                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
-                      <span>12 Hours</span>
-                      <span className="text-white font-black">₹{vehicle.price12Hr || '-'}</span>
-                    </div>
-                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
-                      <span>24 Hours</span>
-                      <span className="text-white font-black">₹{vehicle.price24Hr || vehicle.pricePerDay}</span>
-                    </div>
-                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
-                      <span>3-6 Days</span>
-                      <span className="text-red-400 font-black">₹{vehicle.price3to6Days || '-'}/day</span>
-                    </div>
-                    <div className="flex justify-between text-zinc-500 font-extrabold uppercase text-[9px]">
-                      <span>7+ Days</span>
-                      <span className="text-emerald-400 font-black">₹{vehicle.price7PlusDays || '-'}/day</span>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Actions Bottom Bar */}
                 <div className="px-4 pb-4 flex gap-2">
                   <button
                     onClick={() => handleOpenEditModal(vehicle)}
-                    className="flex-grow bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-extrabold py-2 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="bg-zinc-950 border border-zinc-800 hover:border-red-600/30 text-zinc-500 hover:text-red-500 py-2.5 px-4 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 flex-1"
                   >
-                    <FaEdit size={10} /> Edit Price
+                    <FaEdit size={10} /> Edit Details
                   </button>
                   <button
                     onClick={() => handleDelete(vehicle._id)}
@@ -463,72 +423,6 @@ export default function VehiclesManagerPage() {
                     <option value="Bike">Bike / Scooter</option>
                   )}
                 </select>
-              </div>
-
-              {/* Flexible Price Rates Section */}
-              <div className="bg-zinc-950/60 p-4 rounded-xl border border-zinc-850 space-y-4">
-                <h4 className="text-zinc-200 text-xs font-black uppercase tracking-wider border-b border-zinc-800 pb-2 flex items-center gap-1.5">
-                  💰 Rental Rate Slabs (INR ₹)
-                </h4>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  {/* 12 Hour Rate */}
-                  <div>
-                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">12-Hour Rate</label>
-                    <input
-                      type="number"
-                      name="price12Hr"
-                      value={formData.price12Hr}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 1200"
-                      min="50"
-                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
-                    />
-                  </div>
-
-                  {/* 24 Hour Rate */}
-                  <div>
-                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">24-Hour (Base) *</label>
-                    <input
-                      type="number"
-                      name="price24Hr"
-                      value={formData.price24Hr}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 1800"
-                      required
-                      min="100"
-                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
-                    />
-                  </div>
-
-                  {/* 3-6 Days Rate */}
-                  <div>
-                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">3-6 Days (Per Day)</label>
-                    <input
-                      type="number"
-                      name="price3to6Days"
-                      value={formData.price3to6Days}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 1600"
-                      min="100"
-                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
-                    />
-                  </div>
-
-                  {/* 7+ Days Rate */}
-                  <div>
-                    <label className="block text-zinc-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">7+ Days (Per Day)</label>
-                    <input
-                      type="number"
-                      name="price7PlusDays"
-                      value={formData.price7PlusDays}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 1400"
-                      min="100"
-                      className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
-                    />
-                  </div>
-                </div>
               </div>
 
               {/* NEW FIELDS: Transmission, Fuel, Seats */}

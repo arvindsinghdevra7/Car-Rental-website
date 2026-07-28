@@ -23,7 +23,6 @@ export default function BookingModal() {
     deliveryAddress: '',
   });
 
-  const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [successMsg, setSuccessMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [vehicleType, setVehicleType] = useState('car'); // car or bike
@@ -83,7 +82,6 @@ export default function BookingModal() {
         deliveryAddress: ''
       });
       setSuccessMsg('');
-      setEstimatedPrice(0);
       setVehicleType('car');
       setShowPolicy(false);
     }
@@ -104,50 +102,6 @@ export default function BookingModal() {
       setFormData(prev => ({ ...prev, bookingType: 'self-drive' }));
     }
   }, [formData.carId, isBike]);
-
-  // Live price calculation
-  useEffect(() => {
-    const { carId, startDate, endDate, bookingType, bookingDuration } = formData;
-    const car = allCars.find(c => (c._id || c.id) === carId);
-    if (car) {
-      let basePrice = 0;
-
-      if (bookingDuration === '12h') {
-        basePrice = car.price12Hr || (car.pricePerDay * 0.7);
-        if (bookingType === 'with-driver') {
-          basePrice += 500;
-        }
-      } else if (bookingDuration === '24h') {
-        basePrice = car.price24Hr || car.pricePerDay;
-        if (bookingType === 'with-driver') {
-          basePrice += 500;
-        }
-      } else {
-        // Multi-day custom dates
-        if (startDate && endDate) {
-          const start = new Date(startDate);
-          const end = new Date(endDate);
-          let diffDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-          if (diffDays <= 0) diffDays = 1;
-
-          let dayRate = car.price24Hr || car.pricePerDay;
-          if (diffDays >= 3 && diffDays < 7) {
-            dayRate = car.price3to6Days || car.price24Hr || car.pricePerDay;
-          } else if (diffDays >= 7) {
-            dayRate = car.price7PlusDays || car.price24Hr || car.pricePerDay;
-          }
-
-          basePrice = diffDays * dayRate;
-          if (bookingType === 'with-driver') {
-            basePrice += diffDays * 500;
-          }
-        }
-      }
-      setEstimatedPrice(Math.round(basePrice));
-    } else {
-      setEstimatedPrice(0);
-    }
-  }, [formData, allCars]);
 
   if (!isOpen) return null;
 
@@ -184,7 +138,6 @@ export default function BookingModal() {
           customerPhone: formData.customerPhone,
           startDate: formData.startDate,
           endDate: formData.bookingDuration === 'custom' ? formData.endDate : formData.startDate,
-          totalPrice: estimatedPrice,
           bookingType: formData.bookingType,
           bookingDuration: formData.bookingDuration,
           pickupTime: formData.pickupTime,
@@ -195,7 +148,7 @@ export default function BookingModal() {
 
       if (res.ok) {
         const carLabel = selectedCar ? `${selectedCar.brand} ${selectedCar.model}` : 'your vehicle';
-        setSuccessMsg(`Booking request received for ${carLabel}! Estimated: ₹${estimatedPrice.toLocaleString('en-IN')}. Our team will call you shortly.`);
+        setSuccessMsg(`Booking request received for ${carLabel}! Our team will contact you shortly with the best pricing.`);
       } else {
         const err = await res.json();
         alert(err.message || 'Booking failed. Please try again.');
@@ -275,7 +228,7 @@ export default function BookingModal() {
                     const id = car._id || car.id;
                     return (
                       <option key={id} value={id} className="text-white bg-zinc-900">
-                        {car.brand} {car.model} — ₹{car.pricePerDay}/day
+                        {car.brand} {car.model}
                       </option>
                     );
                   })
@@ -292,7 +245,7 @@ export default function BookingModal() {
                     🚘 Self Drive
                   </button>
                   <button type="button" onClick={() => setFormData(prev => ({ ...prev, bookingType: 'with-driver' }))} className={`py-2 text-xs font-bold rounded-md transition-all duration-200 cursor-pointer ${formData.bookingType === 'with-driver' ? 'bg-red-600 text-white shadow-md' : 'text-zinc-400 hover:text-zinc-200'}`}>
-                    👨‍✈️ With Driver (+₹500/d)
+                    👨‍✈️ With Driver
                   </button>
                 </div>
               </div>
@@ -443,40 +396,6 @@ export default function BookingModal() {
                 </div>
               )}
             </div>
-
-            {/* Price Preview */}
-            {estimatedPrice > 0 && (
-              <div className="mt-2 p-3 bg-zinc-900 border border-zinc-800 rounded-lg space-y-1.5">
-                <div className="flex justify-between items-center text-xs text-zinc-400">
-                  <span>Vehicle Rental (Slab Rate)</span>
-                  <span className="text-white font-bold">
-                    ₹{(estimatedPrice - (formData.bookingType === 'with-driver' ? (formData.bookingDuration === 'custom' ? Math.max(1, Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24))) * 500 : 500) : 0)).toLocaleString('en-IN')}
-                  </span>
-                </div>
-                {formData.bookingType === 'with-driver' && !isBike && (
-                  <div className="flex justify-between items-center text-xs text-zinc-400">
-                    <span>Driver Charges</span>
-                    <span className="text-amber-400 font-bold">
-                      +₹{(formData.bookingDuration === 'custom' ? Math.max(1, Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24))) * 500 : 500).toLocaleString('en-IN')}
-                    </span>
-                  </div>
-                )}
-                {/* Feedback message for dynamic discount applied */}
-                {formData.bookingDuration === 'custom' && (
-                  <div className="text-[10px] text-emerald-400 font-bold tracking-wide">
-                    {Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) >= 7 ? (
-                      '⭐ Max long-term discount rate auto-applied (7+ Days slab)'
-                    ) : Math.ceil((new Date(formData.endDate) - new Date(formData.startDate)) / (1000 * 60 * 60 * 24)) >= 3 ? (
-                      '⭐ Special multi-day discount rate auto-applied (3-6 Days slab)'
-                    ) : null}
-                  </div>
-                )}
-                <div className="flex justify-between items-center pt-1.5 border-t border-zinc-700">
-                  <span className="text-zinc-400 text-xs font-semibold">Total Estimate</span>
-                  <span className="text-red-500 font-bold text-lg">₹{estimatedPrice.toLocaleString('en-IN')}</span>
-                </div>
-              </div>
-            )}
 
             {/* Submit */}
             <button type="submit" disabled={isSubmitting} className="w-full bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:opacity-70 text-white font-bold py-3 rounded-lg text-sm transition mt-4 cursor-pointer flex items-center justify-center gap-2">

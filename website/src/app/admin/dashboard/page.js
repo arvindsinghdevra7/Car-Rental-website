@@ -51,11 +51,8 @@ export default function DashboardPage() {
         const totalBookings = bookingsData.length;
         const totalCars = carsData.length;
         const pendingBookings = bookingsData.filter(b => b.status === 'pending').length;
-        const totalRevenue = bookingsData
-          .filter(b => b.status === 'confirmed')
-          .reduce((sum, b) => sum + (b.totalPrice || 0), 0);
 
-        setStats({ totalBookings, totalCars, pendingBookings, totalRevenue });
+        setStats({ totalBookings, totalCars, pendingBookings });
         
         // Get recent 5 bookings
         const sorted = [...bookingsData].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -67,8 +64,7 @@ export default function DashboardPage() {
         setStats({
           totalBookings: 0,
           totalCars: 0,
-          pendingBookings: 0,
-          totalRevenue: 0
+          pendingBookings: 0
         });
         setRecentBookings([]);
         setIsLive(false);
@@ -93,7 +89,6 @@ export default function DashboardPage() {
     { title: 'Total Bookings', value: stats.totalBookings, icon: <FaCalendarAlt />, color: 'text-blue-500 bg-blue-500/10 border-blue-500/10' },
     { title: 'Active Fleet', value: stats.totalCars, icon: <FaCar />, color: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/10' },
     { title: 'Pending Approval', value: stats.pendingBookings, icon: <FaClock />, color: 'text-amber-500 bg-amber-500/10 border-amber-500/10' },
-    { title: 'Total Earnings', value: `₹${stats.totalRevenue.toLocaleString('en-IN')}`, icon: <FaRupeeSign />, color: 'text-red-500 bg-red-500/10 border-red-500/10' },
   ];
 
   return (
@@ -160,7 +155,6 @@ export default function DashboardPage() {
                   <th className="pb-3.5 pl-2">Customer</th>
                   <th className="pb-3.5">Vehicle Choice</th>
                   <th className="pb-3.5">Dates Duration</th>
-                  <th className="pb-3.5">Est. Price</th>
                   <th className="pb-3.5 pr-2 text-right">Status</th>
                 </tr>
               </thead>
@@ -183,9 +177,6 @@ export default function DashboardPage() {
                       </td>
                       <td className="py-3.5 text-zinc-400 text-[11px] sm:text-xs">
                         {new Date(b.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} - {new Date(b.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                      </td>
-                      <td className="py-3.5 text-white font-extrabold">
-                        ₹{(b.totalPrice || 0).toLocaleString('en-IN')}
                       </td>
                       <td className="py-3.5 pr-2 text-right">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border ${

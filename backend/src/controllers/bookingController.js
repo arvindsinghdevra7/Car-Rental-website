@@ -27,40 +27,7 @@ const createBooking = async (req, res) => {
     const carDoc = await Car.findById(carId);
     if (!carDoc) return res.status(404).json({ message: 'Car not found' });
 
-    let totalPrice = 0;
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    let days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-
-    // Handle flexible pricing logic
-    if (bookingDuration === '12h') {
-      totalPrice = carDoc.price12Hr || carDoc.pricePerDay * 0.7;
-      if (bookingType === 'with-driver') {
-        totalPrice += 500;
-      }
-    } else if (bookingDuration === '24h') {
-      totalPrice = carDoc.price24Hr || carDoc.pricePerDay;
-      if (bookingType === 'with-driver') {
-        totalPrice += 500;
-      }
-    } else {
-      // Multi-Day Booking (custom duration)
-      if (days <= 0) {
-        days = 1;
-      }
-
-      let dayRate = carDoc.price24Hr || carDoc.pricePerDay;
-      if (days >= 3 && days < 7) {
-        dayRate = carDoc.price3to6Days || carDoc.price24Hr || carDoc.pricePerDay;
-      } else if (days >= 7) {
-        dayRate = carDoc.price7PlusDays || carDoc.price24Hr || carDoc.pricePerDay;
-      }
-
-      totalPrice = days * dayRate;
-      if (bookingType === 'with-driver') {
-        totalPrice += days * 500;
-      }
-    }
+    // No price calculation needed anymore
 
     // Save booking
     const booking = new Booking({
@@ -69,7 +36,7 @@ const createBooking = async (req, res) => {
       customerPhone,
       startDate,
       endDate,
-      totalPrice,
+      totalPrice: 0,
       bookingType: bookingType || 'self-drive',
       bookingDuration: bookingDuration || 'custom',
       pickupTime: pickupTime || '',
@@ -127,10 +94,6 @@ const createBooking = async (req, res) => {
               <td style="padding: 8px 0; font-weight: bold; color: #71717a;">Delivery Address:</td>
               <td style="padding: 8px 0; color: #18181b;">${booking.deliveryAddress}</td>
             </tr>` : ''}
-            <tr style="border-top: 1px solid #f4f4f5;">
-              <td style="padding: 16px 0 8px 0; font-weight: bold; color: #71717a;">Estimated Total:</td>
-              <td style="padding: 16px 0 8px 0; font-size: 18px; font-weight: bold; color: #059669;">₹${booking.totalPrice.toLocaleString('en-IN')}</td>
-            </tr>
           </table>
 
           <div style="margin-top: 24px; padding-top: 16px; border-top: 2px solid #f4f4f5; text-align: center;">

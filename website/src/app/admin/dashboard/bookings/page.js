@@ -204,7 +204,6 @@ export default function BookingsManagerPage() {
                 <th className="py-3 px-4">Vehicle Model</th>
                 <th className="py-3 px-4">Duration & Slot</th>
                 <th className="py-3 px-4">Booking Type</th>
-                <th className="py-3 px-4">Total Price</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -284,11 +283,6 @@ export default function BookingsManagerPage() {
                           </span>
                         )}
                       </div>
-                    </td>
-
-                    {/* Total Price */}
-                    <td className="py-3.5 px-4 font-black text-white text-xs">
-                      ₹{(b.totalPrice || 0).toLocaleString('en-IN')}
                     </td>
 
                     {/* Status */}
