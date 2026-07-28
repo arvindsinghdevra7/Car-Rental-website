@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
 import { useBooking } from '@/context/BookingContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaSearch } from 'react-icons/fa';
 
-
-
 export default function FleetShowroom({ initialVehicles = [] }) {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get('category') || 'All';
+  
   const { openBooking } = useBooking();
   const [dbCars, setDbCars] = useState(initialVehicles);
 
@@ -35,7 +37,7 @@ export default function FleetShowroom({ initialVehicles = [] }) {
   const activeFleet = dbCars;
 
   // Filters State
-  const [category, setCategory] = useState('All');
+  const [category, setCategory] = useState(initialCategory);
   const [transmission, setTransmission] = useState('All');
   const [fuel, setFuel] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');

@@ -1,6 +1,5 @@
 import HeroSection from '@/components/home/HeroSection';
-import FeaturedCars from '@/components/home/FeaturedCars';
-import FeaturedBikes from '@/components/home/FeaturedBikes';
+import ServiceCategories from '@/components/home/ServiceCategories';
 import CarsCta from '@/components/cars/CarsCta';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
@@ -18,28 +17,9 @@ export async function generateMetadata() {
   return buildMetadata(seo, SLUG);
 }
 
-// Fetch live fleet server-side to prevent loading flashes and boost crawls
-async function fetchServerFleet() {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`, { cache: 'no-store' });
-    if (!res.ok) return [];
-    return await res.json();
-  } catch (err) {
-    console.error('Error fetching fleet server-side on Home Page:', err);
-    return [];
-  }
-}
-
 export default async function Home() {
-  // Fetch SEO and fleet concurrently
-  const [seoData, fleet] = await Promise.all([
-    fetchSeoData(SLUG),
-    fetchServerFleet()
-  ]);
-
-  // Filter available cars and bikes for homepage features
-  const availableCars = fleet.filter(c => c.category !== 'Bike' && c.isAvailable).slice(0, 4);
-  const availableBikes = fleet.filter(c => c.category === 'Bike' && c.isAvailable).slice(0, 4);
+  // Fetch SEO data
+  const seoData = await fetchSeoData(SLUG);
 
   return (
     <>
@@ -47,18 +27,12 @@ export default async function Home() {
       <main>
         {/* HeroSection handles booking modal clicks internally */}
         <HeroSection />
+
+        {/* New Service Categories Block */}
+        <ServiceCategories />
         
-        {/* FeaturedCars section rendering with preloaded SSR data */}
-        <FeaturedCars initialCars={availableCars} />
-        
-        {/* Call support CTA underneath Featured Cars */}
-        <CarsCta title="Not sure which car to choose?" />
-        
-        {/* FeaturedBikes section rendering with preloaded SSR data */}
-        <FeaturedBikes initialBikes={availableBikes} />
-        
-        {/* Call support CTA underneath Featured Bikes */}
-        <CarsCta title="Not sure which bike to choose?" />
+        {/* Call expert CTA */}
+        <CarsCta title="Not sure which vehicle to choose? Talk to our expert." />
         
         {/* HowItWorks section rendering */}
         <HowItWorks />
