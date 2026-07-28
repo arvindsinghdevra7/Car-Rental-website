@@ -33,13 +33,14 @@ export default function AdminBlogsPage() {
   // Modal State
   const [showModal, setShowModal] = useState(false);
   const [editingBlog, setEditingBlog] = useState(null); // null = Add Mode
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
     blogTitle: '',
     slug: '',
     subtitle: '',
-    featureImage: '/blog_road_trip.webp',
+    featureImage: '', // Default empty for new upload
     blogContent: '',
     author: 'Parth Rental',
     authorDescription: '',
@@ -116,6 +117,38 @@ export default function AdminBlogsPage() {
     });
   };
 
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const token = localStorage.getItem('token');
+    const uploadData = new FormData();
+    uploadData.append('image', file);
+
+    setUploadingImage(true);
+    setError('');
+
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/upload`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}` 
+        },
+        body: uploadData
+      });
+
+      if (!res.ok) throw new Error('Failed to upload image');
+      const data = await res.json();
+      
+      setFormData(prev => ({ ...prev, featureImage: data.url }));
+    } catch (err) {
+      console.error(err);
+      setError('Failed to upload image. Please try again.');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   const handleEditorChange = (htmlContent) => {
     setFormData((prev) => ({ ...prev, blogContent: htmlContent }));
   };
@@ -126,7 +159,7 @@ export default function AdminBlogsPage() {
       blogTitle: '',
       slug: '',
       subtitle: '',
-      featureImage: '/blog_road_trip.webp',
+      featureImage: '',
       blogContent: '',
       author: 'Parth Rental',
       authorDescription: '',
@@ -515,16 +548,26 @@ export default function AdminBlogsPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Feature Image Asset Path</label>
-                      <input
-                        type="text"
-                        name="featureImage"
-                        value={formData.featureImage}
-                        onChange={handleInputChange}
-                        placeholder="e.g. /blog_road_trip.webp"
-                        required
-                        className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
-                      />
+                      <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Feature Image</label>
+                      <div className="flex items-center gap-3">
+                        {formData.featureImage && (
+                          <img 
+                            src={formData.featureImage} 
+                            alt="Preview" 
+                            className="w-12 h-12 rounded object-cover border border-zinc-700 bg-zinc-900"
+                          />
+                        )}
+                        <div className="flex-grow">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                            disabled={uploadingImage}
+                            className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-1.5 text-xs sm:text-sm text-zinc-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-zinc-800 file:text-white hover:file:bg-zinc-700 focus:outline-none cursor-pointer"
+                          />
+                          {uploadingImage && <p className="text-[9px] text-red-500 font-bold mt-1 tracking-wide">Uploading to Cloudinary...</p>}
+                        </div>
+                      </div>
                     </div>
                   </div>
 

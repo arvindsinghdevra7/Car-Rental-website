@@ -1,5 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
+dotenv.config();
+
 const connectDB = require('./src/config/db');
 const carRoutes = require('./src/routes/carRoutes');
 const authRoutes = require('./src/routes/authRoutes')
@@ -9,10 +11,10 @@ const contactRoutes = require('./src/routes/contactRoutes');
 const seoRoutes = require('./src/routes/seoRoutes');
 const blogRoutes = require('./src/routes/blogRoutes');
 const reviewRoutes = require('./src/routes/reviewRoutes');
+const uploadRoutes = require('./src/routes/uploadRoutes');
 const cors = require('cors');
 
-// .env file load karo
-dotenv.config();
+// Database connect karo
 
 // Database connect karo
 connectDB();
@@ -40,6 +42,7 @@ app.use('/api/contacts', contactRoutes);
 app.use('/api/seo', seoRoutes);
 app.use('/api/blogs', blogRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/upload', uploadRoutes);
 
 // Test route - browser mein check karne ke liye
 app.get('/',(req,res)=>{
