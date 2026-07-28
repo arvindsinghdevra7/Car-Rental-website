@@ -3,24 +3,23 @@
 import { FaCar, FaCalendarAlt, FaKey } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
-// How It Works Steps Data
 const STEPS = [
   {
     id: 1,
-    title: 'Choose Car',
-    description: 'Select your favorite vehicle from our premium fleet of selected cars.',
+    title: 'Choose Car or Tour',
+    description: 'Select your favorite vehicle or a curated day tour package.',
     icon: <FaCar className="text-3xl sm:text-4xl text-red-500" />
   },
   {
     id: 2,
-    title: 'Select Dates',
-    description: 'Pick your check-in and check-out dates easily with our flexible calendar.',
+    title: 'Book & Schedule',
+    description: 'Pick your dates and submit your booking query easily.',
     icon: <FaCalendarAlt className="text-3xl sm:text-4xl text-red-500" />
   },
   {
     id: 3,
-    title: 'Drive Away',
-    description: 'Your car is ready! Grab the keys and begin your ultimate driving journey.',
+    title: 'Enjoy Your Trip',
+    description: 'Your ride is ready! Enjoy the ultimate travel experience in Rajasthan.',
     icon: <FaKey className="text-3xl sm:text-4xl text-red-500" />
   }
 ];

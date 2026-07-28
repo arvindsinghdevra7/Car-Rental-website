@@ -30,6 +30,7 @@ export default function Navbar() {
           <Link href="/about-us" className="hover:text-red-500 transition font-medium">About Us</Link>
           <Link href="/cars" className="hover:text-red-500 transition font-medium">Cars</Link>
           <Link href="/services" className="hover:text-red-500 transition font-medium">Services</Link>
+          <Link href="/tours" className="hover:text-red-500 transition font-medium">Day Tours</Link>
           <Link href="/blog" className="hover:text-red-500 transition font-medium">Blog</Link>
           <Link href="/contact-us" className="hover:text-red-500 transition font-medium">Contact Us</Link>
         </div>
@@ -57,6 +58,7 @@ export default function Navbar() {
           <Link href="/about-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>About Us</Link>
           <Link href="/cars" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Cars</Link>
           <Link href="/services" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Services</Link>
+          <Link href="/tours" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Day Tours</Link>
           <Link href="/blog" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Blog</Link>
           <Link href="/contact-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Contact Us</Link>
           <button

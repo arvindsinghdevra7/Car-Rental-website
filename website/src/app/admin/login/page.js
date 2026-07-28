@@ -46,8 +46,8 @@ export default function AdminLoginPage() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('admin', JSON.stringify(data.user));
 
-      // Redirect to Admin Dashboard page
-      router.push('/admin/dashboard');
+      // Redirect to Admin Bookings page directly
+      router.push('/admin/dashboard/bookings');
 
     } catch (err) {
       setErrorMsg(err.message);

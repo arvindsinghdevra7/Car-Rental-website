@@ -1,12 +1,12 @@
 import HeroSection from '@/components/home/HeroSection';
 import ServiceCategories from '@/components/home/ServiceCategories';
 import WelcomeAbout from '@/components/home/WelcomeAbout';
+import TourPackages from '@/components/home/TourPackages';
 import CarsCta from '@/components/cars/CarsCta';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
 import Faq from '@/components/home/Faq';
-import CallToAction from '@/components/home/CallToAction';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
 
@@ -17,9 +17,23 @@ export async function generateMetadata() {
   return buildMetadata(seo, SLUG);
 }
 
+async function fetchTours() {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tours`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch (err) {
+    console.error('Error fetching tours on homepage:', err);
+    return [];
+  }
+}
+
 export default async function Home() {
-  // Fetch SEO data
-  const seoData = await fetchSeoData(SLUG);
+  // Fetch SEO data and Tours
+  const [seoData, tours] = await Promise.all([
+    fetchSeoData(SLUG),
+    fetchTours()
+  ]);
 
   return (
     <>
@@ -30,6 +44,12 @@ export default async function Home() {
 
         {/* Welcome / About Us Block */}
         <WelcomeAbout />
+        
+        {/* Day Trips & Tour Packages */}
+        <TourPackages tours={tours} />
+
+        {/* Service Categories Block (Choose Your Ride) */}
+        <ServiceCategories />
         
         {/* WhyChooseUs section rendering */}
         <WhyChooseUs />
@@ -42,15 +62,10 @@ export default async function Home() {
         
         {/* Faq section rendering */}
         <Faq />
-
-        {/* New Service Categories Block (Choose Your Ride) */}
-        <ServiceCategories />
         
         {/* Call expert CTA */}
         <CarsCta title="Not sure which vehicle to choose? Talk to our expert." />
         
-        {/* CallToAction section rendering */}
-        <CallToAction />
       </main>
     </>
   );

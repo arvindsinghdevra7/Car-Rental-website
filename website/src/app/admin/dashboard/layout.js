@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaCar, FaCalendarCheck, FaUsers, FaChartLine, FaBars, FaTimes, 
-  FaSignOutAlt, FaTachometerAlt, FaGlobe, FaEnvelope, FaBlog, FaSearch, FaStar, FaShieldAlt, FaUserCheck
+  FaSignOutAlt, FaTachometerAlt, FaGlobe, FaEnvelope, FaBlog, FaSearch, FaStar, FaShieldAlt, FaUserCheck, FaMapMarkedAlt
 } from 'react-icons/fa';
 
 export default function DashboardLayout({ children }) {
@@ -80,9 +80,9 @@ export default function DashboardLayout({ children }) {
   };
 
   const navLinks = [
-    { name: 'Overview', href: '/admin/dashboard', icon: <FaTachometerAlt /> },
     { name: 'Bookings', href: '/admin/dashboard/bookings', icon: <FaCalendarCheck /> },
     { name: 'Vehicles', href: '/admin/dashboard/vehicles', icon: <FaCar /> },
+    { name: 'Tours', href: '/admin/dashboard/tours', icon: <FaMapMarkedAlt /> },
     { name: 'Messages', href: '/admin/dashboard/contacts', icon: <FaEnvelope /> },
     { name: 'Blogs', href: '/admin/dashboard/blogs', icon: <FaBlog /> },
     { name: 'Reviews', href: '/admin/dashboard/reviews', icon: <FaStar /> },

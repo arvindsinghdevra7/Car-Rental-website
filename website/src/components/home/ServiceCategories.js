@@ -67,7 +67,7 @@ export default function ServiceCategories() {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.id}
@@ -78,45 +78,45 @@ export default function ServiceCategories() {
               className="group relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-xl"
             >
               {/* Image Container */}
-              <div className="relative h-60 sm:h-72 w-full bg-zinc-100 overflow-hidden">
+              <div className="relative h-32 sm:h-60 md:h-72 w-full bg-zinc-100 overflow-hidden shrink-0">
                 <Image
                   src={service.image}
                   alt={service.title}
                   fill
                   className={`${service.imageClass} object-center group-hover:scale-110 transition-transform duration-700 ease-in-out`}
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, 33vw"
                 />
                 
                 {/* Icon Badge */}
-                <div className="absolute top-4 left-4 w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg z-10">
-                  <service.icon size={18} />
+                <div className="absolute top-2 sm:top-4 left-2 sm:left-4 w-6 h-6 sm:w-10 sm:h-10 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg z-10 text-[10px] sm:text-base">
+                  <service.icon />
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-6 sm:p-8 relative z-10 bg-white">
-                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 mb-2 group-hover:text-red-600 transition-colors">
+              <div className="p-3 sm:p-6 lg:p-8 relative z-10 bg-white flex flex-col flex-grow">
+                <h3 className="text-xs sm:text-xl md:text-2xl font-black text-zinc-900 mb-1 sm:mb-2 group-hover:text-red-600 transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-sm text-zinc-500 mb-6 line-clamp-2">
+                <p className="hidden sm:block text-xs md:text-sm text-zinc-500 mb-6 line-clamp-2 flex-grow">
                   {service.description}
                 </p>
 
                 {service.action === 'link' ? (
                   <Link 
                     href={service.link}
-                    className="inline-flex items-center justify-between w-full bg-zinc-900 hover:bg-red-600 text-white font-bold py-3 px-5 rounded-xl transition-colors duration-300 group/btn"
+                    className="mt-auto inline-flex items-center justify-between w-full bg-zinc-900 hover:bg-red-600 text-white font-bold py-1.5 px-3 sm:py-3 sm:px-5 rounded-lg sm:rounded-xl transition-colors duration-300 group/btn text-[10px] sm:text-base"
                   >
                     <span>{service.buttonText}</span>
-                    <FaArrowRight className="transform group-hover/btn:translate-x-1 transition-transform" />
+                    <FaArrowRight className="hidden sm:block transform group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 ) : (
                   <Link 
                     href={service.link}
-                    className="inline-flex items-center justify-between w-full bg-zinc-900 hover:bg-red-600 text-white font-bold py-3 px-5 rounded-xl transition-colors duration-300 group/btn"
+                    className="mt-auto inline-flex items-center justify-between w-full bg-zinc-900 hover:bg-red-600 text-white font-bold py-1.5 px-3 sm:py-3 sm:px-5 rounded-lg sm:rounded-xl transition-colors duration-300 group/btn text-[10px] sm:text-base"
                   >
                     <span>{service.buttonText}</span>
-                    <FaArrowRight className="transform group-hover/btn:translate-x-1 transition-transform" />
+                    <FaArrowRight className="hidden sm:block transform group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 )}
               </div>

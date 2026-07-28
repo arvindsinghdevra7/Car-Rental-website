@@ -27,51 +27,15 @@ export async function generateMetadata({ params }) {
   if (dbPost) {
     const pathSlug = `/blog/${dbPost.slug}`;
     
-    // Check if there is a custom SEO override for this specific path in the SEO Manager
+    // Fetch SEO override from SEO Manager
     const customSeo = await fetchSeoData(pathSlug);
-    if (customSeo && customSeo.metaTitle) {
-      return buildMetadata(customSeo, pathSlug);
+    
+    // If not in SEO Manager, we return an empty structure
+    if (!customSeo) {
+      return buildMetadata({ metaTitle: '', metaDescription: '' }, pathSlug);
     }
 
-    // Otherwise, generate metadata using blog-level SEO fields or dynamic fallbacks
-    const title = dbPost.metaTitle || `${dbPost.blogTitle} | Parth Rental Udaipur`;
-    const description = dbPost.metaDescription || dbPost.subtitle || '';
-    const cleanImage = dbPost.featureImage.startsWith('http') ? dbPost.featureImage : `${siteUrl}${dbPost.featureImage}`;
-    const keywords = Array.isArray(dbPost.keywords) && dbPost.keywords.length > 0
-      ? dbPost.keywords.join(', ')
-      : 'car rental Udaipur, self drive car Udaipur, parth car rental, travel Udaipur';
-
-    const robots = {
-      index: dbPost.indexNoindex !== false,
-      follow: dbPost.followNofollow !== false,
-      'max-snippet': -1,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      googleBot: {
-        index: dbPost.indexNoindex !== false,
-        follow: dbPost.followNofollow !== false,
-        'max-snippet': -1,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-      }
-    };
-
-    return {
-      title,
-      description,
-      keywords,
-      robots,
-      alternates: {
-        canonical: `${siteUrl}${pathSlug}`
-      },
-      openGraph: {
-        title,
-        description,
-        type: 'article',
-        publishedTime: dbPost.publishedDate,
-        images: [{ url: cleanImage }]
-      }
-    };
+    return buildMetadata(customSeo, pathSlug);
   }
 
   return {

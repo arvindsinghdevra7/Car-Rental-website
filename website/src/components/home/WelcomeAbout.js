@@ -9,37 +9,37 @@ export default function WelcomeAbout() {
   return (
     <section className="py-16 sm:py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+        <div className="flex flex-row gap-4 sm:gap-8 lg:gap-16 items-center">
           
           {/* Left Column: Text Content */}
-          <div className="w-full lg:w-1/2 space-y-6">
+          <div className="w-1/2 lg:w-1/2 space-y-2 sm:space-y-4 lg:space-y-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h4 className="text-red-600 font-extrabold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                <span className="w-6 h-0.5 bg-red-600 inline-block"></span>
+              <h4 className="text-red-600 font-extrabold uppercase tracking-widest text-[10px] sm:text-xs lg:text-sm mb-1 sm:mb-2 flex items-center gap-1 sm:gap-2">
+                <span className="w-3 sm:w-6 h-0.5 bg-red-600 inline-block"></span>
                 Welcome To
               </h4>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 leading-tight mb-6">
-                Parth Car <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800">Rental</span>
+              <h2 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-zinc-900 leading-tight mb-2 sm:mb-6">
+                Parth Car <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800"><br className="sm:hidden" />Rental</span>
               </h2>
               
-              <div className="space-y-5 text-zinc-500 font-medium leading-relaxed text-sm sm:text-base">
+              <div className="space-y-2 sm:space-y-5 text-zinc-500 font-medium leading-tight sm:leading-relaxed text-[10px] sm:text-sm lg:text-base line-clamp-6 sm:line-clamp-none">
                 <p>
                   <strong className="text-zinc-900">Parth Car Rental</strong> is a self-drive car and bike rental business as well as the best travel agency in Udaipur for travellers, students and locals to explore Rajasthan on their own terms. We have a fleet of more than 50 well-maintained vehicles, ranging from hatchbacks like the Swift to rugged vehicles like the Thar and Ertiga, plus bikes and scooters for short city journeys. In addition to self-drive rental cars in Udaipur, you can also find a good taxi service in Udaipur if you prefer to be driven around. All bookings have documented proof, straightforward pricing and no hidden charges.
                 </p>
-                <p>
+                <p className="hidden sm:block">
                   With 24/7 roadside assistance, fully insured vehicles and 10,000+ happy journeys from our Chittor Road office, you can hire a car for a sightseeing tour of Udaipur from Parth Car Rental, the best Travel Agency in Udaipur.
                 </p>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-4 sm:mt-8">
                 <Link 
                   href="/about-us"
-                  className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 group shadow-lg shadow-red-600/20"
+                  className="inline-flex items-center gap-1 sm:gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-3 sm:py-3 sm:px-8 rounded-full transition-colors duration-300 group shadow-lg shadow-red-600/20 text-[10px] sm:text-base"
                 >
                   Read More
                   <FaAngleRight className="group-hover:translate-x-1 transition-transform" />
@@ -49,13 +49,13 @@ export default function WelcomeAbout() {
           </div>
 
           {/* Right Column: Image Collage */}
-          <div className="w-full lg:w-1/2">
+          <div className="w-1/2 lg:w-1/2">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="grid grid-cols-2 gap-3 sm:gap-4 h-[350px] sm:h-[400px] lg:h-[500px]"
+              className="grid grid-cols-2 gap-2 sm:gap-4 h-[200px] sm:h-[350px] lg:h-[500px]"
             >
               {/* Image 1 (Large left) */}
               <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-zinc-100">
