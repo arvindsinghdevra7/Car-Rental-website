@@ -49,7 +49,7 @@ exports.updateReview = async (req, res) => {
     const updatedReview = await Review.findByIdAndUpdate(
       req.params.id,
       { name, role, carRented, rating, text, isActive },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!updatedReview) return res.status(404).json({ message: 'Review not found' });
     res.status(200).json(updatedReview);

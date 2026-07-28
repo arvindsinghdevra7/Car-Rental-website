@@ -64,11 +64,7 @@ export default function TourPackages({ tours = [] }) {
                 {/* Overlay Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 
-                {/* Duration Badge */}
-                <div className="absolute top-2 sm:top-4 right-2 sm:right-4 bg-white/90 backdrop-blur-sm text-zinc-900 text-[9px] sm:text-xs font-bold px-2 py-1 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5 shadow-lg">
-                  <FaClock className="text-red-600 text-[10px] sm:text-sm" />
-                  {tour.duration}
-                </div>
+
 
                 {/* Title inside Image (Competitor style) */}
                 <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-white">
@@ -84,17 +80,12 @@ export default function TourPackages({ tours = [] }) {
                   {tour.shortDescription}
                 </p>
                 
-                <div className="flex items-center justify-between mt-auto">
-                  <div>
-                    <span className="block text-[8px] sm:text-xs text-zinc-400 uppercase font-bold tracking-wider mb-0.5">Starting From</span>
-                    <span className="text-xs sm:text-xl font-black text-zinc-900">{tour.price}</span>
-                  </div>
-                  
+                <div className="mt-auto">
                   <div 
-                    className="inline-flex items-center gap-1 sm:gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-3 sm:py-2.5 sm:px-6 rounded-lg sm:rounded-xl transition-colors duration-300 group-hover:bg-red-700 shadow-md shadow-red-600/20 text-[10px] sm:text-base"
+                    className="flex justify-center items-center gap-1 sm:gap-2 w-full bg-zinc-100 hover:bg-red-600 text-zinc-900 hover:text-white font-bold py-2 sm:py-3 px-6 rounded-xl transition-all duration-300 shadow-sm text-xs sm:text-base group/btn"
                   >
-                    Details
-                    <FaArrowRight className="hidden sm:block group-hover:translate-x-1 transition-transform text-sm" />
+                    View Details
+                    <FaArrowRight className="hidden sm:block group-hover/btn:translate-x-1 transition-transform text-sm" />
                   </div>
                 </div>
               </div>

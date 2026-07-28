@@ -72,7 +72,7 @@ exports.updateTour = async (req, res) => {
       if (existingSlug) return res.status(400).json({ message: 'Slug already in use by another tour' });
     }
 
-    const updatedTour = await Tour.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const updatedTour = await Tour.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
     res.json(updatedTour);
   } catch (error) {
     console.error('Error updating tour:', error);

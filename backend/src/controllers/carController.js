@@ -38,7 +38,7 @@ const getCarById = async (req, res) => {
 // Car update karo
 const updateCar = async (req, res) => {
   try {
-    const car = await Car.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const car = await Car.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
     res.json(car);
   } catch (error) {
     res.status(400).json({ message: error.message });

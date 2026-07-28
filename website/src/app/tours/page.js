@@ -87,10 +87,7 @@ export default async function ToursPage() {
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-zinc-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
-                          <FaClock className="text-red-600" />
-                          {tour.duration}
-                        </div>
+
                         <div className="absolute bottom-4 left-4 right-4 text-white">
                           <h3 className="text-xl sm:text-2xl font-black leading-tight drop-shadow-md">
                             {tour.title}
@@ -104,15 +101,10 @@ export default async function ToursPage() {
                           {tour.shortDescription}
                         </p>
                         
-                        <div className="flex items-center justify-between mt-auto">
-                          <div>
-                            <span className="block text-[10px] text-zinc-400 uppercase font-bold tracking-wider mb-0.5">Starting From</span>
-                            <span className="text-lg font-black text-zinc-900">{tour.price}</span>
-                          </div>
-                          
-                          <div className="inline-flex items-center gap-2 bg-red-600 text-white font-bold py-2 px-4 rounded-xl transition-colors duration-300 group-hover:bg-red-700 shadow-md text-sm">
-                            Details
-                            <FaArrowRight className="group-hover:translate-x-1 transition-transform text-xs" />
+                        <div className="mt-auto">
+                          <div className="flex justify-center items-center gap-2 w-full bg-zinc-100 hover:bg-red-600 text-zinc-900 hover:text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 shadow-sm text-sm group/btn">
+                            View Details
+                            <FaArrowRight className="group-hover/btn:translate-x-1 transition-transform text-xs" />
                           </div>
                         </div>
                       </div>

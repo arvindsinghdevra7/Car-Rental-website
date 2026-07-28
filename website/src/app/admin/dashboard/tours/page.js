@@ -96,22 +96,14 @@ export default function AdminTours() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-black/40"></div>
-              <div className="absolute top-3 right-3 bg-white/90 text-zinc-900 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
-                <FaClock className="text-red-600" /> {tour.duration}
-              </div>
+
             </div>
             
             <div className="p-5 flex flex-col flex-grow">
               <h3 className="text-lg font-bold text-white mb-2 line-clamp-1">{tour.title}</h3>
               <p className="text-sm text-zinc-400 line-clamp-2 mb-4 flex-grow">{tour.shortDescription}</p>
               
-              <div className="flex items-center justify-between mt-auto">
-                <div>
-                  <span className="block text-[10px] text-zinc-500 uppercase tracking-wider font-bold mb-0.5">Price</span>
-                  <span className="text-red-500 font-bold">{tour.price}</span>
-                </div>
-                
+              <div className="flex items-center justify-end mt-auto">
                 <div className="flex gap-2">
                   <Link
                     href={`/admin/dashboard/tours/edit/${tour._id}`}

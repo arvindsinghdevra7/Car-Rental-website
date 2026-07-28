@@ -78,13 +78,7 @@ export default async function TourDetailsPage({ params }) {
               {tour.title}
             </h1>
             <div className="flex items-center gap-4 text-zinc-300 font-medium">
-              <span className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-md">
-                <FaClock className="text-red-500" />
-                {tour.duration}
-              </span>
-              <span className="bg-white/10 px-4 py-2 rounded-full backdrop-blur-md">
-                Starting from <strong className="text-white ml-1">{tour.price}</strong>
-              </span>
+
             </div>
           </div>
         </div>

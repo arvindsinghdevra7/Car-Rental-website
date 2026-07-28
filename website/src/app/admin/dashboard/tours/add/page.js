@@ -183,14 +183,7 @@ export default function AddTour() {
               <label className="block text-xs font-bold text-zinc-400 uppercase mb-2">Duration *</label>
               <input type="text" name="duration" value={formData.duration} onChange={handleChange} required className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-xl p-3 focus:outline-none" placeholder="e.g. Full Day (8 Hours)" />
             </div>
-            <div>
-              <label className="block text-xs font-bold text-zinc-400 uppercase mb-2">Price *</label>
-              <input type="text" name="price" value={formData.price} onChange={handleChange} required className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-xl p-3 focus:outline-none" placeholder="e.g. ₹2,000" />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-zinc-400 uppercase mb-2">Price Note</label>
-              <input type="text" name="priceNote" value={formData.priceNote} onChange={handleChange} className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-xl p-3 focus:outline-none" placeholder="e.g. Starting price for Sedan" />
-            </div>
+
           </div>
         </div>
 

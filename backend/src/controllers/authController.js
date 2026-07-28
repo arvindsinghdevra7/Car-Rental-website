@@ -72,7 +72,7 @@ const updateAdminType = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { adminType },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-password');
     if (!user) return res.status(404).json({ message: 'Admin not found' });
     res.json(user);

@@ -41,7 +41,7 @@ const updateContactStatus = async (req, res) => {
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!contact) return res.status(404).json({ message: 'Message not found' });
     res.json(contact);
