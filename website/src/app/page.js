@@ -1,11 +1,11 @@
 import HeroSection from '@/components/home/HeroSection';
 import ServiceCategories from '@/components/home/ServiceCategories';
+import WelcomeAbout from '@/components/home/WelcomeAbout';
 import CarsCta from '@/components/cars/CarsCta';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
 import Faq from '@/components/home/Faq';
-import LocationSection from '@/components/home/LocationSection';
 import CallToAction from '@/components/home/CallToAction';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
@@ -28,26 +28,26 @@ export default async function Home() {
         {/* HeroSection handles booking modal clicks internally */}
         <HeroSection />
 
-        {/* New Service Categories Block */}
-        <ServiceCategories />
-        
-        {/* Call expert CTA */}
-        <CarsCta title="Not sure which vehicle to choose? Talk to our expert." />
-        
-        {/* HowItWorks section rendering */}
-        <HowItWorks />
+        {/* Welcome / About Us Block */}
+        <WelcomeAbout />
         
         {/* WhyChooseUs section rendering */}
         <WhyChooseUs />
+        
+        {/* HowItWorks section rendering */}
+        <HowItWorks />
         
         {/* Testimonials section rendering */}
         <Testimonials />
         
         {/* Faq section rendering */}
         <Faq />
+
+        {/* New Service Categories Block (Choose Your Ride) */}
+        <ServiceCategories />
         
-        {/* Location Section Map rendering */}
-        <LocationSection />
+        {/* Call expert CTA */}
+        <CarsCta title="Not sure which vehicle to choose? Talk to our expert." />
         
         {/* CallToAction section rendering */}
         <CallToAction />

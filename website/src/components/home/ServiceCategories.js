@@ -16,6 +16,7 @@ export default function ServiceCategories() {
       description: 'Explore at your own pace with our premium self-drive cars.',
       icon: FaCar,
       image: '/hero-cars.webp',
+      imageClass: 'object-cover',
       link: '/cars?category=Cars',
       action: 'link',
       buttonText: 'View Cars'
@@ -26,6 +27,7 @@ export default function ServiceCategories() {
       description: 'Beat the traffic with our well-maintained two-wheelers.',
       icon: FaMotorcycle,
       image: '/bullet.webp',
+      imageClass: 'object-cover',
       link: '/cars?category=Bike',
       action: 'link',
       buttonText: 'View Bikes'
@@ -36,8 +38,9 @@ export default function ServiceCategories() {
       description: 'Relax and let our professional drivers take you anywhere.',
       icon: FaUserTie,
       image: '/creta.webp',
-      link: '/cars', // Or a contact page, but user requested car page
-      action: 'modal', // User wants them to go to car page, but we can also just open modal for them
+      imageClass: 'object-cover',
+      link: '/cars', 
+      action: 'modal',
       buttonText: 'Book Taxi'
     }
   ];
@@ -75,15 +78,14 @@ export default function ServiceCategories() {
               className="group relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-xl"
             >
               {/* Image Container */}
-              <div className="relative h-48 sm:h-56 w-full bg-zinc-200 overflow-hidden">
+              <div className="relative h-60 sm:h-72 w-full bg-zinc-100 overflow-hidden">
                 <Image
                   src={service.image}
                   alt={service.title}
                   fill
-                  className="object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                  className={`${service.imageClass} object-center group-hover:scale-110 transition-transform duration-700 ease-in-out`}
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80" />
                 
                 {/* Icon Badge */}
                 <div className="absolute top-4 left-4 w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg z-10">

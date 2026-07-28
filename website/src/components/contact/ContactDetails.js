@@ -179,7 +179,7 @@ export default function ContactDetails() {
                   <h4 className="text-sm font-bold text-zinc-900">Phone Contacts</h4>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     <a href="tel:+919352335772" className="hover:text-red-600 transition-colors font-semibold block">+91 9352335772</a>
-                    <a href="tel:+919876543211" className="hover:text-red-600 transition-colors block">+91 98765 43211</a>
+                
                   </p>
                 </div>
               </div>
