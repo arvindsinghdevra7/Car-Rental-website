@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaHome, FaInfoCircle, FaCar, FaConciergeBell, FaBlog, FaPhone, FaShieldAlt, FaFileAlt, FaChevronRight } from 'react-icons/fa';
+import { FaHome, FaInfoCircle, FaCar, FaConciergeBell, FaBlog, FaPhone, FaShieldAlt, FaFileAlt, FaChevronRight, FaMapMarkedAlt } from 'react-icons/fa';
 import { buildMetadata, fetchSeoData } from '@/lib/seoHelper';
 
 export async function generateMetadata() {
@@ -34,10 +34,23 @@ async function fetchCars() {
   }
 }
 
+async function fetchTours() {
+  try {
+    const res = await fetch(`${process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL}/tours`, {
+      next: { revalidate: 3600 }
+    });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch {
+    return [];
+  }
+}
+
 const staticPages = [
   { name: 'Home', href: '/', icon: FaHome, desc: 'Parth Rental - Best Car & Bike Rental in Udaipur' },
   { name: 'About Us', href: '/about-us', icon: FaInfoCircle, desc: 'Our story, mission and the team behind Parth Rental' },
   { name: 'Our Fleet', href: '/cars', icon: FaCar, desc: 'Browse all available self-drive cars, SUVs and bikes' },
+  { name: 'Tours & Excursions', href: '/tours', icon: FaMapMarkedAlt, desc: 'Day trips and tour packages from Udaipur' },
   { name: 'Services', href: '/services', icon: FaConciergeBell, desc: 'Wedding fleet, airport transfers, corporate bookings and more' },
   { name: 'Blog', href: '/blog', icon: FaBlog, desc: 'Travel guides, road trip tips and Udaipur driving guides' },
   { name: 'Contact Us', href: '/contact-us', icon: FaPhone, desc: 'Get in touch with us for bookings and queries' },
@@ -46,12 +59,18 @@ const staticPages = [
 ];
 
 export default async function SitemapPage() {
-  const [blogs, cars] = await Promise.all([fetchBlogs(), fetchCars()]);
+  const [blogs, cars, tours] = await Promise.all([fetchBlogs(), fetchCars(), fetchTours()]);
 
   const carPages = cars.map(car => ({
     name: `${car.brand} ${car.model}`,
     href: `/cars`,
-    desc: `${car.category} · ₹${car.pricePerDay?.toLocaleString('en-IN')}/day · ${car.isAvailable ? 'Available' : 'Unavailable'}`,
+    desc: `${car.category} · ${car.isAvailable ? 'Available' : 'Unavailable'}`,
+  }));
+
+  const tourPages = tours.map(tour => ({
+    name: tour.title,
+    href: `/tours/${tour.slug || tour._id}`,
+    desc: tour.shortDescription,
   }));
 
   const blogPages = blogs.map(blog => ({
@@ -128,6 +147,33 @@ export default async function SitemapPage() {
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition-colors truncate">{car.name}</p>
                       <p className="text-[10px] text-zinc-400 mt-0.5 truncate">{car.desc}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Section 2b: Tours & Excursions */}
+          {tourPages.length > 0 && (
+            <section>
+              <h2 className="text-base font-black uppercase tracking-widest text-zinc-400 mb-5 pb-3 border-b border-zinc-100 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
+                Tours & Excursions ({tourPages.length} packages)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {tourPages.map((tour, i) => (
+                  <Link
+                    key={i}
+                    href={tour.href}
+                    className="flex items-center gap-3 p-3.5 rounded-xl border border-zinc-100 hover:border-red-500/30 hover:bg-red-50/30 transition-all duration-200 group"
+                  >
+                    <div className="w-7 h-7 bg-zinc-100 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-red-600 transition-all duration-200">
+                      <FaMapMarkedAlt size={12} className="text-zinc-500 group-hover:text-white transition-colors" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition-colors truncate">{tour.name}</p>
+                      <p className="text-[10px] text-zinc-400 mt-0.5 truncate">{tour.desc}</p>
                     </div>
                   </Link>
                 ))}

@@ -18,7 +18,11 @@ export function buildMetadata(seo, slug) {
   const title = seo.metaTitle || '';
   const description = seo.metaDescription || '';
   
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com'; // Dynamic base site URL
+  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  // Fallback to real domain if localhost leaks into production builds
+  if (process.env.NODE_ENV === 'production' && siteUrl.includes('localhost')) {
+    siteUrl = 'https://www.parthcarrental.com';
+  }
   
   // Clean slug to prevent double slashes e.g. http://localhost:3000//about-us
   const cleanSlug = slug ? slug.replace(/^\/+/, '') : '';

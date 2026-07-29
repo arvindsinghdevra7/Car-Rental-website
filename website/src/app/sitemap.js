@@ -1,5 +1,8 @@
 export default async function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  if (process.env.NODE_ENV === 'production' && baseUrl.includes('localhost')) {
+    baseUrl = 'https://www.parthcarrental.com';
+  }
   const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
   // Live blogs fetch from database
@@ -20,6 +23,7 @@ export default async function sitemap() {
     { route: '', priority: 1.0, changeFreq: 'daily' },
     { route: '/about-us', priority: 0.9, changeFreq: 'monthly' },
     { route: '/services', priority: 0.8, changeFreq: 'monthly' },
+    { route: '/tours', priority: 0.9, changeFreq: 'weekly' },
     { route: '/cars', priority: 0.9, changeFreq: 'weekly' },
     { route: '/contact-us', priority: 0.7, changeFreq: 'monthly' },
     { route: '/blog', priority: 0.8, changeFreq: 'weekly' },
@@ -42,6 +46,27 @@ export default async function sitemap() {
     priority: 0.6,
   }));
 
-  return [...staticUrls, ...blogUrls];
+  // Fetch tours from database
+  let tours = [];
+  try {
+    const res = await fetch(`${apiUrl}/tours`, {
+      next: { revalidate: 3600 }
+    });
+    if (res.ok) {
+      tours = await res.json();
+    }
+  } catch (err) {
+    console.error('Sitemap: Could not fetch tours from API:', err.message);
+  }
+
+  // Dynamic tour pages from database
+  const tourUrls = tours.map((tour) => ({
+    url: `${baseUrl}/tours/${tour.slug || tour._id}`,
+    lastModified: new Date(tour.updatedAt || tour.createdAt || new Date()),
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  return [...staticUrls, ...blogUrls, ...tourUrls];
 }
 
