@@ -36,7 +36,7 @@ export default async function ToursPage() {
       <main className="bg-[#fbfbfa] min-h-screen text-zinc-900">
         
         {/* Hero Banner */}
-        <div className="relative h-[40vh] sm:h-[50vh] w-full bg-zinc-900">
+        <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] w-full bg-zinc-900">
           <Image
             src="/blog-road-trip.webp"
             alt="Rajasthan Tours"
