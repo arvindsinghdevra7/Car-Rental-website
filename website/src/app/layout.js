@@ -72,7 +72,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -82,7 +81,6 @@ export default function RootLayout({ children }) {
             })(window,document,'script','dataLayer','GTM-TB9J6BC5');
           `}
         </Script>
-      </head>
       <body className={geist.className}>
         <noscript>
           <iframe 

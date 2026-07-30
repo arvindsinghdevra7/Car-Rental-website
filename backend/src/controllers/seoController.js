@@ -19,7 +19,7 @@ const createSeoConfig = async (req, res) => {
       targetSlug,
       metaTitle,
       metaDescription,
-      metaImage: metaImage || '/og-image.png',
+      metaImage: metaImage || '/og-image.jpg',
       keywords: keywords || [],
       indexNoindex: indexNoindex !== false,
       followNofollow: followNofollow !== false,
