@@ -175,8 +175,8 @@ export default function TourPackageForm({ initialData = null, isEdit = false }) 
           <label className="block text-sm font-bold text-zinc-400 mb-2">Hero Image</label>
           <div className="flex items-start gap-4">
             {formData.heroImage ? (
-              <div className="relative w-48 h-32 rounded-xl overflow-hidden border border-zinc-700">
-                <Image src={formData.heroImage} alt="Hero" fill className="object-cover" />
+              <div className="relative w-48 h-32 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-900">
+                <Image src={formData.heroImage} alt="Hero" fill className="object-contain" />
                 <button 
                   type="button"
                   onClick={() => setFormData({...formData, heroImage: ''})}
@@ -262,8 +262,8 @@ export default function TourPackageForm({ initialData = null, isEdit = false }) 
               <div>
                 <label className="block text-xs font-bold text-zinc-400 mb-1">Image</label>
                 {place.image ? (
-                  <div className="relative w-full h-40 rounded-lg overflow-hidden border border-zinc-700">
-                    <Image src={place.image} alt="Place" fill className="object-cover" />
+                  <div className="relative w-full h-40 rounded-lg overflow-hidden border border-zinc-700 bg-zinc-900">
+                    <Image src={place.image} alt="Place" fill className="object-contain" />
                     <button 
                       type="button"
                       onClick={() => handlePlaceChange(index, 'image', '')}

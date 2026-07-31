@@ -51,13 +51,15 @@ export default async function TourPackagesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {tourPackagesData.map((pkg) => (
             <div key={pkg._id || pkg.slug} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col border border-zinc-100">
-              <div className="relative h-56 sm:h-64 w-full group overflow-hidden">
+              <div className="relative w-full group overflow-hidden bg-zinc-50 border-b border-zinc-100">
                 <Image
                   src={pkg.heroImage}
                   alt={pkg.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  style={{ width: '100%', height: 'auto', maxHeight: '350px' }}
+                  className="object-contain group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="p-6 flex flex-col flex-grow">

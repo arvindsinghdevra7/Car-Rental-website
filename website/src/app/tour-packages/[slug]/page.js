@@ -43,7 +43,7 @@ export default async function TourPackageDetailsPage({ params }) {
           src={pkg.heroImage}
           alt={pkg.title}
           fill
-          className="object-cover opacity-60"
+          className="object-contain opacity-80"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/40 to-transparent" />
@@ -80,13 +80,15 @@ export default async function TourPackageDetailsPage({ params }) {
               {pkg.places.map((place, idx) => (
                 <div key={idx} className="flex flex-col bg-white sm:bg-transparent rounded-xl sm:rounded-none overflow-hidden sm:overflow-visible shadow-sm sm:shadow-none border border-zinc-100 sm:border-none">
                   {/* Image */}
-                  <div className="relative w-full aspect-[4/3] mb-4 sm:mb-6 overflow-hidden sm:rounded-lg">
+                  <div className="relative w-full mb-4 sm:mb-6 overflow-hidden sm:rounded-lg bg-zinc-50">
                     <Image
                       src={place.image}
                       alt={place.title}
-                      fill
-                      className="object-cover hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      width={0}
+                      height={0}
+                      sizes="100vw"
+                      style={{ width: '100%', height: 'auto', maxHeight: '450px' }}
+                      className="object-contain hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   
