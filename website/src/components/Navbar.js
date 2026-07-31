@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useBooking } from '@/context/BookingContext';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileToursOpen, setMobileToursOpen] = useState(false);
+  const [mobilePackagesOpen, setMobilePackagesOpen] = useState(false);
   const { openBooking } = useBooking();
 
   const tourLinks = [
@@ -18,6 +19,23 @@ export default function Navbar() {
     { name: 'Chittorgarh Tour', slug: '/tours/chittorgarh-day-tour' },
     { name: 'Shrinathji-Tour', slug: '/tours/nathdwara-haldighati-tour' },
   ];
+
+  const [tourPackageLinks, setTourPackageLinks] = useState([]);
+
+  useEffect(() => {
+    const fetchPackages = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages`);
+        if (res.ok) {
+          const data = await res.json();
+          setTourPackageLinks(data.map(pkg => ({ name: pkg.title, slug: `/tour-packages/${pkg.slug}` })));
+        }
+      } catch (err) {
+        console.error("Failed to fetch tour packages", err);
+      }
+    };
+    fetchPackages();
+  }, []);
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 text-white px-6 py-5">
@@ -49,6 +67,20 @@ export default function Navbar() {
             {/* Desktop Dropdown */}
             <div className="absolute top-full left-0 mt-0 w-60 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2 border border-zinc-100 overflow-hidden text-zinc-800">
               {tourLinks.map((tour, idx) => (
+                <Link key={idx} href={tour.slug} className="px-4 py-2 hover:bg-red-50 hover:text-red-600 transition text-sm font-medium flex items-center gap-2">
+                  <span className="text-red-500 text-[10px]">➤</span> {tour.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="relative group py-4">
+            <Link href="/tour-packages" className="hover:text-red-500 transition font-medium flex items-center gap-1">
+              Tour Packages
+              <span className="text-[10px] opacity-70 group-hover:rotate-180 transition-transform">▼</span>
+            </Link>
+            {/* Desktop Dropdown */}
+            <div className="absolute top-full left-0 mt-0 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2 border border-zinc-100 overflow-hidden text-zinc-800">
+              {tourPackageLinks.map((tour, idx) => (
                 <Link key={idx} href={tour.slug} className="px-4 py-2 hover:bg-red-50 hover:text-red-600 transition text-sm font-medium flex items-center gap-2">
                   <span className="text-red-500 text-[10px]">➤</span> {tour.name}
                 </Link>
@@ -95,6 +127,26 @@ export default function Navbar() {
             {mobileToursOpen && (
               <div className="flex flex-col gap-3 mt-3 pl-4 border-l-2 border-red-600/50 py-1">
                 {tourLinks.map((tour, idx) => (
+                  <Link key={idx} href={tour.slug} className="hover:text-red-500 text-sm flex items-center gap-2 text-zinc-300" onClick={() => setMenuOpen(false)}>
+                    <span className="text-red-500 text-[10px]">➤</span> {tour.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col">
+            <div className="flex justify-between items-center">
+              <Link href="/tour-packages" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Tour Packages</Link>
+              <button 
+                onClick={() => setMobilePackagesOpen(!mobilePackagesOpen)}
+                className="px-4 py-1 text-xs bg-zinc-800 rounded text-zinc-300 hover:text-white"
+              >
+                {mobilePackagesOpen ? '▲' : '▼'}
+              </button>
+            </div>
+            {mobilePackagesOpen && (
+              <div className="flex flex-col gap-3 mt-3 pl-4 border-l-2 border-red-600/50 py-1">
+                {tourPackageLinks.map((tour, idx) => (
                   <Link key={idx} href={tour.slug} className="hover:text-red-500 text-sm flex items-center gap-2 text-zinc-300" onClick={() => setMenuOpen(false)}>
                     <span className="text-red-500 text-[10px]">➤</span> {tour.name}
                   </Link>

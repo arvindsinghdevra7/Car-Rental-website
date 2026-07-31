@@ -12,6 +12,7 @@ const seoRoutes = require('./src/routes/seoRoutes');
 const blogRoutes = require('./src/routes/blogRoutes');
 const reviewRoutes = require('./src/routes/reviewRoutes');
 const uploadRoutes = require('./src/routes/uploadRoutes');
+const tourPackageRoutes = require('./src/routes/tourPackageRoutes');
 const tourRoutes = require('./src/routes/tourRoutes');
 const cors = require('cors');
 
@@ -44,6 +45,7 @@ app.use('/api/seo', seoRoutes);
 app.use('/api/blogs', blogRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/tour-packages', tourPackageRoutes);
 app.use('/api/tours', tourRoutes);
 
 // Test route - browser mein check karne ke liye
