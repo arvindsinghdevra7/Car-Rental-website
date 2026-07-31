@@ -4,6 +4,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Tour Packages | Parth Car Rental',
   description: 'Find the best places to visit in Rajasthan, specifically around Udaipur, with our premium tour packages and Luxury car rentals in Udaipur.',
+  alternates: {
+    canonical: 'https://www.parthcarrental.com/tour-packages',
+  },
 };
 
 async function fetchTourPackages() {

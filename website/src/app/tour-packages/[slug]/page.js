@@ -11,7 +11,10 @@ export async function generateMetadata({ params }) {
     const pkg = await res.json();
     return {
       title: `${pkg.title} | Parth Car Rental`,
-      description: pkg.shortDescription
+      description: pkg.shortDescription,
+      alternates: {
+        canonical: `https://www.parthcarrental.com/tour-packages/${resolvedParams.slug}`
+      }
     };
   } catch (err) {
     return { title: 'Tour Package' };
