@@ -42,7 +42,7 @@ export default function OurStory() {
             
             <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-zinc-900">
               Providing Luxury Drives <br className="hidden sm:inline" />
-              <span className="text-red-600">Since 2025</span>
+              <span className="text-red-600">Since 2026</span>
             </h2>
             
             <p className="text-zinc-600 leading-relaxed text-sm sm:text-base max-w-xl mx-auto lg:mx-0">

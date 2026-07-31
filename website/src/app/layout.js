@@ -9,7 +9,6 @@ const geist = Geist({ subsets: ["latin"] });
 export const metadata = {
   title: {
     default: 'Parth Car Rental | Self Drive Cars & Bikes in Udaipur',
-    template: '%s | Parth Car Rental',
   },
   description: 'Premium self-drive car and bike rental in Udaipur. Book Mahindra Thar, Creta, Swift, Bullet, Activa at affordable rates. 24/7 roadside support.',
   keywords: ['car rental Udaipur', 'self drive car Udaipur', 'bike rental Udaipur', 'Thar rental Udaipur', 'Parth Car Rental'],

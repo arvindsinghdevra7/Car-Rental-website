@@ -15,7 +15,7 @@ const seoDataSchema = new mongoose.Schema({
   },
   metaImage: {
     type: String,
-    default: '/og-image.png' // Default social sharing image path
+    default: '/og-image.jpg' // Default social sharing image path
   },
   keywords: {
     type: [String],

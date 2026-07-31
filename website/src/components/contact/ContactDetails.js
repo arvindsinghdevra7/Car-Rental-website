@@ -100,12 +100,11 @@ export default function ContactDetails() {
                       required
                       value={formState.phone}
                       onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                      placeholder="e.g. +91 9352335772"
+                      placeholder="e.g. +91 93523 35772"
                       className="w-full bg-zinc-50 border border-zinc-200 focus:border-red-600 focus:outline-none rounded-xl px-4 py-3 text-sm transition-all duration-200"
                     />
                   </div>
                 </div>
-
                 {/* Email Field */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-zinc-700 uppercase tracking-wide">Email Address</label>
@@ -178,7 +177,7 @@ export default function ContactDetails() {
                 <div>
                   <h4 className="text-sm font-bold text-zinc-900">Phone Contacts</h4>
                   <p className="text-xs text-zinc-500 mt-0.5">
-                    <a href="tel:+919352335772" className="hover:text-red-600 transition-colors font-semibold block">+91 9352335772</a>
+                    <a href="tel:+919352335772" className="hover:text-red-600 transition-colors font-semibold block">+91 93523 35772</a>
                 
                   </p>
                 </div>

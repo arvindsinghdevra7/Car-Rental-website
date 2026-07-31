@@ -1,6 +1,5 @@
 import CarsHero from '@/components/cars/CarsHero';
 import FleetShowroom from '@/components/cars/FleetShowroom';
-import { Suspense } from 'react';
 import CarsCta from '@/components/cars/CarsCta';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
@@ -42,9 +41,7 @@ export default async function CarsPage() {
         <CarsHero />
 
         {/* SECTION 2: Interactive Filters & Fleet Grid with preloaded data */}
-        <Suspense fallback={<div className="py-20 text-center font-bold text-zinc-500">Loading Fleet...</div>}>
-          <FleetShowroom initialVehicles={fleet} />
-        </Suspense>
+        <FleetShowroom initialVehicles={fleet} />
 
         {/* SECTION 3: Bottom Call to Action Guidance */}
         <CarsCta />

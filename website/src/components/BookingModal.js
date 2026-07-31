@@ -201,7 +201,7 @@ export default function BookingModal() {
             {/* Phone */}
             <div>
               <label className="block text-zinc-400 text-xs font-semibold uppercase mb-1.5">Phone Number</label>
-              <input type="tel" name="customerPhone" value={formData.customerPhone} onChange={handleChange} placeholder="e.g. +91 9352335772" required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition" />
+              <input type="tel" name="customerPhone" value={formData.customerPhone} onChange={handleChange} placeholder="e.g. +91 93523 35772" required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-sm focus:outline-none transition" />
             </div>
 
             {/* Vehicle Type Toggle */}

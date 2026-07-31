@@ -12,12 +12,10 @@ export default function Navbar() {
 
   const tourLinks = [
     { name: 'Udaipur Tour', slug: '/tours/udaipur-local-sightseeing' },
-    { name: 'Ranakpur Tour', slug: '/tours/kumbhalgarh-ranakpur-day-tour' },
-    { name: 'Kumbhalgarh Tour', slug: '/tours/kumbhalgarh-ranakpur-day-tour' },
-    { name: 'Nathdwara Haldighati Tour', slug: '/tours/nathdwara-haldighati-tour' },
+    { name: 'Kumbhalgarh & Ranakpur Tour', slug: '/tours/kumbhalgarh-ranakpur-day-tour' },
+    { name: 'Nathdwara & Haldighati Tour', slug: '/tours/nathdwara-haldighati-tour' },
     { name: 'Mount Abu Tour', slug: '/tours/mount-abu-day-tour' },
     { name: 'Chittorgarh Tour', slug: '/tours/chittorgarh-day-tour' },
-    { name: 'Shrinathji-Tour', slug: '/tours/nathdwara-haldighati-tour' },
   ];
 
   const [tourPackageLinks, setTourPackageLinks] = useState([]);
@@ -109,7 +107,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-4 mt-4 px-4 pb-4 bg-zinc-950/95 backdrop-blur border border-zinc-800 rounded-xl">
+        <div className="md:hidden flex flex-col gap-4 mt-4 p-5 bg-zinc-950/95 backdrop-blur border border-zinc-800 rounded-xl">
           <Link href="/" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/about-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>About Us</Link>
           <Link href="/cars" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Cars</Link>

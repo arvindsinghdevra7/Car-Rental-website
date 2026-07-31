@@ -1,37 +1,29 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, animate } from 'framer-motion';
 
 // Helper CountUp component
 function CountUp({ to, duration = 2, suffix = "" }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
     const end = parseInt(to, 10);
-    if (start === end) return;
+    if (end === 0) return;
 
-    // Determine interval step time based on target number
-    const totalMiliseconds = duration * 1000;
-    let incrementTime = Math.abs(Math.floor(totalMiliseconds / end));
-    
-    // Safety boundaries to keep UI fluid
-    if (incrementTime < 16) incrementTime = 16; 
+    const controls = animate(0, end, {
+      duration: duration,
+      ease: "easeOut",
+      onUpdate: (value) => {
+        setCount(Math.round(value));
+      },
+    });
 
-    const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= end) {
-        clearInterval(timer);
-      }
-    }, incrementTime);
-
-    return () => clearInterval(timer);
+    return () => controls.stop();
   }, [isInView, to, duration]);
 
   return <span ref={ref}>{count}{suffix}</span>;
@@ -40,7 +32,7 @@ function CountUp({ to, duration = 2, suffix = "" }) {
 const STATS = [
   { id: 1, value: 50, suffix: '+', label: 'Premium Fleet Cars', desc: 'Top specification luxury SUVs and hatchbacks.' },
   { id: 2, value: 10, suffix: 'k+', label: 'Happy Customers', desc: 'Trips completed with smiles across Rajasthan.' },
-  { id: 3, value: 5, suffix: '+', label: 'Years of Trust', desc: 'Providing top-quality rentals since 2020.' },
+  { id: 3, value: 1, suffix: '+', label: 'Year of Trust', desc: 'Providing top-quality rentals since 2026.' },
   { id: 4, value: 100, suffix: '%', label: 'Safety Rating', desc: 'Fully sanitized, fully insured vehicles.' }
 ];
 
