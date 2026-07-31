@@ -24,6 +24,7 @@ export default async function sitemap() {
     { route: '/about-us', priority: 0.9, changeFreq: 'monthly' },
     { route: '/services', priority: 0.8, changeFreq: 'monthly' },
     { route: '/tours', priority: 0.9, changeFreq: 'weekly' },
+    { route: '/tour-packages', priority: 0.9, changeFreq: 'weekly' },
     { route: '/cars', priority: 0.9, changeFreq: 'weekly' },
     { route: '/contact-us', priority: 0.7, changeFreq: 'monthly' },
     { route: '/blog', priority: 0.8, changeFreq: 'weekly' },
@@ -67,6 +68,27 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  return [...staticUrls, ...blogUrls, ...tourUrls];
+  // Fetch tour packages from database
+  let tourPackages = [];
+  try {
+    const res = await fetch(`${apiUrl}/tour-packages`, {
+      next: { revalidate: 3600 }
+    });
+    if (res.ok) {
+      tourPackages = await res.json();
+    }
+  } catch (err) {
+    console.error('Sitemap: Could not fetch tour packages from API:', err.message);
+  }
+
+  // Dynamic tour package pages from database
+  const tourPackageUrls = tourPackages.map((pkg) => ({
+    url: `${baseUrl}/tour-packages/${pkg.slug || pkg._id}`,
+    lastModified: new Date(pkg.updatedAt || pkg.createdAt || new Date()),
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  return [...staticUrls, ...blogUrls, ...tourUrls, ...tourPackageUrls];
 }
 

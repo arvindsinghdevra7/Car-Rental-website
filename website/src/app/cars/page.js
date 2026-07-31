@@ -23,7 +23,10 @@ async function fetchServerFleet() {
   }
 }
 
-export default async function CarsPage() {
+export default async function CarsPage({ searchParams }) {
+  const resolvedSearchParams = await searchParams;
+  const categoryParam = resolvedSearchParams?.category || 'All';
+
   // Fetch SEO configuration and live fleet concurrently
   const [seoData, fleet] = await Promise.all([
     fetchSeoData(SLUG),
@@ -41,7 +44,7 @@ export default async function CarsPage() {
         <CarsHero />
 
         {/* SECTION 2: Interactive Filters & Fleet Grid with preloaded data */}
-        <FleetShowroom initialVehicles={fleet} />
+        <FleetShowroom initialVehicles={fleet} initialCategoryProp={categoryParam} />
 
         {/* SECTION 3: Bottom Call to Action Guidance */}
         <CarsCta />
