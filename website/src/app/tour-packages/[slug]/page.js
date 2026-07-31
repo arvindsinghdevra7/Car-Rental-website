@@ -43,7 +43,7 @@ export default async function TourPackageDetailsPage({ params }) {
           src={pkg.heroImage}
           alt={pkg.title}
           fill
-          className="object-contain opacity-80"
+          className="object-cover opacity-60"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/40 to-transparent" />
