@@ -13,10 +13,10 @@ export async function fetchSeoData(slug) {
 }
 
 export function buildMetadata(seo, slug) {
-  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com';
   // Fallback to real domain if localhost leaks into production builds
   if (process.env.NODE_ENV === 'production' && siteUrl.includes('localhost')) {
-    siteUrl = 'https://www.parthcarrental.com';
+    siteUrl = 'https://parthcarrental.com';
   }
   
   // Clean slug to prevent double slashes e.g. http://localhost:3000//about-us

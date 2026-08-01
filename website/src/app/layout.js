@@ -12,12 +12,12 @@ export const metadata = {
   },
   description: 'Premium self-drive car and bike rental in Udaipur. Book Mahindra Thar, Creta, Swift, Bullet, Activa at affordable rates. 24/7 roadside support.',
   keywords: ['car rental Udaipur', 'self drive car Udaipur', 'bike rental Udaipur', 'Thar rental Udaipur', 'Parth Car Rental'],
-  authors: [{ name: 'Parth Car Rental', url: 'https://www.parthcarrental.com' }],
+  authors: [{ name: 'Parth Car Rental', url: 'https://parthcarrental.com' }],
   creator: 'Parth Car Rental',
   metadataBase: new URL(
     (process.env.NODE_ENV === 'production' && (process.env.NEXT_PUBLIC_SITE_URL || '').includes('localhost'))
-      ? 'https://www.parthcarrental.com'
-      : (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com')
+      ? 'https://parthcarrental.com'
+      : (process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com')
   ),
 
   // Open Graph - WhatsApp, Facebook, LinkedIn preview

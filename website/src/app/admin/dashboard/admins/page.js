@@ -279,7 +279,7 @@ export default function ManageAdmins() {
                 
                 <div>
                   <label className="block text-zinc-400 text-xs font-bold uppercase tracking-wider mb-1.5">Email Address</label>
-                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none" placeholder="e.g. ramesh@parthrental.com" />
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} required className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none" placeholder="e.g. [EMAIL_ADDRESS]" />
                 </div>
 
                 <div>

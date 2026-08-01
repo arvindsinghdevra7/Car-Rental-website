@@ -66,7 +66,7 @@ export default function PrivacyPolicyClient() {
           className="bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-zinc-100 p-8 sm:p-12"
         >
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-10">
-            At <strong className="text-zinc-900">Parth Rental</strong>, accessible from <a href="https://parthrental.com" className="text-red-600 hover:underline">parthrental.com</a>, one of our main priorities is the privacy of our visitors and customers. This Privacy Policy document contains types of information that is collected and recorded by Parth Rental and how we use it. If you have additional questions, please do not hesitate to contact us.
+            At <strong className="text-zinc-900">Parth Car Rental</strong>, accessible from <a href="https://parthcarrental.com" className="text-red-600 hover:underline">parthcarrental.com</a>, one of our main priorities is the privacy of our visitors and customers. This Privacy Policy document contains types of information that is collected and recorded by Parth Rental and how we use it. If you have additional questions, please do not hesitate to contact us.
           </p>
 
           <div className="grid md:grid-cols-2 gap-10">

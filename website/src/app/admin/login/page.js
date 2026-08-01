@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="e.g. admin@parthrental.com"
+                placeholder="e.g. [EMAIL_ADDRESS]"
                 required
                 className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none transition-all placeholder-zinc-600"
               />

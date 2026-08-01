@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
       title: `${pkg.title} | Parth Car Rental`,
       description: pkg.shortDescription,
       alternates: {
-        canonical: `https://www.parthcarrental.com/tour-packages/${resolvedParams.slug}`
+        canonical: `https://parthcarrental.com/tour-packages/${resolvedParams.slug}`
       }
     };
   } catch (err) {
