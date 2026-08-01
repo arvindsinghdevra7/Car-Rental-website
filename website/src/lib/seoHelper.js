@@ -13,11 +13,6 @@ export async function fetchSeoData(slug) {
 }
 
 export function buildMetadata(seo, slug) {
-  if (!seo) return {};
-
-  const title = seo.metaTitle || '';
-  const description = seo.metaDescription || '';
-  
   let siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
   // Fallback to real domain if localhost leaks into production builds
   if (process.env.NODE_ENV === 'production' && siteUrl.includes('localhost')) {
@@ -27,6 +22,17 @@ export function buildMetadata(seo, slug) {
   // Clean slug to prevent double slashes e.g. http://localhost:3000//about-us
   const cleanSlug = slug ? slug.replace(/^\/+/, '') : '';
   const canonicalUrl = cleanSlug ? `${siteUrl}/${cleanSlug}` : `${siteUrl}/`;
+
+  if (!seo) {
+    return {
+      alternates: {
+        canonical: canonicalUrl,
+      }
+    };
+  }
+
+  const title = seo.metaTitle || '';
+  const description = seo.metaDescription || '';
   
   const keywords = Array.isArray(seo.keywords) ? seo.keywords.join(', ') : seo.keywords || '';
 
