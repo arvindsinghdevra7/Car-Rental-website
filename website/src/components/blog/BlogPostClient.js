@@ -202,6 +202,7 @@ export default function BlogPostClient({ post }) {
                     </div>
                   )}
                 </>
+              )}
             </div>
 
             {/* FAQs Section */}
