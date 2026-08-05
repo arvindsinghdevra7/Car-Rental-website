@@ -66,7 +66,7 @@ export default function BlogPostClient({ post }) {
     <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
       
       {/* 1. HERO COVER BANNER */}
-      <section className="relative h-[50vh] sm:h-[65vh] flex items-end bg-zinc-950 text-white overflow-hidden">
+      <section className="relative h-[65vh] sm:h-[80vh] flex flex-col justify-center bg-zinc-950 text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={post.image}
@@ -79,10 +79,8 @@ export default function BlogPostClient({ post }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#fbfbfa] via-zinc-950/65 to-black/35"></div>
         </div>
 
-        {/* Title details */}
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-16 sm:pb-24 relative z-10 flex flex-col items-start justify-end space-y-4">
-
-
+        {/* Title vertically centered */}
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 relative z-10">
           <motion.h1 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,22 +89,27 @@ export default function BlogPostClient({ post }) {
           >
             {post.title}
           </motion.h1>
+        </div>
 
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.15 }}
-            className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-zinc-200 font-semibold"
-          >
-            <span className="flex items-center gap-2">
-              <FaCalendarAlt className="text-red-500" />
-              {post.date}
-            </span>
-            <span className="flex items-center gap-2">
-              <FaClock className="text-red-500" />
-              {post.readTime}
-            </span>
-          </motion.div>
+        {/* Date and time positioned at the bottom left */}
+        <div className="absolute bottom-12 sm:bottom-16 left-0 w-full z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.15 }}
+              className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-zinc-200 font-semibold"
+            >
+              <span className="flex items-center gap-2">
+                <FaCalendarAlt className="text-red-500" />
+                {post.date}
+              </span>
+              <span className="flex items-center gap-2">
+                <FaClock className="text-red-500" />
+                {post.readTime}
+              </span>
+            </motion.div>
+          </div>
         </div>
       </section>
 

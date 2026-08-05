@@ -27,12 +27,16 @@ export async function generateMetadata({ params }) {
   if (dbPost) {
     const pathSlug = `/blog/${dbPost.slug}`;
     
-    // Fetch SEO override from SEO Manager
+    // Fetch SEO override from SEO Manager (if any)
     const customSeo = await fetchSeoData(pathSlug);
     
-    // If not in SEO Manager, we return an empty structure
+    // If not in SEO Manager, fall back to Blog's own SEO fields
     if (!customSeo) {
-      return buildMetadata({ metaTitle: '', metaDescription: '' }, pathSlug);
+      return buildMetadata({ 
+        metaTitle: dbPost.metaTitle || dbPost.blogTitle, 
+        metaDescription: dbPost.metaDescription || dbPost.introduction || '',
+        keywordsInput: dbPost.keywordsInput || ''
+      }, pathSlug);
     }
 
     return buildMetadata(customSeo, pathSlug);
