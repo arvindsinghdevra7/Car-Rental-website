@@ -172,6 +172,7 @@ export default function BlogPostClient({ post }) {
             <div className="prose prose-zinc max-w-none">
               {post.blogContent ? (
                 <div 
+                  key={processedContent.length}
                   dangerouslySetInnerHTML={{ __html: processedContent }} 
                   className="styled-blog-content text-zinc-800 leading-relaxed text-sm sm:text-base space-y-4"
                 />
