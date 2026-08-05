@@ -52,7 +52,8 @@ export default function AdminBlogsPage() {
     metaDescription: '',
     keywordsInput: '',
     indexNoindex: true,
-    followNofollow: true
+    followNofollow: true,
+    faqs: []
   });
 
   const fetchBlogs = async () => {
@@ -153,6 +154,29 @@ export default function AdminBlogsPage() {
     setFormData((prev) => ({ ...prev, blogContent: htmlContent }));
   };
 
+  const handleAddFaq = () => {
+    setFormData((prev) => ({
+      ...prev,
+      faqs: [...(prev.faqs || []), { question: '', answer: '' }]
+    }));
+  };
+
+  const handleRemoveFaq = (index) => {
+    setFormData((prev) => {
+      const newFaqs = [...prev.faqs];
+      newFaqs.splice(index, 1);
+      return { ...prev, faqs: newFaqs };
+    });
+  };
+
+  const handleFaqChange = (index, field, value) => {
+    setFormData((prev) => {
+      const newFaqs = [...prev.faqs];
+      newFaqs[index] = { ...newFaqs[index], [field]: value };
+      return { ...prev, faqs: newFaqs };
+    });
+  };
+
   const handleOpenAddModal = () => {
     setEditingBlog(null);
     setFormData({
@@ -195,7 +219,8 @@ export default function AdminBlogsPage() {
       metaDescription: blog.metaDescription || '',
       keywordsInput: Array.isArray(blog.keywords) ? blog.keywords.join(', ') : '',
       indexNoindex: blog.indexNoindex !== false,
-      followNofollow: blog.followNofollow !== false
+      followNofollow: blog.followNofollow !== false,
+      faqs: blog.faqs || []
     });
     setError('');
     setShowModal(true);
@@ -257,7 +282,11 @@ export default function AdminBlogsPage() {
       metaDescription: formData.metaDescription.trim(),
       keywords: keywordsArray,
       indexNoindex: formData.indexNoindex,
-      followNofollow: formData.followNofollow
+      followNofollow: formData.followNofollow,
+      faqs: (formData.faqs || []).filter(f => f.question.trim() !== '' && f.answer.trim() !== '').map(f => ({
+        question: f.question.trim(),
+        answer: f.answer.trim()
+      }))
     };
 
     try {
@@ -734,6 +763,59 @@ export default function AdminBlogsPage() {
                         onChange={handleEditorChange}
                         placeholder="Start writing the rich HTML layout of your blog post details..."
                       />
+                    </div>
+                  </div>
+
+                  {/* Frequently Asked Questions */}
+                  <div className="bg-zinc-950/60 p-4 rounded-xl border border-zinc-850 space-y-4">
+                    <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+                      <h4 className="text-zinc-200 text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                        ❓ Frequently Asked Questions
+                      </h4>
+                      <button
+                        type="button"
+                        onClick={handleAddFaq}
+                        className="bg-zinc-800 hover:bg-zinc-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition"
+                      >
+                        <FaPlus size={10} /> Add FAQ
+                      </button>
+                    </div>
+                    <div className="space-y-4">
+                      {formData.faqs && formData.faqs.map((faq, index) => (
+                        <div key={index} className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 space-y-3 relative">
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFaq(index)}
+                            className="absolute top-2 right-2 text-zinc-500 hover:text-red-500 p-1"
+                            title="Remove FAQ"
+                          >
+                            <FaTrash size={12} />
+                          </button>
+                          <div>
+                            <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Question</label>
+                            <input
+                              type="text"
+                              value={faq.question}
+                              onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
+                              placeholder="e.g. Is the car sanitized?"
+                              className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none pr-8"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-zinc-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">Answer</label>
+                            <textarea
+                              rows={2}
+                              value={faq.answer}
+                              onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
+                              placeholder="e.g. Yes, all our cars are properly sanitized before every trip."
+                              className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none resize-none"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                      {(!formData.faqs || formData.faqs.length === 0) && (
+                        <p className="text-zinc-500 text-xs text-center py-4">No FAQs added yet.</p>
+                      )}
                     </div>
                   </div>
 

@@ -15,6 +15,7 @@ export default function EditTourPackage() {
       try {
         const token = localStorage.getItem('token');
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages/id/${id}`, {
+          cache: 'no-store',
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {

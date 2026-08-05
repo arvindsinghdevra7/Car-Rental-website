@@ -13,6 +13,7 @@ import {
   FaCar, 
   FaUserCircle 
 } from 'react-icons/fa';
+import BlogFaq from '@/components/blog/BlogFaq';
 
 export default function BlogPostClient({ post }) {
   const [headings, setHeadings] = useState([]);
@@ -201,8 +202,12 @@ export default function BlogPostClient({ post }) {
                     </div>
                   )}
                 </>
-              )}
             </div>
+
+            {/* FAQs Section */}
+            {post.faqs && post.faqs.length > 0 && (
+              <BlogFaq faqs={post.faqs} />
+            )}
           </article>
 
           {/* COLUMN C: RIGHT SIDEBAR (STICKY AUTHOR & FLEET CTAS) */}

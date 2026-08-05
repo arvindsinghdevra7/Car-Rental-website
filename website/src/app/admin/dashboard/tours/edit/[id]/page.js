@@ -33,6 +33,7 @@ export default function EditTour({ params }) {
       try {
         const token = localStorage.getItem('token');
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tours/id/${unwrappedParams.id}`, {
+          cache: 'no-store',
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -120,7 +121,7 @@ export default function EditTour({ params }) {
         body: formDataUpload
       });
       const data = await res.json();
-      if (res.ok) return data.imageUrl;
+      if (res.ok) return data.url;
       throw new Error(data.message || 'Image upload failed');
     } catch (error) {
       console.error('Upload Error:', error);
@@ -240,22 +241,14 @@ export default function EditTour({ params }) {
         {/* Image Upload */}
         <div className="space-y-6">
           <h2 className="text-lg font-bold text-white border-b border-zinc-800 pb-2">Tour Image</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div className="grid grid-cols-1 gap-6 items-start">
             <div>
               <label className="block text-xs font-bold text-zinc-400 uppercase mb-2">Update Banner Image (Optional)</label>
               <input type="file" accept="image/*" onChange={handleImageChange} className="w-full bg-zinc-800 border border-zinc-700 text-zinc-400 rounded-xl p-2 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-red-500/10 file:text-red-500 hover:file:bg-red-500/20" />
             </div>
-            <div>
-              <label className="block text-xs font-bold text-zinc-400 uppercase mb-2">Image Position (CSS)</label>
-              <select name="imagePosition" value={formData.imagePosition} onChange={handleChange} className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-xl p-3 focus:outline-none">
-                <option value="object-center">Center (Default)</option>
-                <option value="object-top">Top</option>
-                <option value="object-bottom">Bottom</option>
-              </select>
-            </div>
             {imagePreview && (
-              <div className="md:col-span-2 relative h-48 sm:h-64 rounded-2xl overflow-hidden border border-zinc-700">
-                <Image src={imagePreview} alt="Preview" fill className={`object-cover ${formData.imagePosition}`} />
+              <div className="relative rounded-2xl overflow-hidden border border-zinc-700 bg-zinc-950 p-4">
+                <Image src={imagePreview} alt="Preview" width={0} height={0} sizes="100vw" style={{ width: '100%', height: 'auto', maxHeight: '400px' }} className="object-contain rounded-xl mx-auto" />
               </div>
             )}
           </div>

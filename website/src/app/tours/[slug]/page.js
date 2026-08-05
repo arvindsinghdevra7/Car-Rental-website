@@ -27,14 +27,8 @@ export async function generateMetadata({ params }) {
     return buildMetadata(customSeo, tourPath);
   }
 
-  // 2. Fallback to Empty SEO if not defined in Admin Panel
-  const emptySeo = {
-    metaTitle: 'Parth Car Rental Udaipur',
-    metaDescription: 'Book your tour with Parth Car Rental Udaipur.',
-    keywords: 'udaipur, car rental, tours'
-  };
-
-  return buildMetadata(emptySeo, tourPath);
+  // 2. Fallback to basic canonical URL if not defined in Admin Panel
+  return buildMetadata(null, tourPath);
 }
 
 export default async function TourDetailsPage({ params }) {

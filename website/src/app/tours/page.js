@@ -77,16 +77,18 @@ export default async function ToursPage() {
                       className="group flex flex-col h-full bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300"
                     >
                       {/* Image Container */}
-                      <div className="relative h-64 w-full overflow-hidden shrink-0">
+                      <div className="relative w-full overflow-hidden shrink-0 bg-zinc-50 border-b border-zinc-100">
                         <Image
                           src={tour.image}
                           alt={tour.title}
-                          fill
+                          width={0}
+                          height={0}
+                          sizes="100vw"
+                          style={{ width: '100%', height: 'auto', maxHeight: '350px' }}
                           priority={index < 2}
-                          className={`object-cover ${tour.imagePosition || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
-                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-contain group-hover:scale-105 transition-transform duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
                         <div className="absolute bottom-4 left-4 right-4 text-white">
                           <h3 className="text-xl sm:text-2xl font-black leading-tight drop-shadow-md">

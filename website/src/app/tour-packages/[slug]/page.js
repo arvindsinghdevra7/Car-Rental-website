@@ -3,22 +3,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import InquiryForm from '@/components/tours/InquiryForm';
 
+import { buildMetadata, fetchSeoData } from '@/lib/seoHelper';
+import SeoSchema from '@/components/SeoSchema';
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages/${resolvedParams.slug}`);
-    if (!res.ok) return { title: 'Not Found' };
-    const pkg = await res.json();
-    return {
-      title: `${pkg.title} | Parth Car Rental`,
-      description: pkg.shortDescription,
-      alternates: {
-        canonical: `https://parthcarrental.com/tour-packages/${resolvedParams.slug}`
-      }
-    };
-  } catch (err) {
-    return { title: 'Tour Package' };
-  }
+  const pathSlug = `/tour-packages/${resolvedParams.slug}`;
+  
+  // Try fetching custom SEO from Admin Panel
+  const customSeo = await fetchSeoData(pathSlug);
+  if (customSeo) return buildMetadata(customSeo, pathSlug);
+
+  // Fallback to basic canonical URL if not defined in Admin Panel
+  return buildMetadata(null, pathSlug);
 }
 
 export default async function TourPackageDetailsPage({ params }) {
@@ -40,6 +37,7 @@ export default async function TourPackageDetailsPage({ params }) {
 
   return (
     <>
+      <SeoSchema seoData={await fetchSeoData(`/tour-packages/${resolvedParams.slug}`)} fallbackSchema={null} />
       {/* Hero Banner */}
       <div className="relative h-[40vh] sm:h-[50vh] lg:h-[60vh] w-full bg-zinc-900">
         <Image

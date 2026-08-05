@@ -1,13 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
+import SeoSchema from '@/components/SeoSchema';
 
-export const metadata = {
-  title: 'Tour Packages | Parth Car Rental',
-  description: 'Find the best places to visit in Rajasthan, specifically around Udaipur, with our premium tour packages and Luxury car rentals in Udaipur.',
-  alternates: {
-    canonical: 'https://parthcarrental.com/tour-packages',
-  },
-};
+const SLUG = '/tour-packages';
+
+export async function generateMetadata() {
+  const seo = await fetchSeoData(SLUG);
+  return buildMetadata(seo, SLUG);
+}
 
 async function fetchTourPackages() {
   try {
@@ -24,6 +25,7 @@ export default async function TourPackagesPage() {
   const tourPackagesData = await fetchTourPackages();
   return (
     <>
+      <SeoSchema seoData={await fetchSeoData(SLUG)} fallbackSchema={null} />
       {/* Hero Banner */}
       <div className="relative h-[50vh] sm:h-[60vh] lg:h-[70vh] w-full bg-zinc-900">
         <Image

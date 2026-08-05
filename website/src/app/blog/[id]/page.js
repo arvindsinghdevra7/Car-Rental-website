@@ -58,6 +58,7 @@ export default async function BlogPostPage({ params }) {
       id: dbPost._id,
       slug: dbPost.slug,
       title: dbPost.blogTitle,
+      faqs: dbPost.faqs || [],
       category: dbPost.category,
       image: dbPost.featureImage,
       date: new Date(dbPost.publishedDate).toLocaleDateString('en-IN', {

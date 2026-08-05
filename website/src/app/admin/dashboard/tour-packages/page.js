@@ -16,7 +16,7 @@ export default function AdminTourPackages() {
 
   const fetchPackages = async () => {
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setPackages(data);
