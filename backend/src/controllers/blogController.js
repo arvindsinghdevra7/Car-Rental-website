@@ -21,7 +21,8 @@ const createBlogPost = async (req, res) => {
       keywords,
       tags,
       indexNoindex,
-      followNofollow
+      followNofollow,
+      faqs
     } = req.body;
 
     if (!blogTitle || !slug || !featureImage || !blogContent) {
@@ -52,7 +53,8 @@ const createBlogPost = async (req, res) => {
       keywords: keywords || [],
       tags: tags || [],
       indexNoindex: indexNoindex !== false,
-      followNofollow: followNofollow !== false
+      followNofollow: followNofollow !== false,
+      faqs: faqs || []
     });
 
     const saved = await blog.save();
@@ -93,7 +95,8 @@ const updateBlogPost = async (req, res) => {
       keywords,
       tags,
       indexNoindex,
-      followNofollow
+      followNofollow,
+      faqs
     } = req.body;
 
     const blog = await Blog.findById(req.params.id);
@@ -127,6 +130,7 @@ const updateBlogPost = async (req, res) => {
     if (tags) blog.tags = tags;
     if (indexNoindex !== undefined) blog.indexNoindex = indexNoindex;
     if (followNofollow !== undefined) blog.followNofollow = followNofollow;
+    if (faqs !== undefined) blog.faqs = faqs;
 
     const updated = await blog.save();
     res.json(updated);

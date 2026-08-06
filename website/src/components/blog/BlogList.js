@@ -87,12 +87,12 @@ export default function BlogList({ initialBlogs = [] }) {
                       alt={title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain bg-zinc-100 group-hover:scale-105 transition-transform duration-500"
                       unoptimized={true}
                     />
                     
                     {/* Category Pill Tag */}
-                    <span className="absolute top-4 left-4 bg-[#81A4CD] text-[10px] sm:text-xs uppercase font-extrabold tracking-wider px-3.5 py-1.5 text-white rounded shadow-sm z-10">
+                    <span className="absolute top-4 right-4 bg-[#81A4CD] text-[10px] sm:text-xs uppercase font-extrabold tracking-wider px-3.5 py-1.5 text-white rounded shadow-sm z-10">
                       {category}
                     </span>
 
