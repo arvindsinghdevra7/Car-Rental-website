@@ -74,7 +74,6 @@ export default function BlogPostClient({ post }) {
             fill
             priority
             className="object-cover object-center"
-            unoptimized={true}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#fbfbfa] via-zinc-950/65 to-black/35"></div>
         </div>

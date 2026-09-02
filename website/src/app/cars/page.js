@@ -25,7 +25,7 @@ async function fetchServerFleet() {
 
 export default async function CarsPage({ searchParams }) {
   const resolvedSearchParams = await searchParams;
-  const categoryParam = resolvedSearchParams?.category || 'All';
+  const categoryParam = resolvedSearchParams?.category || 'Cars';
 
   // Fetch SEO configuration and live fleet concurrently
   const [seoData, fleet] = await Promise.all([

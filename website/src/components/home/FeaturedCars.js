@@ -93,14 +93,14 @@ export default function FeaturedCars({ initialCars = [] }) {
               >
                 
                 {/* Car Image Header */}
-                <div className="relative h-[110px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
+                <div className="relative h-[150px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
                   <div className="relative w-full h-full flex items-center justify-center">
                     <Image
                       src={car.image}
                       alt={`${car.brand} ${car.model}`}
                       width={260}
                       height={160}
-                      className="object-contain w-auto h-full max-h-[80px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain w-auto h-full max-h-[120px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   

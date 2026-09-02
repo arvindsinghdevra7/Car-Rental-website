@@ -6,7 +6,7 @@ import { useBooking } from '@/context/BookingContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaSearch } from 'react-icons/fa';
 
-export default function FleetShowroom({ initialVehicles = [], initialCategoryProp = 'All' }) {
+export default function FleetShowroom({ initialVehicles = [], initialCategoryProp = 'Cars' }) {
   
   const { openBooking } = useBooking();
   const [dbCars, setDbCars] = useState(initialVehicles);
@@ -48,7 +48,6 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
   const filteredCars = activeFleet.filter((car) => {
     const isBike = car.category === 'Bike';
     const matchesCategory = 
-      category === 'All' ||
       (category === 'Bike' && isBike) ||
       (category === 'Cars' && !isBike);
     const matchesTransmission = transmission === 'All' || (car.transmission || 'Manual') === transmission;
@@ -59,7 +58,7 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
   });
 
   const resetFilters = () => {
-    setCategory('All');
+    setCategory('Cars');
     setTransmission('All');
     setFuel('All');
     setSearchQuery('');
@@ -75,7 +74,6 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
           {/* Category Tabs */}
           <div className="flex bg-zinc-100 p-1 rounded-xl w-full md:w-auto overflow-x-auto scrollbar-none">
             {[
-              { label: 'All', value: 'All' },
               { label: 'Cars', value: 'Cars' },
               { label: 'Bikes / Scooters', value: 'Bike' }
             ].map((cat) => (
@@ -137,7 +135,7 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
             </div>
 
             {/* Reset Button (Only visible when filters are custom active) */}
-            {(category !== 'All' || transmission !== 'All' || fuel !== 'All' || searchQuery !== '') && (
+            {(category !== 'Cars' || transmission !== 'All' || fuel !== 'All' || searchQuery !== '') && (
               <button
                 onClick={resetFilters}
                 className="w-full md:w-auto text-xs text-red-600 hover:text-red-700 font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-200"
@@ -175,7 +173,7 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
                   >
                     
                     {/* Car Image Header */}
-                    <div className="relative h-[110px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
+                    <div className="relative h-[150px] sm:h-[180px] w-full p-2 sm:p-4 flex items-center justify-center bg-zinc-50/60 border-b border-zinc-100/80 overflow-hidden">
                       <div className="relative w-full h-full flex items-center justify-center">
                         <Image
                           src={car.image}
@@ -183,7 +181,7 @@ export default function FleetShowroom({ initialVehicles = [], initialCategoryPro
                           width={260}
                           height={160}
                           sizes="(max-width: 768px) 50vw, 25vw"
-                          className="object-contain w-auto h-full max-h-[80px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
+                          className="object-contain w-auto h-full max-h-[120px] sm:max-h-none group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
                       

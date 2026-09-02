@@ -88,7 +88,6 @@ export default function BlogList({ initialBlogs = [] }) {
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-contain bg-zinc-100 group-hover:scale-105 transition-transform duration-500"
-                      unoptimized={true}
                     />
                     
                     {/* Category Pill Tag */}
