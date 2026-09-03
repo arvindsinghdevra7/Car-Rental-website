@@ -26,7 +26,12 @@ const app = express();
 
 // Enable CORS
 const corsOptions = {
-  origin: process.env.FRONTEND_URL || '*',
+  origin: [
+    'http://localhost:3000', 
+    'https://parthcarrental.com', 
+    'https://www.parthcarrental.com', 
+    process.env.FRONTEND_URL
+  ].filter(Boolean),
   optionsSuccessStatus: 200
 };
 app.use(cors(corsOptions));
