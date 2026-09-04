@@ -66,16 +66,19 @@ export default function BlogPostClient({ post }) {
     <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
       
       {/* 1. HERO COVER BANNER */}
-      <section className="relative h-[65vh] sm:h-[80vh] flex flex-col justify-center bg-zinc-950 text-white overflow-hidden">
+      <section className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[88vh] flex flex-col justify-center bg-zinc-950 text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={post.image}
             alt={post.title}
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover w-full h-full object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fbfbfa] via-zinc-950/65 to-black/35"></div>
+          {/* General dark overlay for text readability */}
+          <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
+          {/* Top-left white fade for logo visibility */}
+          <div className="absolute top-0 left-0 w-full sm:w-1/2 h-20 bg-gradient-to-br from-white/80 via-white/20 to-transparent pointer-events-none"></div>
         </div>
 
         {/* Title vertically centered */}
