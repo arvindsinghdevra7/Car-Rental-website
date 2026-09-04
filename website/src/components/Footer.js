@@ -22,13 +22,13 @@ export default function Footer() {
 
           {/* Column 1: Brand Info */}
           <div className="space-y-4 text-center sm:text-left">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block bg-white/95 px-4 py-2.5 rounded-xl shadow-sm hover:bg-white transition-colors">
               <Image
                 src="/ParthCarRental_logo_v2.png"
                 alt="ParthCarRental Logo"
                 width={200}
                 height={70}
-                className="w-48 h-auto object-contain "
+                className="w-44 h-auto object-contain"
               />
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mx-auto sm:mx-0">
