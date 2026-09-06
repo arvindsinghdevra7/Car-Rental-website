@@ -13,6 +13,7 @@ const createBlogPost = async (req, res) => {
       authorDescription,
       position,
       publishedDate,
+      scheduledAt,
       status,
       featured,
       category,
@@ -45,6 +46,7 @@ const createBlogPost = async (req, res) => {
       authorDescription,
       position,
       publishedDate: publishedDate || Date.now(),
+      scheduledAt: scheduledAt ? new Date(scheduledAt) : null,
       status: status || 'publish',
       featured: featured || false,
       category: category || 'Travel',
@@ -87,6 +89,7 @@ const updateBlogPost = async (req, res) => {
       authorDescription,
       position,
       publishedDate,
+      scheduledAt,
       status,
       featured,
       category,
@@ -121,6 +124,7 @@ const updateBlogPost = async (req, res) => {
     if (authorDescription !== undefined) blog.authorDescription = authorDescription;
     if (position !== undefined) blog.position = position;
     if (publishedDate) blog.publishedDate = publishedDate;
+    if (scheduledAt !== undefined) blog.scheduledAt = scheduledAt ? new Date(scheduledAt) : null;
     if (status) blog.status = status;
     if (featured !== undefined) blog.featured = featured;
     if (category) blog.category = category;
@@ -153,9 +157,16 @@ const deleteBlogPost = async (req, res) => {
 };
 
 // Get published blog posts (public list view)
+// Also shows scheduled blogs whose scheduledAt date has passed
 const getPublicBlogPosts = async (req, res) => {
   try {
-    const blogs = await Blog.find({ status: 'publish' }).sort({ publishedDate: -1 });
+    const now = new Date();
+    const blogs = await Blog.find({
+      $or: [
+        { status: 'publish' },
+        { status: 'scheduled', scheduledAt: { $lte: now } }
+      ]
+    }).sort({ publishedDate: -1 });
     res.json(blogs);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -163,10 +174,18 @@ const getPublicBlogPosts = async (req, res) => {
 };
 
 // Get single published blog post details (public details view)
+// Also serves scheduled blogs whose scheduledAt date has passed
 const getPublicBlogDetails = async (req, res) => {
   try {
     const { slug } = req.params;
-    const blog = await Blog.findOne({ slug, status: 'publish' });
+    const now = new Date();
+    const blog = await Blog.findOne({
+      slug,
+      $or: [
+        { status: 'publish' },
+        { status: 'scheduled', scheduledAt: { $lte: now } }
+      ]
+    });
     if (!blog) {
       return res.status(404).json({ message: 'Blog post not found.' });
     }

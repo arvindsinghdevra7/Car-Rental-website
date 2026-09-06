@@ -40,9 +40,13 @@ const blogSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   },
+  scheduledAt: {
+    type: Date,
+    default: null  // If set, blog goes live on this date automatically
+  },
   status: {
     type: String,
-    enum: ['publish', 'unpublish'],
+    enum: ['publish', 'unpublish', 'scheduled'],
     default: 'publish'
   },
   featured: {

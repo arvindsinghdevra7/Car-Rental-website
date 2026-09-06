@@ -40,12 +40,13 @@ export default function AdminBlogsPage() {
     blogTitle: '',
     slug: '',
     subtitle: '',
-    featureImage: '', // Default empty for new upload
+    featureImage: '',
     blogContent: '',
     author: 'Parth Rental',
     authorDescription: '',
     position: 'Rajasthan Tour Expert',
     status: 'publish',
+    scheduledAt: '',
     featured: false,
     category: 'Travel',
     metaTitle: '',
@@ -189,6 +190,7 @@ export default function AdminBlogsPage() {
       authorDescription: '',
       position: 'Rajasthan Tour Expert',
       status: 'publish',
+      scheduledAt: '',
       featured: false,
       category: 'Travel',
       metaTitle: '',
@@ -213,6 +215,7 @@ export default function AdminBlogsPage() {
       authorDescription: blog.authorDescription || '',
       position: blog.position || '',
       status: blog.status || 'publish',
+      scheduledAt: blog.scheduledAt ? new Date(blog.scheduledAt).toISOString().slice(0,16) : '',
       featured: blog.featured || false,
       category: blog.category || 'Travel',
       metaTitle: blog.metaTitle || '',
@@ -276,6 +279,9 @@ export default function AdminBlogsPage() {
       authorDescription: formData.authorDescription.trim(),
       position: formData.position.trim(),
       status: formData.status,
+      scheduledAt: formData.status === 'scheduled' && formData.scheduledAt 
+        ? new Date(formData.scheduledAt).toISOString()  // Converts local IST time → UTC ISO string correctly
+        : null,
       featured: formData.featured,
       category: formData.category.trim(),
       metaTitle: formData.metaTitle.trim(),
@@ -448,10 +454,19 @@ export default function AdminBlogsPage() {
                     <td className="py-3.5 px-4">
                       <div className="flex flex-col gap-1 items-start">
                         <span className={`px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase border ${
-                          blog.status === 'publish' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                          blog.status === 'publish' 
+                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                            : blog.status === 'scheduled'
+                            ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                            : 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20'
                         }`}>
-                          {blog.status === 'publish' ? 'Published' : 'Draft'}
+                          {blog.status === 'publish' ? 'Published' : blog.status === 'scheduled' ? '🕐 Scheduled' : 'Draft'}
                         </span>
+                        {blog.status === 'scheduled' && blog.scheduledAt && (
+                          <span className="text-[9px] text-amber-400/70 font-bold">
+                            {new Date(blog.scheduledAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} IST
+                          </span>
+                        )}
                         <span className="text-[9px] text-zinc-400 font-bold uppercase mt-0.5 px-1 bg-zinc-950/60 rounded">
                           {blog.category}
                         </span>
@@ -658,8 +673,9 @@ export default function AdminBlogsPage() {
                         onChange={handleInputChange}
                         className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none"
                       >
-                        <option value="publish">Publish (Live)</option>
+                        <option value="publish">Publish (Live Now)</option>
                         <option value="unpublish">Draft (Hidden)</option>
+                        <option value="scheduled">🕐 Scheduled (Auto-Publish)</option>
                       </select>
                     </div>
                     <div className="flex items-center gap-2.5 pt-6 pl-2">
@@ -674,6 +690,28 @@ export default function AdminBlogsPage() {
                       <label htmlFor="featured" className="text-zinc-300 text-xs font-bold uppercase tracking-wide cursor-pointer select-none">Featured Article</label>
                     </div>
                   </div>
+
+                  {/* Scheduled Date-Time Picker - only when status = scheduled */}
+                  {formData.status === 'scheduled' && (
+                    <div className="bg-amber-500/8 border border-amber-500/25 rounded-xl p-4">
+                      <label className="block text-amber-400 text-[10px] font-extrabold uppercase tracking-wider mb-2">📅 Auto-Publish Date & Time</label>
+                      <div 
+                        className="relative cursor-pointer"
+                        onClick={(e) => { const inp = e.currentTarget.querySelector('input'); if (inp?.showPicker) inp.showPicker(); }}
+                      >
+                        <input
+                          type="datetime-local"
+                          name="scheduledAt"
+                          value={formData.scheduledAt}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full bg-zinc-950 border border-amber-500/40 focus:border-amber-400 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none cursor-pointer"
+                        />
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-amber-400 pointer-events-none text-base">📅</span>
+                      </div>
+                      <p className="text-amber-400/70 text-[9px] font-semibold mt-1.5">⚠️ Blog will automatically go live on this date & time. Until then it stays hidden from public.</p>
+                    </div>
+                  )}
 
                   {/* SEO Configuration Block */}
                   <div className="bg-zinc-950/60 p-4 rounded-xl border border-zinc-850 space-y-4">
