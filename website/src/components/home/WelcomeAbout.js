@@ -60,8 +60,8 @@ export default function WelcomeAbout() {
               {/* Image 1 (Large left) */}
               <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-zinc-100">
                 <Image
-                  src="/udaipur_suv_rental.png"
-                  alt="Luxury SUV in Udaipur"
+                  src="/welcome_thar_pichola.jpg"
+                  alt="Mahindra Thar at Lake Pichola Udaipur"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 25vw"
@@ -71,8 +71,8 @@ export default function WelcomeAbout() {
               {/* Image 2 (Top right) */}
               <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg border border-zinc-100">
                 <Image
-                  src="/udaipur_scenic_drive.png"
-                  alt="Scenic Drive in Rajasthan"
+                  src="/welcome_creta_highway.jpg"
+                  alt="Scenic Highway Drive in Rajasthan"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 25vw"
@@ -82,8 +82,8 @@ export default function WelcomeAbout() {
               {/* Image 3 (Bottom right) */}
               <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg border border-zinc-100">
                 <Image
-                  src="/scooter_heritage_tour.png"
-                  alt="Scooter Rental Udaipur"
+                  src="/welcome_bullet_heritage.jpg"
+                  alt="Royal Enfield Bullet in Udaipur Heritage Street"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 25vw"

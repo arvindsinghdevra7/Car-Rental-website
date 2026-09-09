@@ -39,7 +39,7 @@ export default function BlogPostClient({ post }) {
     fetchLatest();
   }, [post.slug]);
 
-  // Generate dynamic Table of Contents headings
+  // Generate dynamic Table of Contents headings & wrap tables in scroll container
   useEffect(() => {
     if (typeof window !== 'undefined') {
       if (post.blogContent) {
@@ -56,6 +56,17 @@ export default function BlogPostClient({ post }) {
             id: headingId,
             text: el.textContent || el.innerText
           });
+        });
+
+        // Wrap any tables in responsive scroll wrapper so they don't break mobile layout
+        const tables = doc.querySelectorAll('table');
+        tables.forEach((table) => {
+          if (!table.parentElement || !table.parentElement.classList.contains('table-scroll-wrapper')) {
+            const wrapper = doc.createElement('div');
+            wrapper.className = 'table-scroll-wrapper';
+            table.parentNode.insertBefore(wrapper, table);
+            wrapper.appendChild(table);
+          }
         });
 
         setHeadings(parsedList);
@@ -82,7 +93,7 @@ export default function BlogPostClient({ post }) {
   };
 
   return (
-    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20">
+    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20 w-full overflow-x-hidden">
       
       {/* 1. HERO COVER BANNER */}
       <section className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[88vh] flex flex-col justify-center bg-zinc-950 text-white overflow-hidden">
@@ -189,13 +200,13 @@ export default function BlogPostClient({ post }) {
           )}
 
           {/* COLUMN B: MIDDLE (MAIN BLOG CONTENT CARD) */}
-          <article className="flex-grow min-w-0 bg-white border border-zinc-200/80 rounded-2xl p-5 sm:p-10 shadow-[0_4px_30px_rgba(0,0,0,0.015)] space-y-6">
-            <div className="prose prose-zinc max-w-none">
+          <article className="flex-grow min-w-0 w-full max-w-full overflow-hidden bg-white border border-zinc-200/80 rounded-2xl p-4 sm:p-10 shadow-[0_4px_30px_rgba(0,0,0,0.015)] space-y-6">
+            <div className="prose prose-zinc max-w-none w-full">
               {post.blogContent ? (
                 <div 
                   key={processedContent.length}
                   dangerouslySetInnerHTML={{ __html: processedContent }} 
-                  className="styled-blog-content text-zinc-800 leading-relaxed text-sm sm:text-base space-y-4"
+                  className="styled-blog-content text-zinc-800 leading-relaxed text-sm sm:text-base space-y-4 max-w-full break-words"
                 />
               ) : (
                 <>

@@ -63,7 +63,7 @@ export default function TourPackages({ packages = [] }) {
 
                 {/* Content Box */}
                 <div className="p-3 sm:p-5 lg:p-6 flex flex-col flex-grow text-center">
-                  <h3 className="text-xs sm:text-lg lg:text-2xl font-bold text-red-600 mb-1.5 sm:mb-2 uppercase leading-snug line-clamp-2">
+                  <h3 className="text-xs sm:text-lg lg:text-2xl font-bold text-zinc-900 group-hover:text-red-600 transition-colors mb-1.5 sm:mb-2 uppercase leading-snug line-clamp-2">
                     {pkg.title}
                   </h3>
                   <p className="text-zinc-600 text-[11px] sm:text-sm mb-3 sm:mb-5 flex-grow line-clamp-2 sm:line-clamp-3 leading-relaxed font-normal">

@@ -68,7 +68,7 @@ export default async function TourPackagesPage() {
                 />
               </div>
               <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-2xl font-bold text-zinc-900 mb-2 uppercase text-center text-red-600">
+                <h3 className="text-2xl font-bold text-zinc-900 mb-2 uppercase text-center group-hover:text-red-600 transition-colors">
                   {pkg.title}
                 </h3>
                 <p className="text-zinc-600 text-sm text-center mb-6 flex-grow line-clamp-3">
