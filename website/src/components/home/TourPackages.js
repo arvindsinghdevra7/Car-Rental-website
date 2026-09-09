@@ -3,16 +3,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaClock, FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 
-export default function TourPackages({ tours = [] }) {
-  // Only show max 6 tours on the homepage (2 rows of 3 on desktop)
-  const displayTours = tours.slice(0, 6);
+export default function TourPackages({ packages = [] }) {
+  // Only show max 6 packages on the homepage
+  const displayPackages = packages.slice(0, 6);
 
-  if (displayTours.length === 0) return null;
+  if (displayPackages.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-zinc-50 border-t border-zinc-100 relative">
+    <section className="py-16 sm:py-24 bg-[#fbfbfa] border-t border-zinc-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
@@ -23,84 +23,75 @@ export default function TourPackages({ tours = [] }) {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="text-red-600 font-bold tracking-wider uppercase text-sm sm:text-base block mb-2">
+            <span className="text-red-600 font-bold tracking-wider uppercase text-xs sm:text-sm block mb-2">
               Explore Rajasthan
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-900 leading-tight">
-              Day Trips & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800">Excursions</span>
+              Premium Tour <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800">Packages</span>
             </h2>
-            <p className="mt-4 text-zinc-500 max-w-2xl mx-auto text-sm sm:text-base">
-              Browse our curated one-day trips from Udaipur to discover breathtaking historical palaces, major forts, temples, and scenic lakes.
+            <p className="mt-4 text-zinc-500 max-w-2xl mx-auto text-sm sm:text-base font-medium">
+              Discover Rajasthan&apos;s most popular tourist destinations with our premium tour packages and luxury car rentals.
             </p>
           </motion.div>
         </div>
 
-        {/* Tours Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8 lg:gap-10">
-          {displayTours.map((tour, index) => (
+        {/* Packages Grid - 2 per row on mobile, 3 on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+          {displayPackages.map((pkg, index) => (
             <motion.div
-              key={tour._id || tour.slug || index}
-              initial={{ opacity: 0, y: 30 }}
+              key={pkg._id || pkg.slug || index}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="block"
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="flex flex-col h-full"
             >
-              <Link
-                href={`/tours/${tour.slug}`}
-                className="group flex flex-col h-full bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-              {/* Image Container */}
-              <div className="relative h-48 sm:h-[400px] w-full overflow-hidden shrink-0">
-                <Image
-                  src={tour.image}
-                  alt={tour.title}
-                  fill
-                  priority={index < 2}
-                  className={`object-cover ${tour.imagePosition || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
-
-
-                {/* Title inside Image (Competitor style) */}
-                <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-white">
-                  <h3 className="text-sm sm:text-2xl font-black leading-tight drop-shadow-md">
-                    {tour.title}
-                  </h3>
+              <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full border border-zinc-200/80 group">
+                {/* Image Poster Box */}
+                <div className="relative w-full overflow-hidden bg-zinc-50 border-b border-zinc-100 flex items-center justify-center">
+                  <Image
+                    src={pkg.heroImage || pkg.image || '/tour_packages_hero.png'}
+                    alt={pkg.title}
+                    width={0}
+                    height={0}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                    style={{ width: '100%', height: 'auto', maxHeight: '350px' }}
+                    className="object-contain group-hover:scale-105 transition-transform duration-700"
+                    priority={index < 2}
+                  />
                 </div>
-              </div>
 
-              {/* Content Box */}
-              <div className="p-3 sm:p-6 lg:p-8 flex flex-col flex-grow">
-                <p className="hidden sm:block text-zinc-600 text-sm sm:text-base line-clamp-3 mb-4 sm:mb-6 flex-grow">
-                  {tour.shortDescription}
-                </p>
-                
-                <div className="mt-auto">
-                  <div 
-                    className="flex justify-center items-center gap-1 sm:gap-2 w-full bg-zinc-100 hover:bg-red-600 text-zinc-900 hover:text-white font-bold py-2 sm:py-3 px-6 rounded-xl transition-all duration-300 shadow-sm text-xs sm:text-base group/btn"
-                  >
-                    View Details
-                    <FaArrowRight className="hidden sm:block group-hover/btn:translate-x-1 transition-transform text-sm" />
+                {/* Content Box */}
+                <div className="p-3 sm:p-5 lg:p-6 flex flex-col flex-grow text-center">
+                  <h3 className="text-xs sm:text-lg lg:text-2xl font-bold text-red-600 mb-1.5 sm:mb-2 uppercase leading-snug line-clamp-2">
+                    {pkg.title}
+                  </h3>
+                  <p className="text-zinc-600 text-[11px] sm:text-sm mb-3 sm:mb-5 flex-grow line-clamp-2 sm:line-clamp-3 leading-relaxed font-normal">
+                    {pkg.shortDescription}
+                  </p>
+                  
+                  <div className="mt-auto">
+                    <Link
+                      href={`/tour-packages/${pkg.slug}`}
+                      className="w-full inline-flex items-center justify-center gap-1 sm:gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 sm:py-3 px-2 sm:px-4 rounded-md sm:rounded-lg transition-colors text-center uppercase tracking-wider text-[11px] sm:text-sm shadow-sm"
+                    >
+                      Click Here
+                      <FaArrowRight className="text-[9px] sm:text-xs" />
+                    </Link>
                   </div>
                 </div>
               </div>
-              </Link>
             </motion.div>
           ))}
         </div>
 
-        {/* Explore All Tours Button */}
+        {/* Explore All Packages Button */}
         <div className="mt-12 sm:mt-16 text-center">
           <Link
-            href="/tours"
-            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-8 sm:px-10 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-red-600/20 hover:-translate-y-1 text-sm sm:text-base"
+            href="/tour-packages"
+            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-8 sm:px-10 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-red-600/20 hover:-translate-y-1 text-sm sm:text-base uppercase tracking-wider"
           >
-            Explore All Day Tours
+            Explore All Tour Packages
             <FaArrowRight className="text-sm" />
           </Link>
         </div>

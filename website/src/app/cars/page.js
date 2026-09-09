@@ -1,6 +1,7 @@
 import CarsHero from '@/components/cars/CarsHero';
 import FleetShowroom from '@/components/cars/FleetShowroom';
 import CarsCta from '@/components/cars/CarsCta';
+import HomeBlogSection from '@/components/home/HomeBlogSection';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
 
@@ -46,7 +47,10 @@ export default async function CarsPage({ searchParams }) {
         {/* SECTION 2: Interactive Filters & Fleet Grid with preloaded data */}
         <FleetShowroom initialVehicles={fleet} initialCategoryProp={categoryParam} />
 
-        {/* SECTION 3: Bottom Call to Action Guidance */}
+        {/* SECTION 3: Latest Travel & Rental Guides */}
+        <HomeBlogSection />
+
+        {/* SECTION 4: Bottom Call to Action Guidance */}
         <CarsCta />
 
       </main>

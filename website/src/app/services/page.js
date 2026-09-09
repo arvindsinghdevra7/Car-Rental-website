@@ -2,6 +2,7 @@ import ServicesHero from '@/components/services/ServicesHero';
 import ServicesList from '@/components/services/ServicesList';
 import ServiceGuarantees from '@/components/services/ServiceGuarantees';
 import Testimonials from '@/components/home/Testimonials';
+import Faq from '@/components/home/Faq';
 import ServicesCta from '@/components/services/ServicesCta';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
@@ -33,7 +34,10 @@ export default async function ServicesPage() {
         {/* SECTION 4: Customer Testimonials Reviews */}
         <Testimonials />
 
-        {/* SECTION 5: Bottom Custom Package CTA Banner */}
+        {/* SECTION 5: Frequently Asked Questions */}
+        <Faq />
+
+        {/* SECTION 6: Bottom Custom Package CTA Banner */}
         <ServicesCta />
 
       </main>

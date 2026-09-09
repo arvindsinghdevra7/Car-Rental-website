@@ -4,6 +4,7 @@ import CoreValues from '@/components/about-us/CoreValues';
 import AboutStats from '@/components/about-us/AboutStats';
 import FounderMessage from '@/components/about-us/FounderMessage';
 import AboutCta from '@/components/about-us/AboutCta';
+import HomeBlogSection from '@/components/home/HomeBlogSection';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
 
@@ -37,7 +38,10 @@ export default async function AboutUsPage() {
         {/* SECTION 5: Founder's Message */}
         <FounderMessage />
 
-        {/* SECTION 6: Bottom Call to Action */}
+        {/* SECTION 6: Latest Travel Guides & Blog */}
+        <HomeBlogSection />
+
+        {/* SECTION 7: Bottom Call to Action */}
         <AboutCta />
 
       </main>

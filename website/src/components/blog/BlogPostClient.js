@@ -19,6 +19,25 @@ export default function BlogPostClient({ post }) {
   const [headings, setHeadings] = useState([]);
   const [processedContent, setProcessedContent] = useState(post.blogContent || '');
   const [isTocOpen, setIsTocOpen] = useState(true);
+  const [latestPosts, setLatestPosts] = useState([]);
+
+  // Fetch latest 3 blog posts for sidebar
+  useEffect(() => {
+    const fetchLatest = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs/public`);
+        if (res.ok) {
+          const data = await res.json();
+          // Exclude current post and take first 3
+          const filtered = data.filter(b => b.slug !== post.slug).slice(0, 3);
+          setLatestPosts(filtered);
+        }
+      } catch (e) {
+        console.error('Failed to fetch latest posts:', e);
+      }
+    };
+    fetchLatest();
+  }, [post.slug]);
 
   // Generate dynamic Table of Contents headings
   useEffect(() => {
@@ -233,6 +252,39 @@ export default function BlogPostClient({ post }) {
                 Rajasthan's premium guide planner, designing self-drive routes across Udaipur lakes, fort routes, and Thar desert dunes.
               </p>
             </div>
+
+            {/* Latest Posts Sidebar Card */}
+            {latestPosts.length > 0 && (
+              <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-[0_4px_25px_rgba(0,0,0,0.02)] space-y-4">
+                <h3 className="text-xs font-black uppercase tracking-widest text-zinc-400 border-b border-zinc-100 pb-2">Latest Posts</h3>
+                <div className="space-y-4">
+                  {latestPosts.map((lp) => (
+                    <Link
+                      key={lp._id}
+                      href={`/blog/${lp.slug}`}
+                      className="flex gap-3 items-start group"
+                    >
+                      <div className="relative w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-zinc-100">
+                        <Image
+                          src={lp.featureImage}
+                          alt={lp.blogTitle}
+                          fill
+                          sizes="64px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-zinc-800 text-xs font-bold leading-snug line-clamp-2 group-hover:text-red-600 transition-colors">{lp.blogTitle}</p>
+                        <span className="text-[10px] text-zinc-400 font-semibold mt-1 block">
+                          {new Date(lp.publishedDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+                <Link href="/blog" className="text-[11px] font-extrabold text-red-600 hover:text-red-700 uppercase tracking-wider block text-center pt-1">View All Posts →</Link>
+              </div>
+            )}
 
             {/* Car Rental Booking CTA Card */}
             <div className="bg-zinc-950 border border-zinc-900 text-white rounded-2xl p-5 shadow-xl text-center space-y-4 relative overflow-hidden group">

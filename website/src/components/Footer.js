@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { MdLocationOn, MdPhone, MdEmail } from 'react-icons/md';
-import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { useBooking } from '@/context/BookingContext';
 
 export default function Footer() {
@@ -46,8 +46,14 @@ export default function Footer() {
                   <FaInstagram size={18} />
                 </a>
               )}
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="bg-zinc-900 hover:bg-red-600 p-2.5 rounded-full transition-colors duration-300">
-                <FaTwitter size={18} />
+              <a 
+                href={`https://wa.me/${(settings.whatsapp || settings.phone || '919414704044').replace(/[^0-9]/g, '')}`} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="WhatsApp"
+                className="bg-zinc-900 hover:bg-[#25D366] text-white p-2.5 rounded-full transition-colors duration-300"
+              >
+                <FaWhatsapp size={18} />
               </a>
             </div>
           </div>
@@ -72,6 +78,9 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/services" className="hover:text-red-500 transition-colors duration-200">Services</Link>
+              </li>
+              <li>
+                <Link href="/tour-packages" className="hover:text-red-500 transition-colors duration-200">Tour Packages</Link>
               </li>
               <li>
                 <Link href="/tours" className="hover:text-red-500 transition-colors duration-200">Day Tours</Link>

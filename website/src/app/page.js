@@ -6,7 +6,7 @@ import CarsCta from '@/components/cars/CarsCta';
 import HowItWorks from '@/components/home/HowItWorks';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import Testimonials from '@/components/home/Testimonials';
-import Faq from '@/components/home/Faq';
+import HomeBlogSection from '@/components/home/HomeBlogSection';
 import { fetchSeoData, buildMetadata } from '@/lib/seoHelper';
 import SeoSchema from '@/components/SeoSchema';
 
@@ -17,22 +17,22 @@ export async function generateMetadata() {
   return buildMetadata(seo, SLUG);
 }
 
-async function fetchTours() {
+async function fetchTourPackages() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tours`, { cache: 'no-store' });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tour-packages`, { cache: 'no-store' });
     if (!res.ok) return [];
     return await res.json();
   } catch (err) {
-    console.error('Error fetching tours on homepage:', err);
+    console.error('Error fetching tour packages on homepage:', err);
     return [];
   }
 }
 
 export default async function Home() {
-  // Fetch SEO data and Tours
-  const [seoData, tours] = await Promise.all([
+  // Fetch SEO data and Tour Packages
+  const [seoData, tourPackages] = await Promise.all([
     fetchSeoData(SLUG),
-    fetchTours()
+    fetchTourPackages()
   ]);
 
   return (
@@ -45,8 +45,8 @@ export default async function Home() {
         {/* Welcome / About Us Block */}
         <WelcomeAbout />
         
-        {/* Day Trips & Tour Packages */}
-        <TourPackages tours={tours} />
+        {/* Rajasthan Tour Packages */}
+        <TourPackages packages={tourPackages} />
 
         {/* Service Categories Block (Choose Your Ride) */}
         <ServiceCategories />
@@ -59,9 +59,9 @@ export default async function Home() {
         
         {/* Testimonials section rendering */}
         <Testimonials />
-        
-        {/* Faq section rendering */}
-        <Faq />
+
+        {/* Latest Blog Posts Section */}
+        <HomeBlogSection />
         
         {/* Call expert CTA */}
         <CarsCta title="Not sure which vehicle to choose? Talk to our expert." />
