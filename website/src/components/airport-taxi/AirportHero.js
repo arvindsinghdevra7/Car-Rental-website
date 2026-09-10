@@ -11,13 +11,15 @@ export default function AirportHero() {
 
   return (
     <section 
-      className="relative min-h-[65vh] sm:min-h-[75vh] flex items-center justify-center text-white overflow-hidden pt-24 pb-14 bg-zinc-900"
+      className="relative h-[45vh] sm:h-[70vh] flex items-center justify-center bg-zinc-950 text-white overflow-hidden"
       style={{
-        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.75) 100%), url('/udaipur_airport_terminal.png')",
+        backgroundImage: "linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.55)), url('/udaipur_airport_terminal.png')",
         backgroundSize: 'cover',
-        backgroundPosition: 'center 40%',
+        backgroundPosition: 'center',
       }}
     >
+      {/* Faint Red Glow Accent */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[150px] bg-red-600/10 rounded-full blur-[80px] pointer-events-none"></div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-4 sm:space-y-5">
         
         {/* Top Badge */}
