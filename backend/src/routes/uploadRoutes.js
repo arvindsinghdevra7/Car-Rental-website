@@ -19,8 +19,10 @@ console.log("CLOUDINARY CONFIG LOADED:", {
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
-// POST /api/upload
-router.post('/', upload.single('image'), (req, res) => {
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+
+// POST /api/upload (Protected - Admin only)
+router.post('/', protect, adminOnly, upload.single('image'), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ message: 'No file uploaded' });
   }
