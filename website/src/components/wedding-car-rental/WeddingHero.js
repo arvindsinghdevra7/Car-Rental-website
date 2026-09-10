@@ -46,16 +46,6 @@ export default function WeddingHero() {
           </span>
         </motion.h1>
 
-        {/* Short & Important Text Only */}
-        <motion.p 
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-zinc-100 text-sm sm:text-base md:text-lg max-w-xl mx-auto font-medium leading-relaxed drop-shadow-md bg-black/40 px-4 py-2 rounded-xl backdrop-blur-xs"
-        >
-          Baraat procession cars, multi-day ritual packages, and full guest fleet coordination.
-        </motion.p>
-
         {/* Call to Actions */}
         <motion.div 
           initial={{ opacity: 0, y: 15 }}
