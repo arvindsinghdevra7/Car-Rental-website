@@ -58,9 +58,28 @@ export default function BlogPostClient({ post }) {
           });
         });
 
-        // Wrap any tables in responsive scroll wrapper so they don't break mobile layout
+        // Wrap and normalize any tables so they fit beautifully on mobile and desktop
         const tables = doc.querySelectorAll('table');
         tables.forEach((table) => {
+          table.removeAttribute('width');
+          table.removeAttribute('height');
+          table.style.width = '100%';
+          table.style.minWidth = 'unset';
+
+          // Remove colgroups with fixed pixel widths
+          table.querySelectorAll('colgroup, col').forEach((cg) => cg.remove());
+
+          // Clean fixed cell dimensions
+          table.querySelectorAll('th, td').forEach((cell) => {
+            cell.removeAttribute('width');
+            cell.removeAttribute('height');
+            if (cell.style) {
+              cell.style.width = '';
+              cell.style.minWidth = '';
+              cell.style.height = '';
+            }
+          });
+
           if (!table.parentElement || !table.parentElement.classList.contains('table-scroll-wrapper')) {
             const wrapper = doc.createElement('div');
             wrapper.className = 'table-scroll-wrapper';
