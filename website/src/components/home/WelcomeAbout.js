@@ -29,10 +29,10 @@ export default function WelcomeAbout() {
               
               <div className="space-y-2 sm:space-y-5 text-zinc-500 font-medium leading-tight sm:leading-relaxed text-[10px] sm:text-sm lg:text-base line-clamp-6 sm:line-clamp-none">
                 <p>
-                  <strong className="text-zinc-900">Parth Car Rental</strong> is a self-drive car and bike rental business as well as the best travel agency in Udaipur for travellers, students and locals to explore Rajasthan on their own terms. We have a fleet of more than 50 well-maintained vehicles, ranging from hatchbacks like the Swift to rugged vehicles like the Thar and Ertiga, plus bikes and scooters for short city journeys. In addition to self-drive rental cars in Udaipur, you can also find a good taxi service in Udaipur if you prefer to be driven around. All bookings have documented proof, straightforward pricing and no hidden charges.
+                  Parth Car Rental   is the best car rental and best travel agency in Udaipur, offering self-drive cars, bikes and scooters for travellers, students and locals to explore Rajasthan on their own terms. Whether you&apos;re searching for a self-drive car rental in Udaipur, a car rental near me for a same-day booking, or a Udaipur car hire with a driver, our fleet of 50+ well-maintained vehicles — from hatchbacks like the Swift to rugged rides like the Thar and Ertiga — is available on daily, weekly and monthly rental plans for city trips and outstation journeys alike. Every booking comes with documented proof, straightforward pricing and no hidden charges, and if you&apos;d rather be driven than drive, our best taxi service in Udaipur covers airport taxi transfers, wedding car rental, and curated tour packages for sightseeing across Rajasthan.
                 </p>
                 <p className="hidden sm:block">
-                  With 24/7 roadside assistance, fully insured vehicles and 10,000+ happy journeys from our Chittor Road office, you can hire a car for a sightseeing tour of Udaipur from Parth Car Rental, the best Travel Agency in Udaipur.
+                  With 24/7 roadside assistance, fully insured vehicles and 10,000+ happy journeys from our Chittor Road office, Parth Car Rental is Udaipur&apos;s trusted choice for a self-drive car, an outstation taxi, or a full sightseeing tour of the City of Lakes.
                 </p>
               </div>
 
@@ -48,37 +48,23 @@ export default function WelcomeAbout() {
             </motion.div>
           </div>
 
-          {/* Right Column: 2 Images (Thar & Ertiga on Mobile & Desktop) */}
+          {/* Right Column: Single Featured Image (Ertiga) */}
           <div className="w-1/2 lg:w-1/2">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="grid grid-cols-2 gap-2 sm:gap-4 h-[180px] sm:h-[350px] lg:h-[460px]"
+              className="relative rounded-xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-2xl border border-zinc-100 bg-zinc-50 w-full h-[180px] sm:h-[350px] lg:h-[460px]"
             >
-              {/* Image 1 (Thar) */}
-              <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border border-zinc-100 bg-zinc-50 w-full h-full">
-                <Image
-                  src="/welcome_thar_pichola.jpg"
-                  alt="Mahindra Thar at Lake Pichola Udaipur"
-                  fill
-                  priority
-                  className="object-cover object-bottom hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              
-              {/* Image 2 (Ertiga) */}
-              <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border border-zinc-100 bg-zinc-50 w-full h-full">
-                <Image
-                  src="/welcome_irtiga.png"
-                  alt="Maruti Ertiga Car Rental in Udaipur"
-                  fill
-                  className="object-cover object-center hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
+              <Image
+                src="/welcome_irtiga.png"
+                alt="Maruti Ertiga Car Rental in Udaipur - Parth Car Rental"
+                fill
+                priority
+                className="object-cover object-center hover:scale-105 transition-transform duration-700"
+                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 600px"
+              />
             </motion.div>
           </div>
 
