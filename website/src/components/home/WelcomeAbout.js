@@ -48,44 +48,34 @@ export default function WelcomeAbout() {
             </motion.div>
           </div>
 
-          {/* Right Column: Image Collage */}
+          {/* Right Column: 2 Images (Thar & Ertiga on Mobile & Desktop) */}
           <div className="w-1/2 lg:w-1/2">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="grid grid-cols-2 gap-2 sm:gap-4 h-[200px] sm:h-[350px] lg:h-[500px]"
+              className="grid grid-cols-2 gap-2 sm:gap-4 h-[180px] sm:h-[350px] lg:h-[460px]"
             >
-              {/* Image 1 (Large left) */}
-              <div className="col-span-1 row-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-zinc-100">
+              {/* Image 1 (Thar) */}
+              <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border border-zinc-100 bg-zinc-50 w-full h-full">
                 <Image
                   src="/welcome_thar_pichola.jpg"
                   alt="Mahindra Thar at Lake Pichola Udaipur"
                   fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  priority
+                  className="object-cover object-bottom hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>
               
-              {/* Image 2 (Top right) */}
-              <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg border border-zinc-100">
+              {/* Image 2 (Ertiga) */}
+              <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl border border-zinc-100 bg-zinc-50 w-full h-full">
                 <Image
-                  src="/welcome_creta_highway.jpg"
-                  alt="Scenic Highway Drive in Rajasthan"
+                  src="/welcome_irtiga.png"
+                  alt="Maruti Ertiga Car Rental in Udaipur"
                   fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              
-              {/* Image 3 (Bottom right) */}
-              <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg border border-zinc-100">
-                <Image
-                  src="/welcome_bullet_heritage.jpg"
-                  alt="Royal Enfield Bullet in Udaipur Heritage Street"
-                  fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-center hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>

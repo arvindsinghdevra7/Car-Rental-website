@@ -1,5 +1,6 @@
 import HeroSection from '@/components/home/HeroSection';
 import ServiceCategories from '@/components/home/ServiceCategories';
+import PopularServices from '@/components/home/PopularServices';
 import WelcomeAbout from '@/components/home/WelcomeAbout';
 import TourPackages from '@/components/home/TourPackages';
 import CarsCta from '@/components/cars/CarsCta';
@@ -45,6 +46,9 @@ export default async function Home() {
         {/* Welcome / About Us Block */}
         <WelcomeAbout />
         
+        {/* Popular / Dedicated Occasion Services Block (Airport Taxi & Wedding Cars) */}
+        <PopularServices />
+
         {/* Rajasthan Tour Packages */}
         <TourPackages packages={tourPackages} />
 

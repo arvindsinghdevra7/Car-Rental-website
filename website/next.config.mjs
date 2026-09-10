@@ -1,5 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/services/airport-transfer',
+        destination: '/udaipur-airport-taxi',
+        permanent: true,
+      },
+      {
+        source: '/services/wedding-events',
+        destination: '/wedding-car-rental-udaipur',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

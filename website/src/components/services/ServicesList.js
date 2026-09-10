@@ -1,32 +1,41 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaCar, FaUserTie, FaPlaneArrival, FaGlassCheers } from 'react-icons/fa';
+import { FaCar, FaUserTie, FaPlaneArrival, FaGlassCheers, FaArrowRight } from 'react-icons/fa';
 
 const SERVICES = [
   {
     id: 1,
     title: 'Self-Drive Rentals',
     description: 'Enjoy absolute freedom of travel. Pick up the keys, select your favorite SUV or hatchback, and explore Rajasthan at your own pace with unlimited kilometers options.',
-    icon: <FaCar className="text-3xl text-red-600" />
+    icon: <FaCar className="text-3xl text-red-600" />,
+    link: '/cars',
+    linkText: 'Browse Fleet'
   },
   {
     id: 2,
     title: 'Chauffeur Driven Tours',
     description: 'Sit back and relax. Our professional, highly experienced local Rajasthan chauffeurs will guide you safely through historical spots, lakes, and desert routes.',
-    icon: <FaUserTie className="text-3xl text-red-600" />
+    icon: <FaUserTie className="text-3xl text-red-600" />,
+    link: '/tours',
+    linkText: 'View Day Tours'
   },
   {
     id: 3,
     title: 'Airport Transfer Services',
     description: 'Timely airport pick and drop services to guarantee zero stress. Our drivers will monitor your flight schedule to coordinate terminal greetings and direct hotel drops.',
-    icon: <FaPlaneArrival className="text-3xl text-red-600" />
+    icon: <FaPlaneArrival className="text-3xl text-red-600" />,
+    link: '/udaipur-airport-taxi',
+    linkText: 'Airport Taxi Rates'
   },
   {
     id: 4,
     title: 'Wedding & Event Rentals',
     description: 'Make your special occasion extra luxurious. Rent premium vehicles like Mahindra Thar and Toyota Fortuner for grand entrances, corporate VIPs, and special wedding delegations.',
-    icon: <FaGlassCheers className="text-3xl text-red-600" />
+    icon: <FaGlassCheers className="text-3xl text-red-600" />,
+    link: '/wedding-car-rental-udaipur',
+    linkText: 'Wedding Packages'
   }
 ];
 
@@ -90,6 +99,16 @@ export default function ServicesList() {
                     {service.description}
                   </p>
                 </div>
+              </div>
+
+              <div className="pt-5 mt-4 border-t border-zinc-100">
+                <Link
+                  href={service.link}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-red-600 hover:text-red-700 uppercase tracking-wider group/link"
+                >
+                  <span>{service.linkText}</span>
+                  <FaArrowRight size={10} className="group-hover/link:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </motion.div>
           ))}

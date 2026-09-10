@@ -70,7 +70,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -80,7 +80,7 @@ export default function RootLayout({ children }) {
             })(window,document,'script','dataLayer','GTM-TB9J6BC5');
           `}
         </Script>
-      <body className={geist.className}>
+      <body className={geist.className} suppressHydrationWarning>
         <noscript>
           <iframe 
             src="https://www.googletagmanager.com/ns.html?id=GTM-TB9J6BC5"

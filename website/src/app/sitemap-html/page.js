@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaHome, FaInfoCircle, FaCar, FaConciergeBell, FaBlog, FaPhone, FaShieldAlt, FaFileAlt, FaChevronRight, FaMapMarkedAlt } from 'react-icons/fa';
+import { FaHome, FaInfoCircle, FaCar, FaConciergeBell, FaBlog, FaPhone, FaShieldAlt, FaFileAlt, FaChevronRight, FaMapMarkedAlt, FaPlaneArrival, FaGlassCheers } from 'react-icons/fa';
 import { buildMetadata, fetchSeoData } from '@/lib/seoHelper';
 
 export async function generateMetadata() {
@@ -62,9 +62,11 @@ const staticPages = [
   { name: 'Home', href: '/', icon: FaHome, desc: 'Parth Rental - Best Car & Bike Rental in Udaipur' },
   { name: 'About Us', href: '/about-us', icon: FaInfoCircle, desc: 'Our story, mission and the team behind Parth Rental' },
   { name: 'Our Fleet', href: '/cars', icon: FaCar, desc: 'Browse all available self-drive cars, SUVs and bikes' },
+  { name: 'Udaipur Airport Taxi', href: '/udaipur-airport-taxi', icon: FaPlaneArrival, desc: '24/7 on-time Maharana Pratap Airport (UDR) pickup & drop cabs' },
+  { name: 'Wedding Car Rental Udaipur', href: '/wedding-car-rental-udaipur', icon: FaGlassCheers, desc: 'Luxury Baraat entry cars, Thar 4x4, Fortuner and guest fleets' },
+  { name: 'Services', href: '/services', icon: FaConciergeBell, desc: 'Wedding fleet, airport transfers, corporate bookings and more' },
   { name: 'Tours & Excursions', href: '/tours', icon: FaMapMarkedAlt, desc: 'Day trips and tour packages from Udaipur' },
   { name: 'Multi-Day Tour Packages', href: '/tour-packages', icon: FaMapMarkedAlt, desc: 'Curated multi-day Rajasthan tour packages' },
-  { name: 'Services', href: '/services', icon: FaConciergeBell, desc: 'Wedding fleet, airport transfers, corporate bookings and more' },
   { name: 'Blog', href: '/blog', icon: FaBlog, desc: 'Travel guides, road trip tips and Udaipur driving guides' },
   { name: 'Contact Us', href: '/contact-us', icon: FaPhone, desc: 'Get in touch with us for bookings and queries' },
   { name: 'Privacy Policy', href: '/privacy-policy', icon: FaShieldAlt, desc: 'How we handle and protect your personal data' },

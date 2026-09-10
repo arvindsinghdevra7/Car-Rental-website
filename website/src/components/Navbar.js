@@ -6,6 +6,7 @@ import { useBooking } from '@/context/BookingContext';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileToursOpen, setMobileToursOpen] = useState(false);
   const [mobilePackagesOpen, setMobilePackagesOpen] = useState(false);
   const { openBooking } = useBooking();
@@ -56,7 +57,26 @@ export default function Navbar() {
           <Link href="/" className="hover:text-red-500 transition font-medium">Home</Link>
           <Link href="/about-us" className="hover:text-red-500 transition font-medium">About Us</Link>
           <Link href="/cars" className="hover:text-red-500 transition font-medium">Cars</Link>
-          <Link href="/services" className="hover:text-red-500 transition font-medium">Services</Link>
+          
+          {/* Services Dropdown */}
+          <div className="relative group py-4">
+            <Link href="/services" className="hover:text-red-500 transition font-medium flex items-center gap-1">
+              Services
+              <span className="text-[10px] opacity-70 group-hover:rotate-180 transition-transform">▼</span>
+            </Link>
+            <div className="absolute top-full left-0 mt-0 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2 border border-zinc-100 overflow-hidden text-zinc-800">
+              <Link href="/services" className="px-4 py-2 hover:bg-red-50 hover:text-red-600 transition text-sm font-medium flex items-center gap-2">
+                <span className="text-red-500 text-[10px]">➤</span> All Rental Services
+              </Link>
+              <Link href="/udaipur-airport-taxi" className="px-4 py-2 hover:bg-red-50 hover:text-red-600 transition text-sm font-medium flex items-center gap-2">
+                <span className="text-red-500 text-[10px]">➤</span> Udaipur Airport Taxi
+              </Link>
+              <Link href="/wedding-car-rental-udaipur" className="px-4 py-2 hover:bg-red-50 hover:text-red-600 transition text-sm font-medium flex items-center gap-2">
+                <span className="text-red-500 text-[10px]">➤</span> Wedding Car Rental
+              </Link>
+            </div>
+          </div>
+
           <div className="relative group py-4">
             <Link href="/tours" className="hover:text-red-500 transition font-medium flex items-center gap-1">
               Day Tours
@@ -111,7 +131,32 @@ export default function Navbar() {
           <Link href="/" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/about-us" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>About Us</Link>
           <Link href="/cars" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Cars</Link>
-          <Link href="/services" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Services</Link>
+          
+          {/* Services Mobile Dropdown */}
+          <div className="flex flex-col">
+            <div className="flex justify-between items-center">
+              <Link href="/services" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Services</Link>
+              <button 
+                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                className="px-4 py-1 text-xs bg-zinc-800 rounded text-zinc-300 hover:text-white"
+              >
+                {mobileServicesOpen ? '▲' : '▼'}
+              </button>
+            </div>
+            {mobileServicesOpen && (
+              <div className="flex flex-col gap-3 mt-3 pl-4 border-l-2 border-red-600/50 py-1">
+                <Link href="/services" className="hover:text-red-500 text-sm flex items-center gap-2 text-zinc-300" onClick={() => setMenuOpen(false)}>
+                  <span className="text-red-500 text-[10px]">➤</span> All Services
+                </Link>
+                <Link href="/udaipur-airport-taxi" className="hover:text-red-500 text-sm flex items-center gap-2 text-zinc-300" onClick={() => setMenuOpen(false)}>
+                  <span className="text-red-500 text-[10px]">➤</span> Udaipur Airport Taxi
+                </Link>
+                <Link href="/wedding-car-rental-udaipur" className="hover:text-red-500 text-sm flex items-center gap-2 text-zinc-300" onClick={() => setMenuOpen(false)}>
+                  <span className="text-red-500 text-[10px]">➤</span> Wedding Car Rental
+                </Link>
+              </div>
+            )}
+          </div>
           <div className="flex flex-col">
             <div className="flex justify-between items-center">
               <Link href="/tours" className="hover:text-red-500" onClick={() => setMenuOpen(false)}>Day Tours</Link>

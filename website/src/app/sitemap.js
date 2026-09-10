@@ -23,6 +23,8 @@ export default async function sitemap() {
     { route: '', priority: 1.0, changeFreq: 'daily' },
     { route: '/about-us', priority: 0.9, changeFreq: 'monthly' },
     { route: '/services', priority: 0.8, changeFreq: 'monthly' },
+    { route: '/udaipur-airport-taxi', priority: 0.9, changeFreq: 'weekly' },
+    { route: '/wedding-car-rental-udaipur', priority: 0.9, changeFreq: 'weekly' },
     { route: '/tours', priority: 0.9, changeFreq: 'weekly' },
     { route: '/tour-packages', priority: 0.9, changeFreq: 'weekly' },
     { route: '/cars', priority: 0.9, changeFreq: 'weekly' },
