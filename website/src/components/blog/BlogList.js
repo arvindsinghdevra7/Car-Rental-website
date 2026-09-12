@@ -60,7 +60,7 @@ export default function BlogList({ initialBlogs = [] }) {
             viewport={{ once: true, margin: "-100px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-          {activeList.map((post) => {
+          {activeList.map((post, idx) => {
             const idOrSlug = post.slug || post.id;
             const title = post.blogTitle || post.title;
             const subtitle = post.subtitle || post.description;
@@ -86,6 +86,7 @@ export default function BlogList({ initialBlogs = [] }) {
                       src={image}
                       alt={title}
                       fill
+                      priority={idx < 2}
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-contain bg-zinc-100 group-hover:scale-105 transition-transform duration-500"
                     />

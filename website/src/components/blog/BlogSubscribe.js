@@ -58,10 +58,12 @@ export default function BlogSubscribe() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
                     required
+                    suppressHydrationWarning
                     className="w-full bg-zinc-50 border border-zinc-200 focus:border-red-600 rounded-xl px-4 py-3 text-sm focus:outline-none transition text-zinc-900"
                   />
                   <button
                     type="submit"
+                    suppressHydrationWarning
                     className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-md hover:shadow-red-600/10 transition-all duration-300 text-sm cursor-pointer whitespace-nowrap"
                   >
                     Subscribe Now

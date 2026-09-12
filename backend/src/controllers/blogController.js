@@ -172,28 +172,15 @@ const deleteBlogPost = async (req, res) => {
 const getPublicBlogPosts = async (req, res) => {
   try {
     const now = new Date();
-
-    // Auto transition any scheduled blogs whose scheduledAt <= now to publish with matching publishedDate
-    await Blog.updateMany(
-      { status: 'scheduled', scheduledAt: { $lte: now } },
-      [
-        {
-          $set: {
-            status: 'publish',
-            publishedDate: '$scheduledAt'
-          }
-        }
-      ]
-    );
-
     const blogs = await Blog.find({
       $or: [
         { status: 'publish' },
         { status: 'scheduled', scheduledAt: { $lte: now } }
       ]
-    }).sort({ publishedDate: -1 });
+    }).sort({ publishedDate: -1, scheduledAt: -1, createdAt: -1 });
     res.json(blogs);
   } catch (error) {
+    console.error('Error fetching public blogs:', error);
     res.status(500).json({ message: error.message });
   }
 };
@@ -204,20 +191,6 @@ const getPublicBlogDetails = async (req, res) => {
   try {
     const { slug } = req.params;
     const now = new Date();
-
-    // Auto transition single post if scheduled time has passed
-    await Blog.updateOne(
-      { slug, status: 'scheduled', scheduledAt: { $lte: now } },
-      [
-        {
-          $set: {
-            status: 'publish',
-            publishedDate: '$scheduledAt'
-          }
-        }
-      ]
-    );
-
     const blog = await Blog.findOne({
       slug,
       $or: [
@@ -230,6 +203,7 @@ const getPublicBlogDetails = async (req, res) => {
     }
     res.json(blog);
   } catch (error) {
+    console.error('Error fetching public blog details:', error);
     res.status(500).json({ message: error.message });
   }
 };
