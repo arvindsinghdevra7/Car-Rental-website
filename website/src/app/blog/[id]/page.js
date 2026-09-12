@@ -58,6 +58,7 @@ export default async function BlogPostPage({ params }) {
 
   if (dbPost) {
     // Map database model format to BlogPostClient expectations
+    const effectiveDate = dbPost.scheduledAt || dbPost.publishedDate;
     post = {
       id: dbPost._id,
       slug: dbPost.slug,
@@ -65,11 +66,11 @@ export default async function BlogPostPage({ params }) {
       faqs: dbPost.faqs || [],
       category: dbPost.category,
       image: dbPost.featureImage,
-      date: new Date(dbPost.publishedDate).toLocaleDateString('en-IN', {
+      date: effectiveDate ? new Date(effectiveDate).toLocaleDateString('en-IN', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
-      }),
+      }) : '',
       readTime: '5 min read',
       introduction: dbPost.subtitle,
       blogContent: dbPost.blogContent // Pass rich HTML directly

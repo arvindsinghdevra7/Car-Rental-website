@@ -31,14 +31,17 @@ export default async function BlogPage() {
   ]);
 
   // Pre-format the publishedDate on the server-side to prevent hydration mismatch
-  const formattedBlogs = blogs.map(blog => ({
-    ...blog,
-    formattedDate: blog.publishedDate ? new Date(blog.publishedDate).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    }) : ''
-  }));
+  const formattedBlogs = blogs.map(blog => {
+    const rawDate = blog.scheduledAt || blog.publishedDate;
+    return {
+      ...blog,
+      formattedDate: rawDate ? new Date(rawDate).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }) : ''
+    };
+  });
 
   return (
     <>

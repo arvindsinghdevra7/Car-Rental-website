@@ -36,6 +36,10 @@ const createBlogPost = async (req, res) => {
       return res.status(400).json({ message: 'A blog post with this URL slug already exists.' });
     }
 
+    const effectivePubDate = (status === 'scheduled' && scheduledAt)
+      ? new Date(scheduledAt)
+      : (publishedDate ? new Date(publishedDate) : new Date());
+
     const blog = new Blog({
       blogTitle,
       slug,
@@ -45,7 +49,7 @@ const createBlogPost = async (req, res) => {
       author: author || 'Parth Rental',
       authorDescription,
       position,
-      publishedDate: publishedDate || Date.now(),
+      publishedDate: effectivePubDate,
       scheduledAt: scheduledAt ? new Date(scheduledAt) : null,
       status: status || 'publish',
       featured: featured || false,
@@ -123,9 +127,16 @@ const updateBlogPost = async (req, res) => {
     if (author) blog.author = author;
     if (authorDescription !== undefined) blog.authorDescription = authorDescription;
     if (position !== undefined) blog.position = position;
-    if (publishedDate) blog.publishedDate = publishedDate;
-    if (scheduledAt !== undefined) blog.scheduledAt = scheduledAt ? new Date(scheduledAt) : null;
     if (status) blog.status = status;
+    if (status === 'scheduled' && scheduledAt) {
+      blog.scheduledAt = new Date(scheduledAt);
+      blog.publishedDate = new Date(scheduledAt);
+    } else if (scheduledAt !== undefined) {
+      blog.scheduledAt = scheduledAt ? new Date(scheduledAt) : null;
+      if (publishedDate) blog.publishedDate = new Date(publishedDate);
+    } else if (publishedDate) {
+      blog.publishedDate = new Date(publishedDate);
+    }
     if (featured !== undefined) blog.featured = featured;
     if (category) blog.category = category;
     if (metaTitle !== undefined) blog.metaTitle = metaTitle;
@@ -161,6 +172,20 @@ const deleteBlogPost = async (req, res) => {
 const getPublicBlogPosts = async (req, res) => {
   try {
     const now = new Date();
+
+    // Auto transition any scheduled blogs whose scheduledAt <= now to publish with matching publishedDate
+    await Blog.updateMany(
+      { status: 'scheduled', scheduledAt: { $lte: now } },
+      [
+        {
+          $set: {
+            status: 'publish',
+            publishedDate: '$scheduledAt'
+          }
+        }
+      ]
+    );
+
     const blogs = await Blog.find({
       $or: [
         { status: 'publish' },
@@ -179,6 +204,20 @@ const getPublicBlogDetails = async (req, res) => {
   try {
     const { slug } = req.params;
     const now = new Date();
+
+    // Auto transition single post if scheduled time has passed
+    await Blog.updateOne(
+      { slug, status: 'scheduled', scheduledAt: { $lte: now } },
+      [
+        {
+          $set: {
+            status: 'publish',
+            publishedDate: '$scheduledAt'
+          }
+        }
+      ]
+    );
+
     const blog = await Blog.findOne({
       slug,
       $or: [

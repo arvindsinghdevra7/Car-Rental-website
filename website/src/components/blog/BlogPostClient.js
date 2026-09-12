@@ -306,7 +306,7 @@ export default function BlogPostClient({ post }) {
                       <div className="flex-1 min-w-0">
                         <p className="text-zinc-800 text-xs font-bold leading-snug line-clamp-2 group-hover:text-red-600 transition-colors">{lp.blogTitle}</p>
                         <span className="text-[10px] text-zinc-400 font-semibold mt-1 block">
-                          {new Date(lp.publishedDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                          {new Date(lp.scheduledAt || lp.publishedDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </span>
                       </div>
                     </Link>

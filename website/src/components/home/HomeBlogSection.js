@@ -89,7 +89,7 @@ export default function HomeBlogSection() {
                   <div className="flex items-center gap-4 text-[11px] text-zinc-400 font-semibold">
                     <span className="flex items-center gap-1.5">
                       <FaCalendarAlt size={9} className="text-red-500" />
-                      {new Date(post.publishedDate).toLocaleDateString('en-IN', {
+                      {new Date(post.scheduledAt || post.publishedDate).toLocaleDateString('en-IN', {
                         day: '2-digit', month: 'short', year: 'numeric'
                       })}
                     </span>
