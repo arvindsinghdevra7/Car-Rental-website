@@ -112,7 +112,7 @@ export default function BlogPostClient({ post }) {
   };
 
   return (
-    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20 w-full overflow-x-hidden">
+    <main className="bg-[#fbfbfa] min-h-screen text-zinc-950 pb-20 w-full relative">
       
       {/* 1. HERO COVER BANNER */}
       <section className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[88vh] flex flex-col justify-center bg-zinc-950 text-white overflow-hidden">
@@ -174,11 +174,14 @@ export default function BlogPostClient({ post }) {
           <FaArrowLeft size={10} /> Back to Blog Feed
         </Link>
 
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
+        <div className="flex flex-col lg:flex-row gap-6 items-start relative">
           
           {/* COLUMN A: LEFT SIDEBAR (STICKY TOC ONLY) */}
           {headings.length > 0 && (
-            <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24">
+            <aside 
+              style={{ position: 'sticky', top: '90px' }}
+              className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 self-start z-10"
+            >
               <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_4px_25px_rgba(0,0,0,0.02)] overflow-hidden">
                 <button 
                   onClick={() => setIsTocOpen(!isTocOpen)}
@@ -267,7 +270,10 @@ export default function BlogPostClient({ post }) {
           </article>
 
           {/* COLUMN C: RIGHT SIDEBAR (STICKY AUTHOR & FLEET CTAS) */}
-          <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-6">
+          <aside 
+            style={{ position: 'sticky', top: '90px' }}
+            className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-6 self-start z-10"
+          >
             
             {/* Author Profile Bio Card */}
             <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-[0_4px_25px_rgba(0,0,0,0.02)] text-center space-y-3">
