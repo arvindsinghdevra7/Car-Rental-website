@@ -79,7 +79,7 @@ export default function WhyChooseUs() {
                 <p className="text-zinc-400 text-[10px] sm:text-xs uppercase tracking-wider font-semibold mt-1">Premium Fleet Cars</p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl font-extrabold text-red-600">10k+</p>
+                <p className="text-3xl sm:text-4xl font-extrabold text-red-600">5k+</p>
                 <p className="text-zinc-400 text-[10px] sm:text-xs uppercase tracking-wider font-semibold mt-1">Happy Journeys</p>
               </div>
             </div>

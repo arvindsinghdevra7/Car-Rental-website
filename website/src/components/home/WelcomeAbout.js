@@ -27,12 +27,15 @@ export default function WelcomeAbout() {
                 Parth Car <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800"><br className="sm:hidden" />Rental</span>
               </h2>
               
-              <div className="space-y-2 sm:space-y-5 text-zinc-500 font-medium leading-tight sm:leading-relaxed text-[10px] sm:text-sm lg:text-base line-clamp-6 sm:line-clamp-none">
+              <div className="space-y-2 sm:space-y-4 text-zinc-600 font-medium leading-relaxed text-xs sm:text-sm lg:text-[15px]">
                 <p>
-                  Parth Car Rental   is the best car rental and best travel agency in Udaipur, offering self-drive cars, bikes and scooters for travellers, students and locals to explore Rajasthan on their own terms. Whether you&apos;re searching for a self-drive car rental in Udaipur, a car rental near me for a same-day booking, or a Udaipur car hire with a driver, our fleet of 50+ well-maintained vehicles — from hatchbacks like the Swift to rugged rides like the Thar and Ertiga — is available on daily, weekly and monthly rental plans for city trips and outstation journeys alike. Every booking comes with documented proof, straightforward pricing and no hidden charges, and if you&apos;d rather be driven than drive, our best taxi service in Udaipur covers airport taxi transfers, wedding car rental, and curated tour packages for sightseeing across Rajasthan.
+                  Parth Car Rental is Udaipur&apos;s trusted, locally run car and bike rental company, offering self drive car rental in Udaipur, two-wheelers and chauffeur-driven taxis from our office on Chittor Road. Since starting out, we&apos;ve completed over 5,000 journeys for tourists, students, business travellers and families across Rajasthan, earning our name as the best car rental and best travel agency in Udaipur.
                 </p>
                 <p className="hidden sm:block">
-                  With 24/7 roadside assistance, fully insured vehicles and 10,000+ happy journeys from our Chittor Road office, Parth Car Rental is Udaipur&apos;s trusted choice for a self-drive car, an outstation taxi, or a full sightseeing tour of the City of Lakes.
+                  Our fleet of 50+ vehicles ranges from easy city hatchbacks like the Swift to the Thar and Ertiga for outstation trips, all available on daily, weekly and monthly plans. Every car is fully insured, regularly serviced and comes with clear pricing and no hidden charges. If you&apos;d rather leave the driving to us, our Udaipur car hire and best taxi service in Udaipur covers airport taxi transfers, wedding car rental and sightseeing tours to Kumbhalgarh, Mount Abu, Chittorgarh and beyond.
+                </p>
+                <p className="hidden md:block">
+                  Whether you&apos;re searching for a self drive car rental in Udaipur, want to rent a Thar for a weekend, or simply type &quot;car rental near me&quot; looking for a reliable ride for the day, we&apos;ll have you on the road quickly, with 24/7 roadside support the whole way.
                 </p>
               </div>
 
