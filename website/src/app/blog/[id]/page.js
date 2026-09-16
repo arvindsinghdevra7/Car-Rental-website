@@ -34,8 +34,8 @@ export async function generateMetadata({ params }) {
     if (!customSeo) {
       return buildMetadata({ 
         metaTitle: dbPost.metaTitle || dbPost.blogTitle, 
-        metaDescription: dbPost.metaDescription || dbPost.introduction || '',
-        keywordsInput: dbPost.keywordsInput || ''
+        metaDescription: dbPost.metaDescription || dbPost.subtitle || dbPost.introduction || '',
+        keywords: dbPost.keywords || []
       }, pathSlug);
     }
 

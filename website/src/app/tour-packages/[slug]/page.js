@@ -37,7 +37,7 @@ export default async function TourPackageDetailsPage({ params }) {
 
   return (
     <>
-      <SeoSchema seoData={await fetchSeoData(`/tour-packages/${resolvedParams.slug}`)} fallbackSchema={null} />
+      <SeoSchema schema={await fetchSeoData(`/tour-packages/${resolvedParams.slug}`)} />
       {/* Hero Banner */}
       <div className="relative h-[40vh] sm:h-[50vh] lg:h-[60vh] w-full bg-zinc-900">
         <Image

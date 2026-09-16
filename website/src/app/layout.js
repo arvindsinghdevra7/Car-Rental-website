@@ -59,6 +59,11 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
+  icons: {
+    icon: '/icon.png',
+    shortcut: '/favicon.ico',
+    apple: '/icon.png',
+  },
 };
 
 export const viewport = {
@@ -81,14 +86,11 @@ export default function RootLayout({ children }) {
           `}
         </Script>
       <body className={geist.className} suppressHydrationWarning>
-        <noscript>
-          <iframe 
-            src="https://www.googletagmanager.com/ns.html?id=GTM-TB9J6BC5"
-            height="0" 
-            width="0" 
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB9J6BC5" height="0" width="0" style="display:none;visibility:hidden"></iframe>'
+          }}
+        />
         <BookingProvider>
           <ClientLayoutWrapper>
             {children}
