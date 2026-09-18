@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   
   // Try to load database article details
   const dbPost = await fetchServerBlogDetails(slugOrId);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com';
 
   if (dbPost) {
     const pathSlug = `/blog/${dbPost.slug}`;
@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }) {
   }
 
   // Generate dynamic JSON-LD BlogPosting schema
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com';
   const postUrl = post.slug ? `${siteUrl}/blog/${post.slug}` : `${siteUrl}/blog/${post.id}`;
   const imageUrl = post.image.startsWith('http') ? post.image : `${siteUrl}${post.image}`;
 

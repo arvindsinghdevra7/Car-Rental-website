@@ -5,7 +5,7 @@ export default async function SeoSchema({ schema, vehicles = [] }) {
     ? schema.schemaType
     : [schema.schemaType || 'WebPage'];
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com'; // Dynamic base site URL
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com'; // Dynamic base site URL
   const targetSlug = schema.targetSlug === '/' ? '' : (schema.targetSlug || '');
   const pageUrl = `${siteUrl}${targetSlug}`;
   const companyName = "Parth Rental";

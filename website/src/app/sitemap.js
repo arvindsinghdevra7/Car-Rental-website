@@ -1,7 +1,7 @@
 export default async function sitemap() {
-  let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parthcarrental.com';
+  let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthcarrental.com';
   if (process.env.NODE_ENV === 'production' && baseUrl.includes('localhost')) {
-    baseUrl = 'https://www.parthcarrental.com';
+    baseUrl = 'https://parthcarrental.com';
   }
   const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
