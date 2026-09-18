@@ -40,7 +40,7 @@ Could you please share the pricing and availability details?`;
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sticky top-24">
+    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:sticky lg:top-24">
       <h3 className="text-2xl font-black text-zinc-900 mb-6 flex items-center gap-3">
         <span className="w-1.5 h-6 bg-red-600 rounded-full inline-block"></span>
         Make an Inquiry!

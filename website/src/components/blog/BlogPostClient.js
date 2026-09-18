@@ -176,10 +176,9 @@ export default function BlogPostClient({ post }) {
 
         <div className="flex flex-col lg:flex-row gap-6 items-start relative">
           
-          {/* COLUMN A: LEFT SIDEBAR (STICKY TOC ONLY) */}
+          {/* COLUMN A: LEFT SIDEBAR (STICKY TOC ONLY ON DESKTOP) */}
           {headings.length > 0 && (
             <aside 
-              style={{ position: 'sticky', top: '90px' }}
               className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 self-start z-10"
             >
               <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_4px_25px_rgba(0,0,0,0.02)] overflow-hidden">
@@ -232,7 +231,7 @@ export default function BlogPostClient({ post }) {
                 />
               ) : (
                 <>
-                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8">
+                  <p className="text-base sm:lg:text-lg text-zinc-700 leading-relaxed font-medium italic border-l-4 border-red-600 pl-4 sm:pl-5 mb-8">
                     {post.introduction}
                   </p>
 
@@ -269,9 +268,8 @@ export default function BlogPostClient({ post }) {
             )}
           </article>
 
-          {/* COLUMN C: RIGHT SIDEBAR (STICKY AUTHOR & FLEET CTAS) */}
+          {/* COLUMN C: RIGHT SIDEBAR (STICKY AUTHOR & FLEET CTAS ON DESKTOP) */}
           <aside 
-            style={{ position: 'sticky', top: '90px' }}
             className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-6 self-start z-10"
           >
             
