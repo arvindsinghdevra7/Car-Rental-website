@@ -3,11 +3,12 @@ import { FaHome, FaInfoCircle, FaCar, FaConciergeBell, FaBlog, FaPhone, FaShield
 import { buildMetadata, fetchSeoData } from '@/lib/seoHelper';
 
 export async function generateMetadata() {
-  return {
-    title: 'Sitemap | Parth Rental - Car & Bike Rental Udaipur',
-    description: 'Browse all pages of Parth Rental - Udaipur\'s premium self-drive car and bike rental service. Find cars, bikes, blogs, services and more.',
-    robots: { index: true, follow: true },
-  };
+  const customSeo = await fetchSeoData('/sitemap-html');
+  if (customSeo) return buildMetadata(customSeo, '/sitemap-html');
+  return buildMetadata({
+    metaTitle: 'Sitemap | Parth Rental - Car & Bike Rental Udaipur',
+    metaDescription: "Browse all pages of Parth Rental - Udaipur's premium self-drive car and bike rental service. Find cars, bikes, blogs, services and more.",
+  }, '/sitemap-html');
 }
 
 async function fetchBlogs() {
